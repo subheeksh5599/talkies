@@ -82,3 +82,16 @@ $ npm test
    Duration  125ms (transform 58%, import 22%, tests 15%, worker 5%)
 ```
 
+## Verify the no-spoilers rule
+
+Start the app with a key, then ask Karuna the same question at two points of the same page. At line 9 nobody has told her anything. By line 32 Aditya has.
+
+```
+$ node scripts/no_spoilers.mjs http://localhost:3210
+Question to Karuna: What did the doctors say?
+Stopped at line 9: I do not know yet.
+Stopped at line 32: Aditya told me that the doctors have given up and there is no hope for him anymore.
+```
+
+The answers are written fresh each time, so the wording changes between runs. What she knows does not.
+
