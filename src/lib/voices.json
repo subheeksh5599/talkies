@@ -1,0 +1,2612 @@
+[
+ {
+  "id": "aayan_hi_conversational",
+  "name": "aayan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 122.1,
+  "cast": true
+ },
+ {
+  "id": "amit_hi_conversational",
+  "name": "amit",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 115.9,
+  "cast": true
+ },
+ {
+  "id": "ashutosh_hi_conversational",
+  "name": "ashutosh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 114.3,
+  "cast": true
+ },
+ {
+  "id": "kabir_hi_conversational",
+  "name": "kabir",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 95.8,
+  "cast": true
+ },
+ {
+  "id": "kavya_hi_conversational",
+  "name": "kavya",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 202.5,
+  "cast": true
+ },
+ {
+  "id": "manan_hi_conversational",
+  "name": "manan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 156.9,
+  "cast": false
+ },
+ {
+  "id": "rahul_hi_conversational",
+  "name": "rahul",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 140.4,
+  "cast": true
+ },
+ {
+  "id": "sumit_hi_conversational",
+  "name": "sumit",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 127.0,
+  "cast": true
+ },
+ {
+  "id": "arnab_bn_conversation",
+  "name": "arnab",
+  "lang": "bn-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 179.8,
+  "cast": false
+ },
+ {
+  "id": "roopa_bn_conversational",
+  "name": "roopa",
+  "lang": "bn-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "aditi_en_stories",
+  "name": "aditi",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "aparna_en_companion",
+  "name": "aparna",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 216.2,
+  "cast": true
+ },
+ {
+  "id": "aparna_en_edtech",
+  "name": "aparna",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 197.5,
+  "cast": true
+ },
+ {
+  "id": "ashwin_en_sports",
+  "name": "ashwin",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "sports",
+  "desc": "loud, energetic",
+  "f0": 163.3,
+  "cast": false
+ },
+ {
+  "id": "ashwin_en_sports_energetic",
+  "name": "ashwin",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "sports_energetic",
+  "desc": "loud, energetic",
+  "f0": 113.5,
+  "cast": true
+ },
+ {
+  "id": "chandrika_en_stories",
+  "name": "chandrika",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 195.1,
+  "cast": true
+ },
+ {
+  "id": "dev_en_recovery",
+  "name": "dev",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 213.3,
+  "cast": false
+ },
+ {
+  "id": "dev_en_conversational",
+  "name": "dev",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 326.5,
+  "cast": false
+ },
+ {
+  "id": "deven_en_conversation",
+  "name": "deven",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 207.8,
+  "cast": false
+ },
+ {
+  "id": "ishita_en_customer",
+  "name": "ishita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 252.0,
+  "cast": true
+ },
+ {
+  "id": "ishita_en_medical",
+  "name": "ishita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "medical",
+  "desc": "calm, reassuring",
+  "f0": 201.3,
+  "cast": true
+ },
+ {
+  "id": "ishita_en_numbers",
+  "name": "ishita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "numbers",
+  "desc": "neutral, clear adult",
+  "f0": 188.2,
+  "cast": true
+ },
+ {
+  "id": "ishita_en_social",
+  "name": "ishita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 266.7,
+  "cast": true
+ },
+ {
+  "id": "ishita_en_stories",
+  "name": "ishita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 216.2,
+  "cast": true
+ },
+ {
+  "id": "kalpit_en_edtech",
+  "name": "kalpit",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 160.0,
+  "cast": false
+ },
+ {
+  "id": "nachiket_en_ads",
+  "name": "nachiket",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 96.7,
+  "cast": true
+ },
+ {
+  "id": "neha_en_customer",
+  "name": "neha",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "neha_en_latenight",
+  "name": "neha",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "latenight",
+  "desc": "low, intimate, unhurried",
+  "f0": 166.7,
+  "cast": false
+ },
+ {
+  "id": "nupur_en_kids",
+  "name": "nupur",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "kids",
+  "desc": "a child's voice, young and playful",
+  "f0": 258.1,
+  "cast": true
+ },
+ {
+  "id": "ojas_en_social",
+  "name": "ojas",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 111.1,
+  "cast": true
+ },
+ {
+  "id": "ritu_en_edtech",
+  "name": "ritu",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 237.2,
+  "cast": true
+ },
+ {
+  "id": "ritu_en_latenight",
+  "name": "ritu",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "latenight",
+  "desc": "low, intimate, unhurried",
+  "f0": 222.2,
+  "cast": true
+ },
+ {
+  "id": "ritu_en_medical",
+  "name": "ritu",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "medical",
+  "desc": "calm, reassuring",
+  "f0": 266.7,
+  "cast": true
+ },
+ {
+  "id": "ritu_en_reels",
+  "name": "ritu",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "reels",
+  "desc": "young, quick and punchy",
+  "f0": 266.7,
+  "cast": true
+ },
+ {
+  "id": "rohan_en_recovery",
+  "name": "rohan",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 150.9,
+  "cast": false
+ },
+ {
+  "id": "roopa_en_conversational",
+  "name": "roopa",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "rustom_en_suspense",
+  "name": "rustom",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "suspense",
+  "desc": "dark, deep and menacing, for villains and suspense",
+  "f0": 132.2,
+  "cast": true
+ },
+ {
+  "id": "sanchita_en_companion",
+  "name": "sanchita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 254.0,
+  "cast": true
+ },
+ {
+  "id": "sanchita_en_insurance",
+  "name": "sanchita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "insurance",
+  "desc": "neutral, clear adult",
+  "f0": 201.3,
+  "cast": true
+ },
+ {
+  "id": "sanchita_en_recovery",
+  "name": "sanchita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "sanchita_en_market",
+  "name": "sanchita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "market",
+  "desc": "neutral, clear adult",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "sanchita_en_social",
+  "name": "sanchita",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 254.0,
+  "cast": true
+ },
+ {
+  "id": "shabana_en_edtech",
+  "name": "shabana",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "shalini_en_companion",
+  "name": "shalini",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 175.8,
+  "cast": true
+ },
+ {
+  "id": "shalini_en_customer",
+  "name": "shalini",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 222.2,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_narration",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 104.6,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_numbers",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "numbers",
+  "desc": "neutral, clear adult",
+  "f0": 114.3,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_ads",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 125.5,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_recovery",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 102.2,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_audiobook",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "audiobook",
+  "desc": "an audiobook narrator",
+  "f0": 111.9,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_narration_gentle",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "narration_gentle",
+  "desc": "a gentle narrator",
+  "f0": 85.1,
+  "cast": true
+ },
+ {
+  "id": "shubh_en_sports",
+  "name": "shubh",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "sports",
+  "desc": "loud, energetic",
+  "f0": 183.9,
+  "cast": false
+ },
+ {
+  "id": "simran_en_narration",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "simran_en_automobile",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "automobile",
+  "desc": "neutral, clear adult",
+  "f0": 216.2,
+  "cast": true
+ },
+ {
+  "id": "simran_en_conversation",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 219.2,
+  "cast": true
+ },
+ {
+  "id": "simran_en_customer",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 205.2,
+  "cast": true
+ },
+ {
+  "id": "simran_en_edtech",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 219.2,
+  "cast": true
+ },
+ {
+  "id": "simran_en_edtech_bot",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech_bot",
+  "desc": "neutral, clear adult",
+  "f0": 200.0,
+  "cast": true
+ },
+ {
+  "id": "simran_en_sales",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 205.1,
+  "cast": true
+ },
+ {
+  "id": "simran_en_recovery",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "simran_en_ads",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 271.2,
+  "cast": true
+ },
+ {
+  "id": "simran_en_therapist",
+  "name": "simran",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "therapist",
+  "desc": "soothing and patient",
+  "f0": 178.8,
+  "cast": true
+ },
+ {
+  "id": "sunny_en_social",
+  "name": "sunny",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 108.5,
+  "cast": true
+ },
+ {
+  "id": "varun_en_ads",
+  "name": "varun",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 113.5,
+  "cast": true
+ },
+ {
+  "id": "varun_en_suspense",
+  "name": "varun",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "suspense",
+  "desc": "dark, deep and menacing, for villains and suspense",
+  "f0": 125.0,
+  "cast": true
+ },
+ {
+  "id": "zarina_en_conversation",
+  "name": "zarina",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 179.8,
+  "cast": true
+ },
+ {
+  "id": "ishita_enhi_companion",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "ishita_enhi_customer",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "ishita_enhi_customer_expressive",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer_expressive",
+  "desc": "expressive and animated",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "sanchita_enhi_companion",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 177.8,
+  "cast": true
+ },
+ {
+  "id": "shalini_enhi_companion",
+  "name": "shalini",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 197.5,
+  "cast": true
+ },
+ {
+  "id": "shalini_enhi_customer",
+  "name": "shalini",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "shubh_enhi_companion",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 88.9,
+  "cast": true
+ },
+ {
+  "id": "shubh_enhi_ads",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 103.9,
+  "cast": true
+ },
+ {
+  "id": "shubh_enhi_banking",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "banking",
+  "desc": "neutral, clear adult",
+  "f0": 107.4,
+  "cast": true
+ },
+ {
+  "id": "simran_enhi_companion",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "simran_enhi_customer",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 195.1,
+  "cast": true
+ },
+ {
+  "id": "simran_enhi_banking_expressive",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "banking_expressive",
+  "desc": "expressive and animated",
+  "f0": 216.2,
+  "cast": true
+ },
+ {
+  "id": "sunny_enhi_customer",
+  "name": "sunny",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 111.9,
+  "cast": true
+ },
+ {
+  "id": "bhavik_gu_conversation",
+  "name": "bhavik",
+  "lang": "gu-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 137.9,
+  "cast": true
+ },
+ {
+  "id": "pooja_gu_conversational",
+  "name": "pooja",
+  "lang": "gu-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 275.9,
+  "cast": true
+ },
+ {
+  "id": "pooja_gu_customer",
+  "name": "pooja",
+  "lang": "gu-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "aditya_hi_conversational",
+  "name": "aditya",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 126.5,
+  "cast": true
+ },
+ {
+  "id": "aditya_hi_sales",
+  "name": "aditya",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 108.8,
+  "cast": true
+ },
+ {
+  "id": "anand_hi_documentary",
+  "name": "anand",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 92.5,
+  "cast": true
+ },
+ {
+  "id": "anand_hi_news",
+  "name": "anand",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "news",
+  "desc": "crisp, formal, authoritative",
+  "f0": 126.0,
+  "cast": true
+ },
+ {
+  "id": "aparna_hi_customer",
+  "name": "aparna",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 195.1,
+  "cast": true
+ },
+ {
+  "id": "aparna_hi_kyc",
+  "name": "aparna",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "kyc",
+  "desc": "neutral, clear adult",
+  "f0": 168.4,
+  "cast": false
+ },
+ {
+  "id": "ashok_hi_character",
+  "name": "ashok",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "character",
+  "desc": "a seasoned character actor, older and textured",
+  "f0": 313.7,
+  "cast": false
+ },
+ {
+  "id": "ashok_hi_news",
+  "name": "ashok",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "news",
+  "desc": "crisp, formal, authoritative",
+  "f0": 125.0,
+  "cast": true
+ },
+ {
+  "id": "chhavi_hi_kids",
+  "name": "chhavi",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "kids",
+  "desc": "a child's voice, young and playful",
+  "f0": 301.9,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_ads",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 205.1,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_edtech",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 203.8,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_banking",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "banking",
+  "desc": "neutral, clear adult",
+  "f0": 228.8,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_ads_informal",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads_informal",
+  "desc": "bright, casual",
+  "f0": 283.2,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_devotional",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 164.9,
+  "cast": false
+ },
+ {
+  "id": "ishita_hi_numbers",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "numbers",
+  "desc": "neutral, clear adult",
+  "f0": 202.5,
+  "cast": true
+ },
+ {
+  "id": "ishita_hi_social",
+  "name": "ishita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "kunal_hi_kids",
+  "name": "kunal",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "kids",
+  "desc": "a child's voice, young and playful",
+  "f0": 124.0,
+  "cast": true
+ },
+ {
+  "id": "mahesh_hi_documentary",
+  "name": "mahesh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 110.3,
+  "cast": true
+ },
+ {
+  "id": "mani_hi_devotional",
+  "name": "mani",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 82.1,
+  "cast": true
+ },
+ {
+  "id": "mani_hi_conversational",
+  "name": "mani",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 79.4,
+  "cast": true
+ },
+ {
+  "id": "mohit_hi_conversational",
+  "name": "mohit",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 136.8,
+  "cast": true
+ },
+ {
+  "id": "nachiket_hi_devotional",
+  "name": "nachiket",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 106.3,
+  "cast": true
+ },
+ {
+  "id": "priya_hi_recovery",
+  "name": "priya",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 200.0,
+  "cast": true
+ },
+ {
+  "id": "ratan_hi_latenight",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "latenight",
+  "desc": "low, intimate, unhurried",
+  "f0": 107.4,
+  "cast": true
+ },
+ {
+  "id": "ratan_hi_customer_expressive",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "customer_expressive",
+  "desc": "expressive and animated",
+  "f0": 119.1,
+  "cast": true
+ },
+ {
+  "id": "ratan_hi_documentary",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 145.5,
+  "cast": false
+ },
+ {
+  "id": "ratan_hi_devotional",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 210.5,
+  "cast": false
+ },
+ {
+  "id": "ratan_hi_recovery",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 115.1,
+  "cast": true
+ },
+ {
+  "id": "ratan_hi_social",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 149.5,
+  "cast": false
+ },
+ {
+  "id": "ratan_hi_sports",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "sports",
+  "desc": "loud, energetic",
+  "f0": 157.6,
+  "cast": false
+ },
+ {
+  "id": "ratan_hi_latenight_warm",
+  "name": "ratan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "latenight_warm",
+  "desc": "low, warm, fatherly",
+  "f0": 150.2,
+  "cast": false
+ },
+ {
+  "id": "rehan_hi_social",
+  "name": "rehan",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 149.5,
+  "cast": false
+ },
+ {
+  "id": "ritu_hi_customer_utility",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer_utility",
+  "desc": "neutral, clear adult",
+  "f0": 235.3,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_kids",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "kids",
+  "desc": "a child's voice, young and playful",
+  "f0": 275.9,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_conversation",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 238.8,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_customer",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 250.0,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_edtech",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 250.0,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_ads_formal",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads_formal",
+  "desc": "polished, formal",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_banking",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "banking",
+  "desc": "neutral, clear adult",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_ads_informal",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads_informal",
+  "desc": "bright, casual",
+  "f0": 347.8,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_insurance",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "insurance",
+  "desc": "neutral, clear adult",
+  "f0": 225.4,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_edtech_bot",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "edtech_bot",
+  "desc": "neutral, clear adult",
+  "f0": 250.1,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_medical",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "medical",
+  "desc": "calm, reassuring",
+  "f0": 237.1,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_sales",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 273.5,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_reels",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "reels",
+  "desc": "young, quick and punchy",
+  "f0": 254.0,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_social",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 238.8,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_customer_warm",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer_warm",
+  "desc": "warm and kind",
+  "f0": 238.8,
+  "cast": true
+ },
+ {
+  "id": "ritu_hi_social_lively",
+  "name": "ritu",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social_lively",
+  "desc": "young and bubbly",
+  "f0": 242.4,
+  "cast": true
+ },
+ {
+  "id": "roopa_hi_companion",
+  "name": "roopa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 179.8,
+  "cast": true
+ },
+ {
+  "id": "roopa_hi_narration",
+  "name": "roopa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "roopa_hi_recovery",
+  "name": "roopa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 217.7,
+  "cast": true
+ },
+ {
+  "id": "roopa_hi_market",
+  "name": "roopa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "market",
+  "desc": "neutral, clear adult",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "roopa_hi_conversational",
+  "name": "roopa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_assistant",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "assistant",
+  "desc": "neutral, clear adult",
+  "f0": 200.0,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_edtech",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_banking",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "banking",
+  "desc": "neutral, clear adult",
+  "f0": 235.3,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_feedback",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "feedback",
+  "desc": "neutral, clear adult",
+  "f0": 219.2,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_ads_formal",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads_formal",
+  "desc": "polished, formal",
+  "f0": 200.0,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_ads_informal",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ads_informal",
+  "desc": "bright, casual",
+  "f0": 299.1,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_interview",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "interview",
+  "desc": "measured and formal",
+  "f0": 227.0,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_romantic",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "romantic",
+  "desc": "tender and romantic",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_market",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "market",
+  "desc": "neutral, clear adult",
+  "f0": 222.2,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_social",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 231.9,
+  "cast": true
+ },
+ {
+  "id": "sanchita_hi_kyc",
+  "name": "sanchita",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "kyc",
+  "desc": "neutral, clear adult",
+  "f0": 235.3,
+  "cast": true
+ },
+ {
+  "id": "sarika_hi_conversation",
+  "name": "sarika",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 213.3,
+  "cast": true
+ },
+ {
+  "id": "shalini_hi_companion",
+  "name": "shalini",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "shalini_hi_social",
+  "name": "shalini",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 301.9,
+  "cast": true
+ },
+ {
+  "id": "shreya_hi_conversational",
+  "name": "shreya",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 222.2,
+  "cast": true
+ },
+ {
+  "id": "shreya_hi_news",
+  "name": "shreya",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "news",
+  "desc": "crisp, formal, authoritative",
+  "f0": 275.9,
+  "cast": true
+ },
+ {
+  "id": "shruti_hi_edtech",
+  "name": "shruti",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 250.0,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_customer",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 97.0,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_ecomm",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ecomm",
+  "desc": "neutral, clear adult",
+  "f0": 93.6,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_stories_mixed",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "stories_mixed",
+  "desc": "a lively storyteller",
+  "f0": 79.2,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_devotional",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 100.0,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_ads",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 97.0,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_recovery",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 104.6,
+  "cast": true
+ },
+ {
+  "id": "shubh_hi_stories_dramatic",
+  "name": "shubh",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "stories_dramatic",
+  "desc": "a dramatic storyteller with big emotional range",
+  "f0": 87.2,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_assistant",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "assistant",
+  "desc": "neutral, clear adult",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_narration",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 192.8,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_automobile",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "automobile",
+  "desc": "neutral, clear adult",
+  "f0": 200.0,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_conversation",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 205.1,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_news_breaking",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "news_breaking",
+  "desc": "urgent and intense",
+  "f0": 254.0,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_social_energetic",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social_energetic",
+  "desc": "young and excited",
+  "f0": 301.9,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_social_excited",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social_excited",
+  "desc": "young and excited",
+  "f0": 231.9,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_latenight",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "latenight",
+  "desc": "low, intimate, unhurried",
+  "f0": 152.4,
+  "cast": false
+ },
+ {
+  "id": "simran_hi_news",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "news",
+  "desc": "crisp, formal, authoritative",
+  "f0": 223.8,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_recovery",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "recovery",
+  "desc": "firm and serious",
+  "f0": 202.5,
+  "cast": true
+ },
+ {
+  "id": "simran_hi_sales",
+  "name": "simran",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 227.0,
+  "cast": true
+ },
+ {
+  "id": "suchitra_hi_ecomm",
+  "name": "suchitra",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ecomm",
+  "desc": "neutral, clear adult",
+  "f0": 235.3,
+  "cast": true
+ },
+ {
+  "id": "suhani_hi_social",
+  "name": "suhani",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 231.9,
+  "cast": true
+ },
+ {
+  "id": "sunny_hi_ads",
+  "name": "sunny",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 183.9,
+  "cast": false
+ },
+ {
+  "id": "sunny_hi_reels",
+  "name": "sunny",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "reels",
+  "desc": "young, quick and punchy",
+  "f0": 105.3,
+  "cast": true
+ },
+ {
+  "id": "tarun_hi_conversational",
+  "name": "tarun",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 200.0,
+  "cast": false
+ },
+ {
+  "id": "tarun_hi_sales",
+  "name": "tarun",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 136.8,
+  "cast": true
+ },
+ {
+  "id": "chaitra_hi_customer",
+  "name": "chaitra",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 186.0,
+  "cast": true
+ },
+ {
+  "id": "shilpa_hi_narration",
+  "name": "shilpa",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "tanya_hi_narration",
+  "name": "tanya",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 246.2,
+  "cast": true
+ },
+ {
+  "id": "chaitra_kn_conversation",
+  "name": "chaitra",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 231.9,
+  "cast": true
+ },
+ {
+  "id": "chaitra_kn_narration",
+  "name": "chaitra",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 192.8,
+  "cast": true
+ },
+ {
+  "id": "chetan_kn_conversation",
+  "name": "chetan",
+  "lang": "kn-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 151.7,
+  "cast": false
+ },
+ {
+  "id": "suchitra_kn_narration",
+  "name": "suchitra",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "ishita_mr_conversational",
+  "name": "ishita",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 246.2,
+  "cast": true
+ },
+ {
+  "id": "mrunal_mr_narration",
+  "name": "mrunal",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 246.2,
+  "cast": true
+ },
+ {
+  "id": "neha_mr_narration",
+  "name": "neha",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 216.2,
+  "cast": true
+ },
+ {
+  "id": "nilesh_mr_conversation",
+  "name": "nilesh",
+  "lang": "mr-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 113.9,
+  "cast": true
+ },
+ {
+  "id": "ritu_mr_insurance",
+  "name": "ritu",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "insurance",
+  "desc": "neutral, clear adult",
+  "f0": 242.4,
+  "cast": true
+ },
+ {
+  "id": "ritu_mr_narration",
+  "name": "ritu",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 246.2,
+  "cast": true
+ },
+ {
+  "id": "rupali_mr_stories",
+  "name": "rupali",
+  "lang": "mr-IN",
+  "gender": "female",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 231.9,
+  "cast": true
+ },
+ {
+  "id": "soham_mr_narration",
+  "name": "soham",
+  "lang": "mr-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 114.3,
+  "cast": true
+ },
+ {
+  "id": "anand_pa_conversation",
+  "name": "anand",
+  "lang": "pa-IN",
+  "gender": "male",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 134.5,
+  "cast": true
+ },
+ {
+  "id": "anand_pa_customer",
+  "name": "anand",
+  "lang": "pa-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 150.9,
+  "cast": false
+ },
+ {
+  "id": "harpreet_pa_narration",
+  "name": "harpreet",
+  "lang": "pa-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 130.1,
+  "cast": true
+ },
+ {
+  "id": "jaspal_pa_banking",
+  "name": "jaspal",
+  "lang": "pa-IN",
+  "gender": "male",
+  "style": "banking",
+  "desc": "neutral, clear adult",
+  "f0": 140.4,
+  "cast": true
+ },
+ {
+  "id": "gokul_ta_narration",
+  "name": "gokul",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 162.4,
+  "cast": false
+ },
+ {
+  "id": "aravind_ta_ads",
+  "name": "aravind",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 143.5,
+  "cast": true
+ },
+ {
+  "id": "aravind_ta_suspense",
+  "name": "aravind",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "suspense",
+  "desc": "dark, deep and menacing, for villains and suspense",
+  "f0": 76.9,
+  "cast": true
+ },
+ {
+  "id": "vijay_ta_narration",
+  "name": "vijay",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 155.3,
+  "cast": false
+ },
+ {
+  "id": "kavitha_te_conversation",
+  "name": "kavitha",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 266.7,
+  "cast": true
+ },
+ {
+  "id": "kavitha_te_narration",
+  "name": "kavitha",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 285.7,
+  "cast": true
+ },
+ {
+  "id": "pooja_te_conversation",
+  "name": "pooja",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "conversation",
+  "desc": "natural, everyday",
+  "f0": 254.0,
+  "cast": true
+ },
+ {
+  "id": "tarun_te_narration",
+  "name": "tarun",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 166.7,
+  "cast": false
+ },
+ {
+  "id": "amelia_en_conversational",
+  "name": "amelia",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 202.5,
+  "cast": true
+ },
+ {
+  "id": "sophia_en_conversational",
+  "name": "sophia",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "conversational",
+  "desc": "natural, everyday",
+  "f0": 219.2,
+  "cast": true
+ },
+ {
+  "id": "bimal_bn_suspense",
+  "name": "bimal",
+  "lang": "bn-IN",
+  "gender": "male",
+  "style": "suspense",
+  "desc": "dark, deep and menacing, for villains and suspense",
+  "f0": 115.1,
+  "cast": true
+ },
+ {
+  "id": "girish_en_documentary",
+  "name": "girish",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 96.4,
+  "cast": true
+ },
+ {
+  "id": "girish_en_devotional",
+  "name": "girish",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 75.8,
+  "cast": true
+ },
+ {
+  "id": "payal_en_edtech",
+  "name": "payal",
+  "lang": "en-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 219.2,
+  "cast": true
+ },
+ {
+  "id": "sarang_en_narration",
+  "name": "sarang",
+  "lang": "en-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 104.9,
+  "cast": true
+ },
+ {
+  "id": "aarti_hi_customer",
+  "name": "aarti",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 250.0,
+  "cast": true
+ },
+ {
+  "id": "advait_hi_character",
+  "name": "advait",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "character",
+  "desc": "a seasoned character actor, older and textured",
+  "f0": 271.2,
+  "cast": false
+ },
+ {
+  "id": "aryaman_hi_ads",
+  "name": "aryaman",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 142.2,
+  "cast": true
+ },
+ {
+  "id": "chirag_hi_social",
+  "name": "chirag",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 148.1,
+  "cast": false
+ },
+ {
+  "id": "girish_hi_devotional",
+  "name": "girish",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "devotional",
+  "desc": "soft, reverent, calm, slightly older",
+  "f0": 77.3,
+  "cast": true
+ },
+ {
+  "id": "mukul_hi_ads",
+  "name": "mukul",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "ads",
+  "desc": "bright and confident",
+  "f0": 118.5,
+  "cast": true
+ },
+ {
+  "id": "mukul_hi_suspense",
+  "name": "mukul",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "suspense",
+  "desc": "dark, deep and menacing, for villains and suspense",
+  "f0": 109.6,
+  "cast": true
+ },
+ {
+  "id": "suman_hi_companion",
+  "name": "suman",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 207.8,
+  "cast": true
+ },
+ {
+  "id": "vaibhav_hi_social",
+  "name": "vaibhav",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 146.8,
+  "cast": false
+ },
+ {
+  "id": "vandana_hi_ecomm",
+  "name": "vandana",
+  "lang": "hi-IN",
+  "gender": "female",
+  "style": "ecomm",
+  "desc": "neutral, clear adult",
+  "f0": 210.5,
+  "cast": true
+ },
+ {
+  "id": "vipul_hi_social",
+  "name": "vipul",
+  "lang": "hi-IN",
+  "gender": "male",
+  "style": "social",
+  "desc": "young, casual, energetic",
+  "f0": 118.5,
+  "cast": true
+ },
+ {
+  "id": "mukul_mr_stories",
+  "name": "mukul",
+  "lang": "mr-IN",
+  "gender": "male",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 130.1,
+  "cast": true
+ },
+ {
+  "id": "debasish_or_narration",
+  "name": "debasish",
+  "lang": "od-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 141.6,
+  "cast": true
+ },
+ {
+  "id": "soumya_or_stories",
+  "name": "soumya",
+  "lang": "od-IN",
+  "gender": null,
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 155.3,
+  "cast": false
+ },
+ {
+  "id": "subhashree_or_customer",
+  "name": "subhashree",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 195.1,
+  "cast": true
+ },
+ {
+  "id": "prasanta_or_documentary",
+  "name": "prasanta",
+  "lang": "od-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 131.1,
+  "cast": true
+ },
+ {
+  "id": "rashmita_or_companion",
+  "name": "rashmita",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 195.1,
+  "cast": true
+ },
+ {
+  "id": "manas_or_customer",
+  "name": "manas",
+  "lang": "od-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 140.4,
+  "cast": true
+ },
+ {
+  "id": "jyotirmayee_or_edtech",
+  "name": "jyotirmayee",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "edtech",
+  "desc": "clear, patient teacher",
+  "f0": 238.8,
+  "cast": true
+ },
+ {
+  "id": "barsha_or_stories",
+  "name": "barsha",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 271.2,
+  "cast": true
+ },
+ {
+  "id": "snigdha_or_customer",
+  "name": "snigdha",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 228.6,
+  "cast": true
+ },
+ {
+  "id": "ipsita_or_customer",
+  "name": "ipsita",
+  "lang": "od-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 190.5,
+  "cast": true
+ },
+ {
+  "id": "ashis_or_customer",
+  "name": "ashis",
+  "lang": "od-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 140.4,
+  "cast": true
+ },
+ {
+  "id": "niranjan_or_companion",
+  "name": "niranjan",
+  "lang": "od-IN",
+  "gender": "male",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 181.8,
+  "cast": false
+ },
+ {
+  "id": "sahana_kn_customer",
+  "name": "sahana",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 222.2,
+  "cast": true
+ },
+ {
+  "id": "spoorthi_kn_customer",
+  "name": "spoorthi",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 275.9,
+  "cast": true
+ },
+ {
+  "id": "hamsa_kn_narration",
+  "name": "hamsa",
+  "lang": "kn-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 258.1,
+  "cast": true
+ },
+ {
+  "id": "darshan_kn_customer",
+  "name": "darshan",
+  "lang": "kn-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 158.4,
+  "cast": false
+ },
+ {
+  "id": "prajwal_kn_narration",
+  "name": "prajwal",
+  "lang": "kn-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 173.0,
+  "cast": false
+ },
+ {
+  "id": "manjunath_kn_ivr",
+  "name": "manjunath",
+  "lang": "kn-IN",
+  "gender": "male",
+  "style": "ivr",
+  "desc": "neutral, clear adult",
+  "f0": 146.8,
+  "cast": false
+ },
+ {
+  "id": "yashas_kn_sales",
+  "name": "yashas",
+  "lang": "kn-IN",
+  "gender": "male",
+  "style": "sales",
+  "desc": "neutral, clear adult",
+  "f0": 213.3,
+  "cast": false
+ },
+ {
+  "id": "anagha_ml_companion",
+  "name": "anagha",
+  "lang": "ml-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 191.6,
+  "cast": true
+ },
+ {
+  "id": "nimisha_ml_companion",
+  "name": "nimisha",
+  "lang": "ml-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 168.4,
+  "cast": false
+ },
+ {
+  "id": "midhun_ml_companion",
+  "name": "midhun",
+  "lang": "ml-IN",
+  "gender": "male",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 129.0,
+  "cast": true
+ },
+ {
+  "id": "sreejith_ml_customer",
+  "name": "sreejith",
+  "lang": "ml-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 149.5,
+  "cast": false
+ },
+ {
+  "id": "meenakshi_ta_narration",
+  "name": "meenakshi",
+  "lang": "ta-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 310.7,
+  "cast": true
+ },
+ {
+  "id": "nila_ta_customer",
+  "name": "nila",
+  "lang": "ta-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 290.9,
+  "cast": true
+ },
+ {
+  "id": "thenmozhi_ta_customer",
+  "name": "thenmozhi",
+  "lang": "ta-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 275.9,
+  "cast": true
+ },
+ {
+  "id": "senthil_ta_documentary",
+  "name": "senthil",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "documentary",
+  "desc": "mature, grave, authoritative",
+  "f0": 120.3,
+  "cast": true
+ },
+ {
+  "id": "arun_ta_customer",
+  "name": "arun",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 136.8,
+  "cast": true
+ },
+ {
+  "id": "ilango_ta_customer",
+  "name": "ilango",
+  "lang": "ta-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 153.8,
+  "cast": false
+ },
+ {
+  "id": "sravani_te_companion",
+  "name": "sravani",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 280.7,
+  "cast": true
+ },
+ {
+  "id": "lavanya_te_narration",
+  "name": "lavanya",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 235.3,
+  "cast": true
+ },
+ {
+  "id": "harika_te_stories_dramatic",
+  "name": "harika",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "stories_dramatic",
+  "desc": "a dramatic storyteller with big emotional range",
+  "f0": 301.9,
+  "cast": true
+ },
+ {
+  "id": "bindu_te_customer",
+  "name": "bindu",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 250.0,
+  "cast": true
+ },
+ {
+  "id": "mounika_te_narration",
+  "name": "mounika",
+  "lang": "te-IN",
+  "gender": "female",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 304.8,
+  "cast": true
+ },
+ {
+  "id": "charan_te_companion",
+  "name": "charan",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "companion",
+  "desc": "warm and caring",
+  "f0": 122.6,
+  "cast": true
+ },
+ {
+  "id": "chiranjeevi_te_stories",
+  "name": "chiranjeevi",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "stories",
+  "desc": "a storyteller",
+  "f0": 144.1,
+  "cast": true
+ },
+ {
+  "id": "raviteja_te_narration",
+  "name": "raviteja",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 197.5,
+  "cast": false
+ },
+ {
+  "id": "venkat_te_narration",
+  "name": "venkat",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "narration",
+  "desc": "a steady narrator",
+  "f0": 144.8,
+  "cast": true
+ },
+ {
+  "id": "srinath_te_customer",
+  "name": "srinath",
+  "lang": "te-IN",
+  "gender": "male",
+  "style": "customer",
+  "desc": "neutral, clear adult",
+  "f0": 150.9,
+  "cast": false
+ }
+]
