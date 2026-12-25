@@ -269,3 +269,13 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 | Sample page 1 | A saved performance | `public/sample/ma/`, recorded 25 Dec 2026; page 2 runs live |
 | Dashboard on the hosted link | Not yet | The hosted link runs the first player |
 
+## What can go wrong, and the test for it
+
+| The problem | The test |
+|---|---|
+| A long story pushes out its latest part | `a long story keeps its most recent part` |
+| A saved position points at a page that was removed | `a saved position on a removed page goes back to the start` |
+| Changing one voice changes another role | `recasting one role changes only that role's voice and recordings` |
+| A raw service error reaches the screen | `a raw service reply never reaches the listener` |
+| A small language has too few voices | `a language with too few voices borrows Hindi and English ones` |
+
