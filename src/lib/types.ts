@@ -29,7 +29,7 @@ export type CastMember = {
   age: "child" | "young" | "adult" | "old";
   traits: string;
   /** Voice per listening language, chosen by Prism. */
-  voices: Partial<Record<Lang, { voice: string; confidence: number; pitch: number }>>;
+  voices: Partial<Record<Lang, Voice>>;
 };
 
 export type Segment = {
@@ -49,7 +49,7 @@ export type Page = {
   timings?: { readMs?: number; directMs?: number; castMs?: number };
 };
 
-export type Voice = { voice: string; confidence: number; pitch: number };
+export type Voice = { voice: string; confidence: number; pitch: number; manual?: boolean /* picked by the listener, not Prism */ };
 
 export type Book = {
   id: string;
@@ -60,5 +60,6 @@ export type Book = {
   pages: Page[];
   source?: string;
   recorded?: { at: string; director: string };
+  touched?: boolean; // the sample book, once the listener has changed it
   nextImage?: string; // sample book: the following page, performed live on request
 };
