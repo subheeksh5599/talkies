@@ -118,3 +118,16 @@ So there were three things to get right: find the speaker of every line, keep ea
 6. Characters you can stop and question, by voice or by typing.
 7. A dashboard around all of it, with a script, a cast list, a voice catalog and a library.
 
+## Why Sarvam
+
+| What Talkies needs | Sarvam product | Called from |
+|---|---|---|
+| Read an old Indian-language print from a photo | Document AI | `src/lib/reader.ts` |
+| Name the language of a page or a typed question | Text language ID | `src/lib/reader.ts` |
+| Label who speaks every piece, and how | Token Factory model | `src/lib/director.ts` |
+| Choose one voice out of dozens, with a probability for each | Prism | `src/lib/casting.ts` |
+| Speak a line in a mood | Bulbul v4 Flash | `src/lib/voice.ts` |
+| Hear a spoken question and catch the book's names | Saaras v4 | `src/lib/ear.ts` |
+| Answer as a character, and write the recap | Sarvam 105B | `src/lib/character.ts`, `src/lib/recap.ts` |
+| Perform a Hindi book in Tamil | Mayura | `src/lib/reader.ts` |
+
