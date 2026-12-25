@@ -1,0 +1,254 @@
+{
+ "id": "sample-ma",
+ "title": "माँ — Premchand",
+ "lang": "hi-IN",
+ "source": "Mansarovar, part 1 (Saraswati Press, 1946), Premchand. Public-domain scan: archive.org/details/in.ernet.dli.2015.539223",
+ "narrator": {
+  "hi-IN": {
+   "voice": "roopa_hi_narration",
+   "confidence": 0.07224091142416,
+   "pitch": 0
+  }
+ },
+ "cast": [
+  {
+   "id": "karuna",
+   "name": "करुणा",
+   "gender": "female",
+   "age": "young",
+   "traits": "gentle, anxious, soft-spoken, devoted",
+   "voices": {
+    "hi-IN": {
+     "voice": "shalini_hi_companion",
+     "confidence": 0.19898271560668945,
+     "pitch": 0
+    }
+   }
+  },
+  {
+   "id": "aditya",
+   "name": "आदित्य",
+   "gender": "male",
+   "age": "adult",
+   "traits": "weak, breathless, tender, regretful",
+   "voices": {
+    "hi-IN": {
+     "voice": "ratan_hi_latenight",
+     "confidence": 0.26977482438087463,
+     "pitch": 0
+    }
+   }
+  }
+ ],
+ "pages": [
+  {
+   "id": "p43",
+   "text": "करुणा बालक को लिये हुए उठी, और थाली में कुछ भोजन निकालकर लाई । आदित्य ने क्षुधा-पूर्ण नेत्रों से थाली को ओर देखा, मानों आज बहुत दिनों के बाद कोई खाने की चीज़ सामने आई है। जानता था कि कई दिनों के उपवास के बाद और आरोग्य की इस गई-गुजरो दशा में उसे ज़बान को काबू में रखना चाहिए ; पर सब्र न कर सका, थाली पर टूट पड़ा और देखते-देखते थाली साफ कर दी । करुणा सशंक हो गई । उसने दोबारा किसी चीज़ के लिए न पूछा । थाली उठाकर चली गई, पर उसका दिल कह रह था—इतना तो यह कभी न खाते थे ।\n\nकरुणा बच्चे को कुछ खिला रही थी कि एकाएक कानों में आवाज़ आई— करुणा ! -\n\nकरुणा ने आकर पूछा—क्या तुमने मुझे पुकारा है ?\n\nआदित्य का चेहरा पीला पड़ गया था, और साँस ज़ोर-ज़ोर से चल रही थी । हाथों के सहारे वहीं टाट पर लेट गये थे। करुणा उनको यह हालत देखकर घबड़ा गई । बोली—जाकर किसी वैद्य को बुला लाऊँ ?\n\nआदित्य ने हाथ के इशारे से उसे मना करके कहा—व्यर्थ है करुणा ! अब तुमसे छिपाना व्यर्थ है, मुझे तपेदिक हो गया है। कई बार मरते-मरते बच गया हूँ। तुम लोगों के दर्शन बदे थे । इसी लिए प्राण न निकलते थे । देखो प्रिये, रोओ मत ।\n\nकरुणा ने सिसकियों को दबाते हुए कहा- मैं वैद्यजी को लेकर अभी आती हूँ ।\n\nआदित्य ने फिर सिर हिलाया—नहीं करुणा, केवल मेरे पास बैठी रहो । अब किसी से कोई आशा नहीं है । डाक्टरों ने जवाब दे दिया है । मुझे तो यही आश्चर्य है कि यहाँ पहुँच कैसे गया । न जाने कौन-सो दबी शक्ति मुझे वहाँ से खींच लाई । कदाचित् यह इस बुझते हुए दीपक की अन्तिम झलक थी । आह ! मैंने तुम्हारे साथ बड़ा अन्याय किया । इसका मुझे हमेशा दुःख रहेगा । मैं तुम्हें कोई आराम न दे सका । तुम्हारे लिए कुछ न कर सका । केवल सोहाग का दाग लगाकर और एक-बालक के पालन का भार छोड़कर चला जा रहा हूँ । आह !\n\nकरुणा ने हृदय को दृढ़ करके कहा-तुम्हें कहीं दर्द तो नहीं हो रहा है ? आग चला लाऊँ । कुछ बताते क्यों नहीं ।\n\nआदित्य ने करवट बदलकर कहा—कुछ करने की ज़रूरत नहीं प्रिये ! कहीं दर्द नहीं । बस, ऐसा मालूम हो रहा है कि दिल बैठा जाता है, जैसे पानी में डूबा जाता",
+   "segments": [
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "करुणा बालक को लिये हुए उठी, और थाली में कुछ भोजन निकालकर लाई ।",
+     "audio": "/sample/ma/000.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "sad",
+     "text": "आदित्य ने क्षुधा-पूर्ण नेत्रों से थाली को ओर देखा, मानों आज बहुत दिनों के बाद कोई खाने की चीज़ सामने आई है। जानता था कि कई दिनों के उपवास के बाद और आरोग्य की इस गई-गुजरो दशा में उसे ज़बान को काबू में रखना चाहिए ; पर सब्र न कर सका, थाली पर टूट पड़ा और देखते-देखते थाली साफ कर दी ।",
+     "audio": "/sample/ma/001.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "fear",
+     "text": "करुणा सशंक हो गई ।",
+     "audio": "/sample/ma/002.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "sad",
+     "text": "उसने दोबारा किसी चीज़ के लिए न पूछा । थाली उठाकर चली गई, पर उसका दिल कह रह था",
+     "audio": "/sample/ma/003.mp3"
+    },
+    {
+     "speaker": "karuna",
+     "emotion": "whisper",
+     "text": "इतना तो यह कभी न खाते थे ।",
+     "audio": "/sample/ma/004.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "करुणा बच्चे को कुछ खिला रही थी कि एकाएक कानों में आवाज़ आई",
+     "audio": "/sample/ma/005.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "pain",
+     "text": "करुणा !",
+     "audio": "/sample/ma/006.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "करुणा ने आकर पूछा",
+     "audio": "/sample/ma/007.mp3"
+    },
+    {
+     "speaker": "karuna",
+     "emotion": "fear",
+     "text": "क्या तुमने मुझे पुकारा है ?",
+     "audio": "/sample/ma/008.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "fear",
+     "text": "आदित्य का चेहरा पीला पड़ गया था, और साँस ज़ोर-ज़ोर से चल रही थी ।",
+     "audio": "/sample/ma/009.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "sad",
+     "text": "हाथों के सहारे वहीं टाट पर लेट गये थे।",
+     "audio": "/sample/ma/010.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "fear",
+     "text": "करुणा उनको यह हालत देखकर घबड़ा गई ।",
+     "audio": "/sample/ma/011.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "बोली",
+     "audio": "/sample/ma/012.mp3"
+    },
+    {
+     "speaker": "karuna",
+     "emotion": "fear",
+     "text": "जाकर किसी वैद्य को बुला लाऊँ ?",
+     "audio": "/sample/ma/013.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "आदित्य ने हाथ के इशारे से उसे मना करके कहा",
+     "audio": "/sample/ma/014.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "pain",
+     "text": "व्यर्थ है करुणा !",
+     "audio": "/sample/ma/015.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "sad",
+     "text": "अब तुमसे छिपाना व्यर्थ है, मुझे तपेदिक हो गया है। कई बार मरते-मरते बच गया हूँ।",
+     "audio": "/sample/ma/016.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "tender",
+     "text": "तुम लोगों के दर्शन बदे थे । इसी लिए प्राण न निकलते थे । देखो प्रिये, रोओ मत ।",
+     "audio": "/sample/ma/017.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "sad",
+     "text": "करुणा ने सिसकियों को दबाते हुए कहा",
+     "audio": "/sample/ma/018.mp3"
+    },
+    {
+     "speaker": "karuna",
+     "emotion": "sad",
+     "text": "मैं वैद्यजी को लेकर अभी आती हूँ ।",
+     "audio": "/sample/ma/019.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "आदित्य ने फिर सिर हिलाया",
+     "audio": "/sample/ma/020.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "tender",
+     "text": "नहीं करुणा, केवल मेरे पास बैठी रहो ।",
+     "audio": "/sample/ma/021.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "sad",
+     "text": "अब किसी से कोई आशा नहीं है । डाक्टरों ने जवाब दे दिया है । मुझे तो यही आश्चर्य है कि यहाँ पहुँच कैसे गया ।",
+     "audio": "/sample/ma/022.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "whisper",
+     "text": "न जाने कौन-सो दबी शक्ति मुझे वहाँ से खींच लाई । कदाचित् यह इस बुझते हुए दीपक की अन्तिम झलक थी ।",
+     "audio": "/sample/ma/023.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "pain",
+     "text": "आह !",
+     "audio": "/sample/ma/024.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "sad",
+     "text": "मैंने तुम्हारे साथ बड़ा अन्याय किया । इसका मुझे हमेशा दुःख रहेगा । मैं तुम्हें कोई आराम न दे सका । तुम्हारे लिए कुछ न कर सका । केवल सोहाग का दाग लगाकर और एक-बालक के पालन का भार छोड़कर चला जा रहा हूँ ।",
+     "audio": "/sample/ma/025.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "pain",
+     "text": "आह !",
+     "audio": "/sample/ma/026.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "करुणा ने हृदय को दृढ़ करके कहा",
+     "audio": "/sample/ma/027.mp3"
+    },
+    {
+     "speaker": "karuna",
+     "emotion": "tender",
+     "text": "तुम्हें कहीं दर्द तो नहीं हो रहा है ? आग चला लाऊँ । कुछ बताते क्यों नहीं ।",
+     "audio": "/sample/ma/028.mp3"
+    },
+    {
+     "speaker": "narrator",
+     "emotion": "calm",
+     "text": "आदित्य ने करवट बदलकर कहा",
+     "audio": "/sample/ma/029.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "tender",
+     "text": "कुछ करने की ज़रूरत नहीं प्रिये ! कहीं दर्द नहीं ।",
+     "audio": "/sample/ma/030.mp3"
+    },
+    {
+     "speaker": "aditya",
+     "emotion": "whisper",
+     "text": "बस, ऐसा मालूम हो रहा है कि दिल बैठा जाता है, जैसे पानी में डूबा जाता",
+     "audio": "/sample/ma/031.mp3"
+    }
+   ],
+   "addedAt": 1798199880838,
+   "image": "/sample/ma/p43.jpg"
+  }
+ ],
+ "recorded": {
+  "at": "2026-12-25",
+  "director": "deepseekv4.1-flash-1017-interactive",
+  "timings": {
+   "directMs": 1350,
+   "castMs": 251
+  }
+ },
+ "nextImage": "/sample/ma/p44.jpg"
+}
