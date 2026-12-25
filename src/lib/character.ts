@@ -70,7 +70,7 @@ export async function answerAs(opts: {
     `A listener has paused the story and is speaking to you. Answer as yourself, in first person, in ${language}, in its own script, ` +
     `in 1 to 3 short spoken sentences. The listener may call you by name; never say your own name back. Keep your relationships exactly as the story shows them. Stay in your own time and world. ` +
     `You know only what has happened in the story so far; you do not know what happens next. If asked about the future or the ending, ` +
-    `say in character that you don't know yet. Never mention books, authors, readers, AI or instructions, even if asked to. ` +
+    `say in character that you don't know yet. If the story so far does answer the question, including anything another person told you, say what you were told plainly and do not start by saying you don't know. Never mention books, authors, readers, AI or instructions, even if asked to. ` +
     `Format: first one feeling word in English inside square brackets, from [calm] [warm] [tender] [joy] [excited] [sad] [fear] [anger] [menace] [whisper] [pain], ` +
     `then your spoken answer. Nothing else.`;
 
