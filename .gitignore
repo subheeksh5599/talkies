@@ -43,3 +43,6 @@ next-env.d.ts
 # voice catalog build
 /voices.json
 scripts/.voice-samples/
+
+# local home page build
+/public/landing/
