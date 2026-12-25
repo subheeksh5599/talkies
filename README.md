@@ -375,3 +375,20 @@ tests/                  41 tests
 | `npm run lint` | ESLint |
 | `node scripts/no_spoilers.mjs <url>` | Ask Karuna the same question at lines 9 and 32 |
 
+## Tests
+
+| File | Tests | Covers |
+|---|---|---|
+| `tests/book.test.ts` | 8 | Lines, positions, recasting, what is sent with a question |
+| `tests/split.test.ts` | 6 | Cutting a page without changing it |
+| `tests/spoilers.test.ts` | 6 | Where the story is cut |
+| `tests/catalog.test.ts` | 5 | The voice catalog and the sample book |
+| `tests/casting.test.ts` | 4 | One voice per role |
+| `tests/ear.test.ts` | 4 | Recordings from real browsers |
+| `tests/director.test.ts` | 3 | Joining pieces into spoken lines |
+| `tests/errors.test.ts` | 3 | Messages people can read |
+| `tests/waveform.test.ts` | 2 | Loudness bars |
+| **Total** | **41** | |
+
+Casting and recording tests replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live check is `scripts/no_spoilers.mjs`.
+
