@@ -102,3 +102,9 @@ The answers are written fresh each time, so the wording changes between runs. Wh
 - **Not a chatbot about a book.** You talk to a person inside the story, at the moment you stopped.
 - **Not a book store.** Bring your own page. Books stay in your browser.
 
+## The problem I set out to solve
+
+A page of Hindi prose is hard to hand to a plain text-to-speech voice. Dialogue is often marked by nothing but a dash after the verb: `करुणा ने पूछा-क्या तुमने मुझे पुकारा है?` There are no quotation marks, and in a two-person conversation the next line may not name a speaker at all. Read in one flat voice, you cannot tell who is talking.
+
+So there were three things to get right: find the speaker of every line, keep each person's voice the same from page to page, and never lose or invent a word along the way.
+
