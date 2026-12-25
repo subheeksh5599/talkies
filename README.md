@@ -279,3 +279,17 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 | A raw service error reaches the screen | `a raw service reply never reaches the listener` |
 | A small language has too few voices | `a language with too few voices borrows Hindi and English ones` |
 
+## The app
+
+`/dashboard` keeps one performance playing while you move between pages.
+
+| Page | What you do there |
+|---|---|
+| Perform | Read the script with speaker and mood beside every line. Click a line to play from it, show the photo next to it, or hear a recap |
+| Ask a character | Drag the slider to where the story stops, then type or speak |
+| Cast | See every role, its voice, pitch and line count. Hear a role or give it another voice |
+| Voices | Search the 220 voices and try any of them on the line you stopped on |
+| Library | Open, rename and remove books. See how long each page took to read, direct and cast |
+
+The first single-page player is at `/player`.
+
