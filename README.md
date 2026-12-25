@@ -41,3 +41,31 @@ Point a phone at the page instead. About six seconds later a narrator starts rea
 
 The first book is Premchand's *माँ*, read straight off a scan of a 1946 print.
 
+## Table of contents
+
+- [Live status](#live-status)
+- [The 20-second pitch](#the-20-second-pitch)
+- [See it in one command](#-see-it-in-one-command)
+- [Verify the no-spoilers rule](#verify-the-no-spoilers-rule)
+- [What Talkies is NOT](#what-talkies-is-not)
+- [The problem I set out to solve](#the-problem-i-set-out-to-solve)
+- [What I built](#what-i-built)
+- [Why Sarvam](#why-sarvam)
+- [Architecture](#architecture)
+- [From photo to performance, step by step](#from-photo-to-performance-step-by-step)
+- [Where each guarantee is enforced](#where-each-guarantee-is-enforced)
+- [What was measured](#what-was-measured)
+- [Engineering decisions and the traps that taught me something](#engineering-decisions-and-the-traps-that-taught-me-something)
+- [What's real: the status table](#whats-real--the-status-table)
+- [What can go wrong, and the test for it](#what-can-go-wrong-and-the-test-for-it)
+- [The app](#the-app)
+- [Run it locally](#run-it-locally)
+- [Configuration](#configuration)
+- [Limitations](#limitations)
+- [Security and privacy](#security-and-privacy)
+- [Tech stack](#tech-stack)
+- [Project layout](#project-layout)
+- [Command reference](#command-reference)
+- [Tests](#tests)
+- [License](#license)
+
