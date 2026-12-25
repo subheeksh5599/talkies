@@ -332,3 +332,13 @@ npm run dev                     # http://localhost:3000
 - Uploads are limited in size, and typed questions to 500 characters.
 - The routes have no login or rate limit. Add one before you share a public deployment.
 
+## Tech stack
+
+| Part | Used for |
+|---|---|
+| Next.js 16, React 19, TypeScript | App and API routes |
+| Zustand | The shared stage |
+| Tailwind CSS 4, Base UI, Lucide | Dashboard interface |
+| Vitest | Tests |
+| Python | Building and measuring the voice catalog |
+
