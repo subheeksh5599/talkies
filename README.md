@@ -256,3 +256,16 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 - **"Say you don't know" is too easy to obey.** With that rule first, Karuna sometimes denied knowing what Aditya had just told her. The prompt now makes her look through what she was told before she may say it. In 30 live runs across English, Hindi and Tamil, she didn't know at line 9 and did at line 32 every time.
 - **Silence can come back as a name.** The recogniser is primed with character names, so an empty recording sometimes returned "Karuna". A lone name is treated as no question.
 
+## What's real — the status table
+
+| Item | Status | Proof |
+|---|---|---|
+| Photo to performed page | Working | `src/app/api/read/route.ts`, `src/app/api/direct/route.ts` |
+| Same voices across pages | Working | `tests/casting.test.ts` |
+| Spoken and typed questions | Working | `src/app/api/ask/route.ts`, `tests/ear.test.ts` |
+| Listening in 10 Indian languages and English | Working | `src/app/api/translate/route.ts` |
+| Recap | Working | `src/lib/recap.ts` |
+| Hand-picked voices, with undo | Working | `src/components/dash/cast.tsx`, `tests/book.test.ts` |
+| Sample page 1 | A saved performance | `public/sample/ma/`, recorded 25 Dec 2026; page 2 runs live |
+| Dashboard on the hosted link | Not yet | The hosted link runs the first player |
+
