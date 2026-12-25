@@ -1,0 +1,26 @@
+// Hearing the reader: Saaras v4 turns a spoken question (up to 30 s) into text and names its language.
+
+import { sarvam } from "./sarvam";
+import { LANGS, type Lang } from "./types";
+
+export const STT_MODEL = "saaras:v4";
+
+export type Heard = { text: string; lang: Lang | null; ms: number };
+
+/** Transcribe a short recording. `names` biases recognition toward the book's character names. */
+export async function hear(audio: Blob, opts: { names?: string[]; lang?: Lang } = {}): Promise<Heard> {
+  const t = Date.now();
+  const form = new FormData();
+  form.append("file", audio, (audio as File).name || "question.webm");
+  form.append("model", STT_MODEL);
+  form.append("mode", "transcribe");
+  form.append("language_code", opts.lang ?? "unknown");
+  const keyterms = [...new Set((opts.names ?? []).map((n) => n.trim()).filter((n) => n && n.length <= 64))].slice(0, 50);
+  if (keyterms.length) form.append("keyterms", JSON.stringify(keyterms));
+  const res = await sarvam<{ transcript: string; language_code: string | null }>("hearing", "/speech-to-text", {
+    body: form,
+    timeoutMs: 45_000,
+  });
+  const lang = LANGS.some((l) => l.code === res.language_code) ? (res.language_code as Lang) : null;
+  return { text: (res.transcript ?? "").trim(), lang, ms: Date.now() - t };
+}
