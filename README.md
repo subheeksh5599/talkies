@@ -108,3 +108,13 @@ A page of Hindi prose is hard to hand to a plain text-to-speech voice. Dialogue 
 
 So there were three things to get right: find the speaker of every line, keep each person's voice the same from page to page, and never lose or invent a word along the way.
 
+## What I built
+
+1. A reader that turns a photo of an old print into clean paragraphs.
+2. A splitter that cuts prose into performable pieces and knows Hindi speech verbs.
+3. A director that labels every piece with a speaker and one of 11 moods.
+4. A casting step that picks a voice for each new character from 220 measured voices.
+5. A stage that plays the page, fetching the next lines while the current one is speaking.
+6. Characters you can stop and question, by voice or by typing.
+7. A dashboard around all of it, with a script, a cast list, a voice catalog and a library.
+
