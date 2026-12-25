@@ -247,3 +247,12 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 
 **The voices.** `src/lib/voices.json` lists 261 Bulbul v4 Flash personas. `scripts/measure_voice_pitch.py` had each one speak a line and measured its median pitch. Casting is offered only the 220 whose name and measured pitch agree. They run from 76 to 348 Hz.
 
+## Engineering decisions and the traps that taught me something
+
+- **The model labels, it does not write.** Asking a model to return the script risks a dropped or improved sentence. Talkies numbers the pieces and asks for labels, so the text you hear comes from the page.
+- **A hyphen is not always a dash.** Splitting on every hyphen broke `मरते-मरते` in half. An unspaced hyphen now splits only after a speech verb.
+- **Browsers label recordings `audio/webm;codecs=opus`.** The speech service accepts only `audio/webm`, so every question asked through a real microphone failed while typed ones worked. The type is now trimmed before sending, and a test holds it there.
+- **Memory can make a character forget.** Karuna's earlier "I don't know" was sent back as chat history, and she repeated it after being told the answer. Only turns from the same line are sent now.
+- **"Say you don't know" is too easy to obey.** With that rule first, Karuna sometimes denied knowing what Aditya had just told her. The prompt now makes her look through what she was told before she may say it. In 30 live runs across English, Hindi and Tamil, she didn't know at line 9 and did at line 32 every time.
+- **Silence can come back as a name.** The recogniser is primed with character names, so an empty recording sometimes returned "Karuna". A lone name is treated as no question.
+
