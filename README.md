@@ -217,3 +217,16 @@ All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
 
 The cast list belongs to the book. A character found on page 1 is passed to the director on page 2, so "the boy", a nickname or "he" still maps to the same person and the same voice.
 
+## Where each guarantee is enforced
+
+| Guarantee | Module | The test that covers it |
+|---|---|---|
+| No later line reaches a character | `src/lib/character.ts` | `no later line reaches the model, at any stopping point` |
+| Cutting a page never changes its words | `src/lib/split.ts` | `no letter of the real page is lost or added by cutting it` |
+| Two roles never share a voice | `src/lib/casting.ts` | `two roles that want the same voice get different ones` |
+| A voice stays with its character on later pages | `src/lib/casting.ts` | `a voice already used on an earlier page is not given to a newcomer` |
+| A character who hasn't spoken can't be asked | `src/lib/book.ts` | `a character can be asked only after their first line` |
+| Only voices with a measured pitch are cast | `src/lib/voices.json` | `every voice offered to casting has a gender and a measured pitch` |
+
+If a language runs out of separate voices, the second role is shifted in pitch so the two still sound different.
+
