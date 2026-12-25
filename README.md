@@ -33,3 +33,11 @@ what a character knows  = the lines you have heard, and nothing after
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
 | Tests | 41 passing | `npm test`, no key needed |
 
+## The 20-second pitch
+
+Many people understand a story in Hindi, Tamil or Bengali better by ear than on the page, and an old print on the shelf rarely comes with an audiobook.
+
+Point a phone at the page instead. About six seconds later a narrator starts reading, and when Karuna speaks, a different person speaks. If you lose the thread, stop and ask her. She tells you what has happened to her so far, and she cannot give away the ending, because the ending was never sent to her.
+
+The first book is Premchand's *माँ*, read straight off a scan of a 1946 print.
+
