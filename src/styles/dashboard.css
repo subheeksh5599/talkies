@@ -1,0 +1,76 @@
+/* Hallmark · shape: app screen · scope: app · genre: editorial · theme: the project's own (Talkies landing: warm ink, amber, paper) · signature: the prompt-book script, a cue column of who speaks and how beside every printed line · nav: collapsible sidebar with the shelf in it · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, a player could be a music app; led with the script and its cue column instead of cover art */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+@import "./shadcn-variants.css";
+@import "./tokens.css";
+@source "../components/ui";
+@source "../components/dash";
+@source "../app/dashboard";
+
+/* one light theme: without this Tailwind follows the visitor's OS */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+  --font-sans: var(--ui), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-sans);
+  --font-script: var(--script), "Noto Serif Bengali", "Noto Serif Tamil", "Noto Serif Telugu", "Noto Serif Kannada", "Noto Serif Malayalam", "Noto Serif Gujarati", "Noto Serif Gurmukhi", "Noto Serif Oriya", Georgia, serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--muted);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--muted);
+  --color-accent-foreground: var(--foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--field-edge);
+  --color-ring: var(--ring);
+  --color-lamp: var(--lamp);
+  --color-lamp-wash: var(--lamp-wash);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--foreground);
+  --color-sidebar-primary: var(--primary);
+  --color-sidebar-primary-foreground: var(--primary-foreground);
+  --color-sidebar-accent: var(--sidebar-active);
+  --color-sidebar-accent-foreground: var(--foreground);
+  --color-sidebar-border: var(--border);
+  --color-sidebar-ring: var(--ring);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html, body { overflow-x: clip; }
+  body { background: var(--sidebar); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  button, select, [role="button"], [role="menuitem"] { cursor: pointer; }
+  h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+  button:active { translate: 0 1px; }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+  ::selection { background: var(--lamp); color: var(--foreground); }
+}
+
+@utility num { font-variant-numeric: tabular-nums; }
+
+/* the story-stops-here slider */
+.stop-range { appearance: none; background: transparent; height: 24px; }
+.stop-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--foreground) var(--at), var(--border) var(--at)); }
+.stop-range::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--foreground) var(--at), var(--border) var(--at)); }
+.stop-range::-webkit-slider-thumb { appearance: none; margin-top: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 2px solid var(--foreground); }
+.stop-range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--card); border: 2px solid var(--foreground); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
