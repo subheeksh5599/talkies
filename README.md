@@ -69,3 +69,16 @@ The first book is Premchand's *माँ*, read straight off a scan of a 1946 pr
 - [Tests](#tests)
 - [License](#license)
 
+## ▶ See it in one command
+
+After `npm install`, this runs without a key:
+
+```
+$ npm test
+ RUN  v5.1.2 /Users/subheeksh/talkies
+ Test Files  9 passed (9)
+      Tests  41 passed (41)
+   Start at  21:38:15
+   Duration  125ms (transform 58%, import 22%, tests 15%, worker 5%)
+```
+
