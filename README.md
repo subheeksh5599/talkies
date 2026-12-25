@@ -131,3 +131,76 @@ So there were three things to get right: find the speaker of every line, keep ea
 | Answer as a character, and write the recap | Sarvam 105B | `src/lib/character.ts`, `src/lib/recap.ts` |
 | Perform a Hindi book in Tamil | Mayura | `src/lib/reader.ts` |
 
+## Architecture
+
+```mermaid
+flowchart TB
+  subgraph Browser
+    direction LR
+    dash["dash/*<br/>five pages"] --> stage["stage.ts<br/>playback, asking, casting"]
+    stage --> store["store.ts + photos.ts<br/>books and photos on this device"]
+  end
+  subgraph Server["Next.js routes"]
+    direction LR
+    read["/api/read"]
+    direct["/api/direct"]
+    speak["/api/speak"]
+    ask["/api/ask"]
+    more["/api/translate<br/>/api/recap"]
+  end
+  subgraph Sarvam
+    direction LR
+    doc["Document AI"]
+    tf["Token Factory"]
+    prism["Prism"]
+    bulbul["Bulbul v4 Flash"]
+    saaras["Saaras v4"]
+    llm["Sarvam 105B"]
+    mayura["Mayura"]
+  end
+  stage --> read --> doc
+  stage --> direct --> tf
+  direct --> prism
+  stage --> speak --> bulbul
+  stage --> ask --> saaras
+  ask --> llm
+  ask --> bulbul
+  stage --> more --> mayura
+  more --> llm
+  more --> prism
+```
+
+The browser holds the book and sends only what a step needs. The server holds the API key and no books. Every Sarvam call goes through `src/lib/sarvam.ts`, which retries when the service is busy and names the step that failed.
+
+One spoken question, start to finish:
+
+```mermaid
+sequenceDiagram
+  participant L as Listener
+  participant B as Browser
+  participant A as /api/ask
+  participant S as Sarvam
+  L->>B: stops at line 14 and speaks
+  B->>A: recording, book, position, character
+  A->>S: Saaras v4, primed with the character names
+  S-->>A: the question and its language
+  A->>A: cut the story at line 14
+  A->>S: Sarvam 105B, as the character
+  S-->>A: a mood and an answer
+  A->>S: Bulbul, in the character's voice
+  S-->>A: audio
+  A-->>B: question, answer, audio, timings
+  B-->>L: the character answers
+```
+
+All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
+
+| Route | Does |
+|---|---|
+| `/api/read` | Photo or one-page PDF to paragraphs and a language |
+| `/api/direct` | Paragraphs to spoken lines, plus voices for new characters |
+| `/api/speak` | One line to mp3 |
+| `/api/ask` | One question to one character, spoken or typed |
+| `/api/translate` | Lines in another language, with every role cast again |
+| `/api/recap` | A short "previously on" |
+
