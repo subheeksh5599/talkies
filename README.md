@@ -204,3 +204,16 @@ All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
 | `/api/translate` | Lines in another language, with every role cast again |
 | `/api/recap` | A short "previously on" |
 
+## From photo to performance, step by step
+
+| Step | What happens | Why it is there |
+|---|---|---|
+| 1. Read | Document AI parses the photo, then the language is identified | Old prints in eleven languages come back as paragraphs in reading order |
+| 2. Cut | `src/lib/split.ts` cuts at sentence ends, quotes and dialogue dashes | It knows the speech verbs, so `मरते-मरते` stays whole |
+| 3. Direct | A model labels each numbered piece with a speaker and a mood | It returns labels, never text |
+| 4. Cast | Prism ranks the catalog for every new role in one call | The best voice nobody else is using wins |
+| 5. Perform | Bulbul speaks each line; mood sets pace, pitch and loudness | The first line plays while the next ones are fetched |
+| 6. Ask | The story is cut at your line, then the character answers | A character cannot spoil what it was never sent |
+
+The cast list belongs to the book. A character found on page 1 is passed to the director on page 2, so "the boy", a nickname or "he" still maps to the same person and the same voice.
+
