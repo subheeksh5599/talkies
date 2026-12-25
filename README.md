@@ -95,3 +95,10 @@ Stopped at line 32: Aditya told me that the doctors have given up and there is n
 
 The answers are written fresh each time, so the wording changes between runs. What she knows does not.
 
+## What Talkies is NOT
+
+- **Not a summary.** Every word you hear in the original language is on the page. The model puts numbers on pieces of text and never rewrites them.
+- **Not one voice reading everything.** The narrator and each character are separate voices, and nobody shares one.
+- **Not a chatbot about a book.** You talk to a person inside the story, at the moment you stopped.
+- **Not a book store.** Bring your own page. Books stay in your browser.
+
