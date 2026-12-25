@@ -230,3 +230,20 @@ The cast list belongs to the book. A character found on page 1 is passed to the 
 
 If a language runs out of separate voices, the second role is shifted in pitch so the two still sound different.
 
+## What was measured
+
+Page 43 of *Mansarovar, part 1*, from a [1946 scan](https://archive.org/details/in.ernet.dli.2015.539223), on a local server with real calls:
+
+| Step | Time |
+|---|---|
+| Reading the photo | 3.5 s |
+| Directing 47 pieces into 32 spoken lines | 1.4 s |
+| Casting a narrator and two characters | 0.3 s |
+| First line on air, from sending the photo | about 6 s |
+
+Every speaker label on that page was correct, including the untagged lines of a two-person conversation.
+
+A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: hearing 0.24 s, answer 0.18 s, voice 0.84 s.
+
+**The voices.** `src/lib/voices.json` lists 261 Bulbul v4 Flash personas. `scripts/measure_voice_pitch.py` had each one speak a line and measured its median pitch. Casting is offered only the 220 whose name and measured pitch agree. They run from 76 to 348 Hz.
+
