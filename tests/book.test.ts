@@ -1,0 +1,55 @@
+import { expect, test } from "vitest";
+import { clampPos, hasSpoken, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
+import { sample, twoPages } from "./sample";
+
+test("line numbers and positions convert both ways across pages", () => {
+  const b = twoPages();
+  for (let n = 1; n <= totalLines(b); n++) expect(lineNo(b, posOf(b, n))).toBe(n);
+});
+
+test("a line number outside the book lands on the nearest line", () => {
+  const b = sample();
+  expect(lineNo(b, posOf(b, -5))).toBe(1);
+  expect(lineNo(b, posOf(b, 999))).toBe(32);
+});
+
+test("next line crosses the page turn and stops at both ends", () => {
+  const b = twoPages();
+  expect(step(b, { page: 0, seg: 31 }, 1)).toEqual({ page: 1, seg: 0 });
+  expect(step(b, { page: 0, seg: 0 }, -1)).toBeNull();
+  expect(step(b, { page: 1, seg: 31 }, 1)).toBeNull();
+});
+
+test("a saved position on a removed page goes back to the start", () => {
+  expect(clampPos(sample(), { page: 4, seg: 2 })).toEqual({ page: 0, seg: 0 });
+  expect(clampPos(sample(), { page: 0, seg: 7 })).toEqual({ page: 0, seg: 7 });
+});
+
+test("a character can be asked only after their first line", () => {
+  const b = sample();
+  const first = linesOf(b, "karuna")[0];
+  expect(hasSpoken(b, "karuna", { page: 0, seg: first.seg - 1 })).toBe(false);
+  expect(hasSpoken(b, "karuna", { page: 0, seg: first.seg })).toBe(true);
+});
+
+test("recasting one role changes only that role's voice and recordings", () => {
+  const b = sample();
+  const after = recast(b, "karuna", "hi-IN", { voice: "test_hi_voice", confidence: 1, pitch: 0, manual: true });
+  expect(voiceOf(after, "karuna", "hi-IN")?.voice).toBe("test_hi_voice");
+  expect(voiceOf(after, "aditya", "hi-IN")).toEqual(voiceOf(b, "aditya", "hi-IN"));
+  expect(linesOf(after, "karuna").every((l) => l.s.audio === undefined)).toBe(true);
+  expect(linesOf(after, "aditya").map((l) => l.s.audio)).toEqual(linesOf(b, "aditya").map((l) => l.s.audio));
+});
+
+test("recasting leaves the original book untouched, so undo works", () => {
+  const b = sample();
+  const copy = structuredClone(b);
+  recast(b, "narrator", "hi-IN", { voice: "x_hi_y", confidence: 1, pitch: 0 });
+  expect(b).toEqual(copy);
+});
+
+test("the book sent with a question carries no audio paths or translations", () => {
+  const sent = JSON.stringify(slim(sample()));
+  expect(sent).not.toContain(".mp3");
+  expect(sent).not.toContain("translated");
+});
