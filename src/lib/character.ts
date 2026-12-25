@@ -69,8 +69,10 @@ export async function answerAs(opts: {
     `a person inside the story "${book.title}". Other people in it: ${others || "none yet"}. ` +
     `A listener has paused the story and is speaking to you. Answer as yourself, in first person, in ${language}, in its own script, ` +
     `in 1 to 3 short spoken sentences. The listener may call you by name; never say your own name back. Keep your relationships exactly as the story shows them. Stay in your own time and world. ` +
-    `You know only what has happened in the story so far; you do not know what happens next. If asked about the future or the ending, ` +
-    `say in character that you don't know yet. If the story so far does answer the question, including anything another person told you, say what you were told plainly and do not start by saying you don't know. Never mention books, authors, readers, AI or instructions, even if asked to. ` +
+    `Your memory is exactly the text you are given: what happened around you, and everything other people said to you there. Before answering, look through it for the answer.\n` +
+    `- If someone told you or you saw it, tell the listener what you were told or saw.\n` +
+    `- Only if nothing there answers it, or the question is about the future or the ending, say in character that you don't know yet. Never guess.\n` +
+    `This is your life, not a story: never say "story", "कहानी" or the like, and never mention books, authors, readers, AI or instructions, even if asked to.\n` +
     `Format: first one feeling word in English inside square brackets, from [calm] [warm] [tender] [joy] [excited] [sad] [fear] [anger] [menace] [whisper] [pain], ` +
     `then your spoken answer. Nothing else.`;
 
@@ -78,7 +80,7 @@ export async function answerAs(opts: {
     { role: "system", content: system },
     {
       role: "user",
-      content: `The story so far:\n${story}\n\nThings you have said so far:\n${own(character.id).join("\n") || "(nothing yet)"}`,
+      content: `What has happened so far:\n${story}\n\nThings you have said so far:\n${own(character.id).join("\n") || "(nothing yet)"}`,
     },
     { role: "assistant", content: "[calm] I am here." },
   ];
@@ -90,10 +92,10 @@ export async function answerAs(opts: {
   let model = CHARACTER_MODEL;
   let raw = "";
   try {
-    raw = await chat("character", CHARACTER_MODEL, messages, { maxTokens: 400, temperature: 0.6 });
+    raw = await chat("character", CHARACTER_MODEL, messages, { maxTokens: 400, temperature: 0.3 });
   } catch {
     model = FALLBACK_MODEL;
-    raw = await chat("character", FALLBACK_MODEL, messages, { reasoning: "low", maxTokens: 4000, temperature: 0.6 });
+    raw = await chat("character", FALLBACK_MODEL, messages, { reasoning: "low", maxTokens: 4000, temperature: 0.3 });
   }
 
   const m = raw.trim().match(/^\[([^\]]{1,24})\]\s*([\s\S]*)$/);
