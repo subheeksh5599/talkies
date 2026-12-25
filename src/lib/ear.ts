@@ -11,7 +11,9 @@ export type Heard = { text: string; lang: Lang | null; ms: number };
 export async function hear(audio: Blob, opts: { names?: string[]; lang?: Lang } = {}): Promise<Heard> {
   const t = Date.now();
   const form = new FormData();
-  form.append("file", audio, (audio as File).name || "question.webm");
+  // browsers record as "audio/webm;codecs=opus"; the service only accepts the bare type
+  const type = (audio.type || "audio/webm").split(";")[0].trim();
+  form.append("file", new Blob([audio], { type }), `question.${type.split("/")[1]}`);
   form.append("model", STT_MODEL);
   form.append("mode", "transcribe");
   form.append("language_code", opts.lang ?? "unknown");
