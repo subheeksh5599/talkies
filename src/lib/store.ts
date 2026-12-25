@@ -1,35 +1,53 @@
-// Browser-side store: books live in localStorage on the listener's device.
+// Browser-side store: books, reading positions and conversations live in localStorage on the listener's device.
 
-import type { Book } from "./types";
+import type { Pos } from "./book";
+import type { Book, Emotion, Lang } from "./types";
 
 const KEY = "talkies:books:v1";
 const CURRENT = "talkies:current:v1";
+const PLACES = "talkies:places:v1";
+const CHATS = "talkies:chats:v1";
 
-export function loadBooks(): Book[] {
-  if (typeof window === "undefined") return [];
+/** Where the listener stopped in each book, and the language they were listening in. */
+export type Places = Record<string, { pos: Pos; listen: Lang }>;
+export type Turn = { q: string; a: string; lang: Lang; emotion: Emotion; voice: string; line: number; ms?: Record<string, number> };
+/** Keyed by `book:character`. */
+export type Chats = Record<string, Turn[]>;
+
+function read<T>(key: string, empty: T): T {
+  if (typeof window === "undefined") return empty;
   try {
-    const raw = localStorage.getItem(KEY);
-    return raw ? (JSON.parse(raw) as Book[]) : [];
+    const raw = localStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : empty;
   } catch {
-    return [];
+    return empty;
   }
 }
 
-export function saveBooks(books: Book[]) {
+function write(key: string, value: unknown): boolean {
   try {
-    localStorage.setItem(KEY, JSON.stringify(books));
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
   } catch {
-    // Storage full: keep playing, the book just won't survive a reload.
+    return false; // storage full: keep playing, the change just won't survive a reload
   }
 }
+
+export const loadBooks = () => read<Book[]>(KEY, []);
+export const saveBooks = (books: Book[]) => write(KEY, books);
+export const loadPlaces = () => read<Places>(PLACES, {});
+export const savePlaces = (p: Places) => write(PLACES, p);
+export const loadChats = () => read<Chats>(CHATS, {});
+export const saveChats = (c: Chats) => write(CHATS, c);
 
 export function loadCurrent(): string | null {
-  if (typeof window === "undefined") return null;
-  return localStorage.getItem(CURRENT);
+  return typeof window === "undefined" ? null : localStorage.getItem(CURRENT);
 }
 
 export function saveCurrent(id: string) {
-  localStorage.setItem(CURRENT, id);
+  try {
+    localStorage.setItem(CURRENT, id);
+  } catch {}
 }
 
 export function newId(): string {
