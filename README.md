@@ -23,3 +23,13 @@ one character           = one voice, on every page
 what a character knows  = the lines you have heard, and nothing after
 ```
 
+## Live status
+
+| Surface | Status | The evidence |
+|---|---|---|
+| Live app | Up | [talkies-ten.vercel.app](https://talkies-ten.vercel.app) runs the first player: photograph a page, hear it, ask by typing |
+| Dashboard | On `main` | `/dashboard`, five pages over one player; [run it locally](#run-it-locally) |
+| Spoken questions | On `main` | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
+| Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
+| Tests | 41 passing | `npm test`, no key needed |
+
