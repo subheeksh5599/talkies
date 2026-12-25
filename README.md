@@ -364,3 +364,14 @@ scripts/                voice catalog tools and the no-spoilers check
 tests/                  41 tests
 ```
 
+## Command reference
+
+| Command | Does |
+|---|---|
+| `npm run dev` | Development server |
+| `npm run build` then `npm start` | Production build and server |
+| `npm test` | All tests, no key needed |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `node scripts/no_spoilers.mjs <url>` | Ask Karuna the same question at lines 9 and 32 |
+
