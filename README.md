@@ -293,3 +293,20 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 
 The first single-page player is at `/player`.
 
+## Run it locally
+
+You need Node 22.12 or newer and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+
+```bash
+git clone https://github.com/subheeksh5599/talkies
+cd talkies
+npm install
+cp .env.example .env.local      # put your key in SARVAM_API_KEY
+npm run dev                     # http://localhost:3000
+```
+
+1. Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press play. The sample page is a saved recording, so it works before you add a key.
+2. Press **Add a page**, then **Try the next sample page**, to run the whole pipeline on a real scan.
+3. Press **Add a page** again and use your own photo. One flat, well-lit page works best.
+4. Open **Ask a character**, choose where the story stops, and ask.
+
