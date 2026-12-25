@@ -2,7 +2,7 @@
 
 **Photograph a page of any book. Hear it performed.**
 
-Talkies turns a printed page into a radio drama. It reads the photo, works out who says every line, gives each character their own voice, and plays the page with a narrator and a mood for every line. Turn the page, photograph it again, and the same people keep the same voices.
+Talkies turns a printed page into a radio drama. It reads the photo, works out who says every line, gives each character their own voice, and plays the page with a narrator and a mood for every line. Turn the page, photograph it again, and the same people keep the same voices. Pause anywhere and ask a character a question out loud: they answer in their own voice, knowing only what you have heard so far.
 
 It works on Indian-language books first. The sample on the home page is a page of Premchand's *माँ* from a 1946 print, read straight off the scan.
 
@@ -16,7 +16,8 @@ It works on Indian-language books first. The sample on the home page is a page o
 | 4. Cast | **Sarvam Prism** ranks the Bulbul voice catalog for each new character, with a probability per voice | One call casts every role. The top voice nobody else uses wins, so two characters never share a voice |
 | 5. Perform | **Bulbul v4 Flash** speaks each line; emotion sets pace, pitch, loudness and expressiveness | The first line plays while the next three are fetched |
 | 6. Listen in another language | **Mayura** translates the lines, Prism recasts every role from that language's voices | Read a Hindi book, hear it in Tamil |
-| 7. Previously on… | **Sarvam 105B** writes a two-sentence recap of the story so far; the narrator reads it | Pick a book back up a week later and remember where it stopped |
+| 7. Talk to a character | **Saaras v4** hears your spoken question in any of 11 languages; **Sarvam 105B** (`sarvam-105b-conversations`) answers as that character; Bulbul speaks it in the character's own voice | The story is cut at the line you stopped on before the model sees it, so a character cannot spoil what comes next |
+| 8. Previously on… | **Sarvam 105B** writes a two-sentence recap of the story so far; the narrator reads it | Pick a book back up a week later and remember where it stopped |
 
 The cast list is kept per book. A character found on page 1 is passed to the director on page 2, so "the boy", a nickname or "he" still maps to the same person and the same voice.
 
@@ -34,6 +35,16 @@ Page 43 of *Mansarovar, part 1* (1946 scan, archive.org), on the local server:
 - first line on air about 6 s after the photo is sent
 
 Every speaker label on that page was correct, including the untagged lines in a two-person conversation and the line where the speaker's name comes after the dash.
+
+## Talking to a character, measured
+
+On the local server with the sample page, 12 checks against real Sarvam calls (`ask_e2e` run, 25 Dec 2026):
+
+- a spoken Hindi question to Karuna came back as a spoken Hindi answer in her voice in 1.3 s (hearing 0.24 s, answer 0.18 s, voice 0.84 s)
+- a spoken English question to Aditya was answered in English, a typed Tamil question in Tamil
+- asked at line 9 what the doctors said, Karuna doesn't know; asked the same at the end of the page, she does
+- a silent recording returns "didn't catch a question" instead of an invented answer
+- a character who hasn't spoken yet at the reading position can't be asked
 
 ## Run it
 
@@ -63,7 +74,9 @@ src/lib/director.ts   speaker + emotion labels, merged into spoken lines
 src/lib/casting.ts    Prism voice casting
 src/lib/voice.ts      Bulbul v4 Flash with emotion prosody
 src/lib/recap.ts      "previously on" with Sarvam 105B
-src/app/api/*         read, direct, speak, translate, recap
+src/lib/ear.ts        spoken questions with Saaras v4
+src/lib/character.ts  in-character answers, story cut at the reading position
+src/app/api/*         read, direct, speak, translate, recap, ask (see docs/API.md)
 src/app/Theater.tsx   the player
 scripts/              how the voice catalog was built and measured
 ```
