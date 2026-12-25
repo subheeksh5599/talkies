@@ -317,3 +317,10 @@ npm run dev                     # http://localhost:3000
 | `SARVAM_API_KEY` | Yes | Used on the server for every Sarvam call. Never sent to the browser |
 | `DIRECTOR_MODEL` | No | The model that labels speakers. Default `deepseekv4.1-flash-1017-interactive` |
 
+## Limitations
+
+- **One page per photo.** A sentence split across two pages is spoken as two lines.
+- **Few voices in some languages.** Bengali, Gujarati and Malayalam borrow Hindi and English voices, which then speak that language.
+- **Translation can slip.** A common word that is also a name, such as दीपक (lamp), can come out as a person.
+- **Books live in one browser.** Clearing its storage removes them, and they do not sync between devices.
+
