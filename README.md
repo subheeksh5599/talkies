@@ -342,3 +342,25 @@ npm run dev                     # http://localhost:3000
 | Vitest | Tests |
 | Python | Building and measuring the voice catalog |
 
+## Project layout
+
+```
+src/lib/reader.ts       photo to paragraphs, language ID, translation
+src/lib/split.ts        page to pieces, never changing a word
+src/lib/director.ts     speaker and mood for every piece
+src/lib/casting.ts      a voice for every new role
+src/lib/voice.ts        speech, with mood as pace, pitch and loudness
+src/lib/ear.ts          spoken questions
+src/lib/character.ts    answers in character, story cut at your line
+src/lib/recap.ts        "previously on"
+src/lib/book.ts         rules for lines, positions and voices
+src/lib/stage.ts        playback, asking, casting and saving
+src/app/api/            the six routes
+src/app/dashboard/      the five pages
+src/app/player/         the first player
+src/components/dash/    dashboard components
+public/sample/ma/       the sample book and its recordings
+scripts/                voice catalog tools and the no-spoilers check
+tests/                  41 tests
+```
+
