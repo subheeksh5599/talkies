@@ -392,3 +392,6 @@ tests/                  41 tests
 
 Casting and recording tests replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live check is `scripts/no_spoilers.mjs`.
 
+## License
+
+[MIT](LICENSE). The interface components in `src/components/ui` carry their own [MIT licence](src/components/ui/LICENSE). The sample is Premchand's *माँ*, from a public-domain scan.
