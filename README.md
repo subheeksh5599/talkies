@@ -324,3 +324,11 @@ npm run dev                     # http://localhost:3000
 - **Translation can slip.** A common word that is also a name, such as दीपक (lamp), can come out as a person.
 - **Books live in one browser.** Clearing its storage removes them, and they do not sync between devices.
 
+## Security and privacy
+
+- The API key stays on the server. Browser code calls only this app's own routes.
+- Books, positions and conversations are kept in the browser's local storage, and photos in its IndexedDB. There is no account and no server database.
+- Page photos, lines and questions are sent to Sarvam to be read, spoken and answered.
+- Uploads are limited in size, and typed questions to 500 characters.
+- The routes have no login or rate limit. Add one before you share a public deployment.
+
