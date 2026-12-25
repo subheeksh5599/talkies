@@ -27,9 +27,9 @@ what a character knows  = the lines you have heard, and nothing after
 
 | Surface | Status | The evidence |
 |---|---|---|
-| Live app | Up | [talkies-ten.vercel.app](https://talkies-ten.vercel.app) runs the first player: photograph a page, hear it, ask by typing |
-| Dashboard | On `main` | `/dashboard`, five pages over one player; [run it locally](#run-it-locally) |
-| Spoken questions | On `main` | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
+| Live app | Up | [talkies-ten.vercel.app](https://talkies-ten.vercel.app) opens on the dashboard: photograph a page, hear it, ask a character |
+| Dashboard | Up | [`/dashboard`](https://talkies-ten.vercel.app/dashboard), five pages over one player |
+| Spoken questions | Working | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
 | Tests | 41 passing | `npm test`, no key needed |
 
@@ -267,7 +267,7 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 | Recap | Working | `src/lib/recap.ts` |
 | Hand-picked voices, with undo | Working | `src/components/dash/cast.tsx`, `tests/book.test.ts` |
 | Sample page 1 | A saved performance | `public/sample/ma/`, recorded 25 Dec 2026; page 2 runs live |
-| Dashboard on the hosted link | Not yet | The hosted link runs the first player |
+| Dashboard on the hosted link | Working | [talkies-ten.vercel.app/dashboard](https://talkies-ten.vercel.app/dashboard) |
 
 ## What can go wrong, and the test for it
 
