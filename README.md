@@ -310,3 +310,10 @@ npm run dev                     # http://localhost:3000
 3. Press **Add a page** again and use your own photo. One flat, well-lit page works best.
 4. Open **Ask a character**, choose where the story stops, and ask.
 
+## Configuration
+
+| Variable | Required | Meaning |
+|---|---|---|
+| `SARVAM_API_KEY` | Yes | Used on the server for every Sarvam call. Never sent to the browser |
+| `DIRECTOR_MODEL` | No | The model that labels speakers. Default `deepseekv4.1-flash-1017-interactive` |
+
