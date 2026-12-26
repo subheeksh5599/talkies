@@ -1,6 +1,7 @@
 // Reading the page: Sarvam Document AI (Sarvam Vision) parses the photo, Mayura's language ID names the language.
 
 import { sarvam, SarvamError, apiKey } from "./sarvam";
+import { langsByScript } from "./script";
 import { paragraphsFromBlocks } from "./split";
 import { LANGS, type Lang } from "./types";
 
@@ -47,6 +48,17 @@ export async function identifyLanguage(text: string): Promise<Lang> {
   const r = await sarvam<{ language_code?: string }>("language", "/text-lid", { json: { input: text.slice(0, 900) } });
   const code = r.language_code as Lang | undefined;
   return code && LANGS.some((l) => l.code === code) ? code : "hi-IN";
+}
+
+/**
+ * The language of an answer. Answers are often one or two words, too few to identify, so the script
+ * decides where it can, and a very short answer counts as the language it was asked in.
+ */
+export async function answerLanguage(text: string, asked: Lang): Promise<Lang> {
+  const own = langsByScript(text);
+  if (own.length === 1 && own[0] !== "en-IN") return own[0]; // English letters can also be typed Hindi
+  if (text.trim().split(/\s+/).length < 3) return own[0] === "hi-IN" && !own.includes(asked) ? "hi-IN" : asked;
+  return identifyLanguage(text).catch(() => asked);
 }
 
 /** Mayura translation, used when the listener picks another language than the book's. */
