@@ -613,8 +613,7 @@ export async function writeCards() {
     const had = cardsHere(s, b).map((c) => c.question);
     const r = await json<{ questions: { asker: string; question: string; answer: string; line: number }[] }>("/api/quiz", { book: slim(b), at, listen: lang, had });
     if (!get().books.some((x) => x.id === b.id)) return; // removed meanwhile
-    const due = Date.now();
-    const fresh = r.questions.map(({ asker, question, answer, line }): Card => ({ id: newId(), asker, question, answer, lang, source: spotOf(b, posOf(b, line)), heard: spotOf(b, at), step: 0, due }));
+    const fresh = r.questions.map(({ asker, question, answer, line }): Card => ({ id: newId(), asker, question, answer, lang, source: spotOf(b, posOf(b, line)), heard: spotOf(b, at), step: 0, due: 0 }));
     putCards(b.id, [...(get().cards[b.id] ?? []), ...fresh]);
     if (get().bookId === b.id) nextCard();
   } catch (e) {
