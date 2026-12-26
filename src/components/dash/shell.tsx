@@ -16,7 +16,7 @@ import {
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { langName } from "@/lib/book";
-import { addPage, boot, clearFailure, listenIn, openBook, toggle, useStage } from "@/lib/stage";
+import { addPage, boot, clearFailure, currentBook, listenIn, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
 import AddPage from "./add-page";
 import { Mark, useBook } from "./bits";
@@ -142,6 +142,7 @@ function Notices() {
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [adding, setAdding] = useState(false);
   const [over, setOver] = useState(false);
+  const book = useBook();
   useEffect(() => { boot(); }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
@@ -163,13 +164,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             className="min-h-0 min-w-0 overflow-hidden"
             onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setOver(true); } }}
             onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false); }}
-            onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) addPage(f, !useStage.getState().bookId); }}
+            onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) addPage(f, startsNewBook(currentBook(useStage.getState()))); }}
           >
             <Top onAdd={() => setAdding(true)} />
             <Notices />
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-scroll>{children}</div>
             <PlayerBar />
-            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">Drop to add this page to the open book</div>}
+            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">{startsNewBook(book) ? "Drop to start a new book with this page" : "Drop to add this page to the open book"}</div>}
           </SidebarInset>
           <AddPage open={adding} onOpenChange={setAdding} />
         </SidebarProvider>

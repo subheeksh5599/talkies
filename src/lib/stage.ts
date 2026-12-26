@@ -412,6 +412,9 @@ export async function listenIn(lang: Lang) {
 }
 
 // ---------- add a page ----------
+/** A visitor's own photo doesn't belong in the sample, so unless they say otherwise it starts a book. */
+export const startsNewBook = (b: Book | null) => !b || b.id === SAMPLE;
+
 export async function addPage(file: Blob, asNewBook: boolean) {
   if (get().steps) return;
   unlock();
