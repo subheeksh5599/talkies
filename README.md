@@ -2,7 +2,7 @@
 
 # TALKIES
 
-### Photograph a page of any book. Hear it performed.
+### Photograph a page of any book. Hear it performed. Remember it.
 
 [![Tests](https://img.shields.io/badge/tests-118%20passing-2ecc71)](#tests)
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
@@ -11,11 +11,15 @@
 ![Stack](https://img.shields.io/badge/Next.js%2016%20%C2%B7%20TypeScript%20%C2%B7%20Sarvam-14151a)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
 
-**[Live app](https://talkies-ten.vercel.app)** · **[Run it](#run-it-locally)** · **[See it in one command](#-see-it-in-one-command)** · **[Architecture](#architecture)** · **[API](docs/API.md)** · **[Status table](#whats-real--the-status-table)**
+**[Live app](https://talkies-ten.vercel.app)** · **[Try it in two minutes](#try-it-in-two-minutes)** · **[Run it](#run-it-locally)** · **[See it in one command](#-see-it-in-one-command)** · **[Architecture](#architecture)** · **[API](docs/API.md)** · **[Status table](#whats-real--the-status-table)**
 
 </div>
 
-Talkies turns a printed page into a radio drama. It reads the photo, works out who says every line, gives each character their own voice, and plays the page with a narrator and a mood for every line. Photograph the next page and the same people keep the same voices. Pause anywhere and ask a character a question out loud. They answer in their own voice, knowing only what you have heard so far. Then they ask you: the people in the book quiz you on what happened, and a question you miss comes back.
+**Talkies is for people who follow a story better by ear than in print, and who forget it a week later.** Point a phone at a page and it becomes a radio drama: a narrator, and a different voice for every character. Stop at any line and ask a character what is going on. They know only what you have heard, so they can't spoil it. Then they ask *you*, out loud, and what you forget comes back until you remember it.
+
+It works on a page you photograph yourself, in 10 Indian languages and English, and it reads the author's own words, not a summary.
+
+[![The script performed line by line, with who is speaking and how](docs/media/perform.webp)](https://talkies-ten.vercel.app/dashboard)
 
 ```
 the words on the page   = the words you hear
@@ -23,6 +27,36 @@ one character           = one voice, on every page
 what a character knows  = the lines you have heard, and nothing after
 what you forget         = what they ask you again
 ```
+
+## Try it in two minutes
+
+Nothing to install and no account.
+
+1. Open **[the live app](https://talkies-ten.vercel.app/dashboard)** and press **Hear a scene**. Karuna whispers a thought, the narrator takes over, and Aditya calls out to her.
+2. Press **Stop here and ask someone**. Set the slider to line 9 and ask Karuna *"What did the doctors say?"* She doesn't know yet. Set it to line 32 and ask again. Now she does, because Aditya has told her.
+3. Back on **Perform**, click line 32 so there is a whole scene to remember. Open **Remember**, press **Ask me**, and answer in your own words, in any of the 11 languages, by voice or typing.
+4. Press **Add a page**, then **Try the next sample page**, to watch a scan being read, cast and performed live. Or use a photo of your own book.
+
+## How it helps you read more, and remember it
+
+| What gets in the way | What Talkies does |
+|---|---|
+| Reading in print is slow or tiring | The page is performed, and the script follows along line by line |
+| You lose track of who is speaking | Every character has one voice, and keeps it on every page |
+| You put the book down and lose the thread | **Previously on** sums up only what you have heard |
+| You are confused, but asking online spoils it | Ask the character. Later lines are cut before the question is sent |
+| You finish, and forget it | The characters ask you what happened. A miss gets a hint, a second try, and a return date |
+| The book is in a language you don't read | Listen to a Hindi page in Tamil, Bengali or eight more |
+
+## Screenshots
+
+**Ask a character.** The story is stopped at line 32, and Karuna answers with what Aditya told her.
+
+![Asking Karuna what the doctors said, at line 32](docs/media/ask.webp)
+
+**Remember.** Karuna asks, the listener answers in their own words, and she replies in her own voice.
+
+![Karuna asks a question about the story and replies to the answer](docs/media/remember.webp)
 
 ## Live status
 
@@ -39,7 +73,7 @@ what you forget         = what they ask you again
 
 Many people understand a story in Hindi, Tamil or Bengali better by ear than on the page, and an old print on the shelf rarely comes with an audiobook.
 
-Point a phone at the page instead. About six seconds later a narrator starts reading, and when Karuna speaks, a different person speaks. If you lose the thread, stop and ask her. She tells you what has happened to her so far, and she cannot give away the ending, because the ending was never sent to her.
+Point a phone at the page instead. Within about ten seconds a narrator starts reading, and when Karuna speaks, a different person speaks. If you lose the thread, stop and ask her. She tells you what has happened to her so far, and she cannot give away the ending, because the ending was never sent to her.
 
 When you stop, she asks *you*. "What did Aditya do when I brought the plate?" Answer out loud in your own words. If you miss, you hear the line just before it and get a second try, then she tells you what happened. The question comes back in ten minutes, then a day, then three.
 
@@ -47,6 +81,9 @@ The first book is Premchand's *माँ*, read straight off a scan of a 1946 pr
 
 ## Table of contents
 
+- [Try it in two minutes](#try-it-in-two-minutes)
+- [How it helps you read more, and remember it](#how-it-helps-you-read-more-and-remember-it)
+- [Screenshots](#screenshots)
 - [Live status](#live-status)
 - [The 20-second pitch](#the-20-second-pitch)
 - [See it in one command](#-see-it-in-one-command)
