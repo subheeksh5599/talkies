@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { hasSpoken, lineNo, nameOf, NARRATOR, voiceFor, type Pos } from "@/lib/book";
 import { hear, heardNothing } from "@/lib/ear";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { bad, isBook, isLang, MAX_AUDIO, positionIn } from "@/lib/input";
 import { markAnswer, MOOD_OF, type Question } from "@/lib/quiz";
 import { answerLanguage } from "@/lib/reader";
@@ -18,6 +19,7 @@ export const maxDuration = 60;
  */
 export async function POST(req: Request) {
   try {
+    count(req, "think");
     const form = await req.formData();
     let p: { book: Book; at: Pos; card: Question; asked: Lang; listen: Lang };
     try {

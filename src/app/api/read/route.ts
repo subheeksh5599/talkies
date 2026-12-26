@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { readPage, identifyLanguage } from "@/lib/reader";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { LANGS, type Lang } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -9,6 +10,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
 
 export async function POST(req: Request) {
   try {
+    count(req, "read");
     const form = await req.formData();
     const file = form.get("file");
     if (!(file instanceof Blob) || file.size === 0) {

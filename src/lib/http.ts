@@ -1,7 +1,11 @@
 import { NextResponse } from "next/server";
+import { LimitError } from "./limit";
 import { SarvamError } from "./sarvam";
 
 export function fail(e: unknown) {
+  if (e instanceof LimitError) {
+    return NextResponse.json({ error: e.message, step: "limit" }, { status: 429, headers: { "Retry-After": String(e.retryAfter) } });
+  }
   if (e instanceof SarvamError) {
     const status = e.status === 402 ? 402 : e.status >= 400 && e.status < 600 ? e.status : 502;
     // our own messages read fine; the service's raw JSON does not

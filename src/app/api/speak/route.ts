@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { speak } from "@/lib/voice";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { EMOTIONS, LANGS, type Emotion, type Lang } from "@/lib/types";
 import catalog from "@/lib/voices.json";
 
@@ -10,6 +11,7 @@ const KNOWN = new Set((catalog as { id: string }[]).map((v) => v.id));
 
 export async function POST(req: Request) {
   try {
+    count(req, "speak");
     const b = (await req.json()) as { text: string; voice: string; lang: Lang; emotion: Emotion; pitch?: number };
     const text = String(b.text ?? "").trim();
     if (!text) return NextResponse.json({ error: "Nothing to say.", step: "input" }, { status: 400 });

@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { lineNo, type Pos } from "@/lib/book";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { bad, isBook, isLang, positionIn } from "@/lib/input";
 import { writeQuestions } from "@/lib/quiz";
 import type { Book, Lang } from "@/lib/types";
@@ -14,6 +15,7 @@ export const maxDuration = 60;
  */
 export async function POST(req: Request) {
   try {
+    count(req, "think");
     let p: { book: Book; at: Pos; listen: Lang; had?: unknown };
     try {
       p = await req.json();

@@ -5,6 +5,7 @@ import { answerAs, type At, type Turn } from "@/lib/character";
 import { speak } from "@/lib/voice";
 import { identifyLanguage } from "@/lib/reader";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { bad, isBook, isLang, MAX_AUDIO, positionIn } from "@/lib/input";
 import type { Book, Lang } from "@/lib/types";
 
@@ -18,6 +19,7 @@ export const maxDuration = 60;
  */
 export async function POST(req: Request) {
   try {
+    count(req, "think");
     const form = await req.formData();
     let p: { book: Book; at: At; character: string; listen: Lang; history?: Turn[] };
     try {

@@ -3,6 +3,7 @@ import { direct, toSegments } from "@/lib/director";
 import { castVoices } from "@/lib/casting";
 import { splitPage } from "@/lib/split";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { LANGS, type CastMember, type Lang } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -17,6 +18,7 @@ type Body = {
 
 export async function POST(req: Request) {
   try {
+    count(req, "think");
     const b = (await req.json()) as Body;
     if (!Array.isArray(b.paragraphs) || !b.paragraphs.join("").trim()) {
       return NextResponse.json({ error: "No page text to perform.", step: "input" }, { status: 400 });

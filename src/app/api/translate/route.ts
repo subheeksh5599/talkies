@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { translateAll } from "@/lib/reader";
 import { castVoices } from "@/lib/casting";
 import { fail } from "@/lib/http";
+import { count } from "@/lib/limit";
 import { LANGS, type CastMember, type Lang } from "@/lib/types";
 
 export const maxDuration = 60;
@@ -10,6 +11,7 @@ export const maxDuration = 60;
 // from that language's voices.
 export async function POST(req: Request) {
   try {
+    count(req, "think");
     const b = (await req.json()) as { texts: string[]; from: Lang; to: Lang; cast: CastMember[]; opening: string };
     const ok = (l: string) => LANGS.some((x) => x.code === l);
     if (!ok(b.from) || !ok(b.to)) return NextResponse.json({ error: "Unknown language.", step: "input" }, { status: 400 });
