@@ -77,3 +77,38 @@ Response `200`:
 - The story is cut at `at` before the model sees it.
 - A question is dropped if its asker hasn't spoken, its line hasn't been heard, the words it quotes are on no heard line, it is not in the listening language, it contains its own answer, or it was asked before. There can be fewer than three.
 - `422` if none is left.
+
+## `/api/mark`
+
+Mark one answer. The person who asked replies in their own voice.
+
+Form fields:
+
+| Field | Required | Meaning |
+|---|---|---|
+| `payload` | yes | JSON `{ book, at, card: { asker, question, answer, line }, asked, listen, tryAgain? }`. `card` is a question from `/api/quiz`. `asked` is the language it was written in. With `tryAgain`, a miss is not answered yet |
+| `audio` | one of these | Recording of the answer, up to 30 s |
+| `answer` | one of these | Typed answer, up to 500 characters |
+
+Response `200`:
+
+```json
+{
+  "said": "He told her that he has tuberculosis.",
+  "lang": "en-IN",
+  "mark": "right",
+  "reply": "Yes, you are absolutely right. I finally admitted to Karuna that I had tuberculosis.",
+  "emotion": "warm",
+  "voice": "ratan_hi_latenight",
+  "audio": "<base64 mp3>",
+  "ms": { "hear": 205, "think": 702, "voice": 1069 }
+}
+```
+
+Rules enforced on the server:
+
+- `mark` is `right`, `partly` or `missed`. It compares meaning, so another language, other words or a single word can be right.
+- A miss with `tryAgain` returns only `said`, `lang`, `mark` and `ms`. The true answer is not in it.
+- The reply is in the language of the answer. An answer of one or two words counts as the language of the question, unless its script says otherwise.
+- `400` if the question is about a line past `at`, the asker hasn't spoken yet, or the question or expected answer is missing or over 300 characters.
+- `422` if the recording holds no answer. A lone character name counts as none, because that is also how silence can come back.
