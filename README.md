@@ -15,12 +15,13 @@
 
 </div>
 
-Talkies turns a printed page into a radio drama. It reads the photo, works out who says every line, gives each character their own voice, and plays the page with a narrator and a mood for every line. Photograph the next page and the same people keep the same voices. Pause anywhere and ask a character a question out loud. They answer in their own voice, knowing only what you have heard so far.
+Talkies turns a printed page into a radio drama. It reads the photo, works out who says every line, gives each character their own voice, and plays the page with a narrator and a mood for every line. Photograph the next page and the same people keep the same voices. Pause anywhere and ask a character a question out loud. They answer in their own voice, knowing only what you have heard so far. Then they ask you: the people in the book quiz you on what happened, and a question you miss comes back.
 
 ```
 the words on the page   = the words you hear
 one character           = one voice, on every page
 what a character knows  = the lines you have heard, and nothing after
+what you forget         = what they ask you again
 ```
 
 ## Live status
@@ -28,8 +29,9 @@ what a character knows  = the lines you have heard, and nothing after
 | Surface | Status | The evidence |
 |---|---|---|
 | Live app | Up | [talkies-ten.vercel.app](https://talkies-ten.vercel.app) opens on the dashboard: photograph a page, hear it, ask a character |
-| Dashboard | Up | [`/dashboard`](https://talkies-ten.vercel.app/dashboard), five pages over one player |
+| Dashboard | Up | [`/dashboard`](https://talkies-ten.vercel.app/dashboard), six pages over one player |
 | Spoken questions | Working | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
+| Remember | Working | `/dashboard/remember`: questions, marking and return dates, covered by `tests/quiz.test.ts` and `tests/recall.test.ts` |
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
 | Tests | 114 passing | `npm test`, no key needed |
 
@@ -38,6 +40,8 @@ what a character knows  = the lines you have heard, and nothing after
 Many people understand a story in Hindi, Tamil or Bengali better by ear than on the page, and an old print on the shelf rarely comes with an audiobook.
 
 Point a phone at the page instead. About six seconds later a narrator starts reading, and when Karuna speaks, a different person speaks. If you lose the thread, stop and ask her. She tells you what has happened to her so far, and she cannot give away the ending, because the ending was never sent to her.
+
+When you stop, she asks *you*. "What did Aditya do when I brought the plate?" Answer out loud in your own words. If you miss, you hear the line just before it and get a second try, then she tells you what happened. The question comes back in ten minutes, then a day, then three.
 
 The first book is Premchand's *माँ*, read straight off a scan of a 1946 print.
 
