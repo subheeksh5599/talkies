@@ -4,7 +4,7 @@
 
 ### Photograph a page of any book. Hear it performed.
 
-[![Tests](https://img.shields.io/badge/tests-114%20passing-2ecc71)](#tests)
+[![Tests](https://img.shields.io/badge/tests-118%20passing-2ecc71)](#tests)
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
 ![Languages](https://img.shields.io/badge/languages-10%20Indian%20%2B%20English-f2b23a)
 ![Voices](https://img.shields.io/badge/voices-220%20measured-f2b23a)
@@ -33,7 +33,7 @@ what you forget         = what they ask you again
 | Spoken questions | Working | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
 | Remember | Working | `/dashboard/remember`: questions, marking and return dates, covered by `tests/quiz.test.ts` and `tests/recall.test.ts` |
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
-| Tests | 114 passing | `npm test`, no key needed |
+| Tests | 118 passing | `npm test`, no key needed |
 
 ## The 20-second pitch
 
@@ -81,8 +81,8 @@ After `npm install`, this runs without a key:
 ```
 $ npm test
  RUN  v5.1.2 /Users/subheeksh/talkies
- Test Files  16 passed (16)
-      Tests  114 passed (114)
+ Test Files  17 passed (17)
+      Tests  118 passed (118)
    Start at  12:48:43
    Duration  206ms (tests 42%, import 37%, transform 14%, worker 7%)
 ```
@@ -409,7 +409,7 @@ npm run dev                     # http://localhost:3000
 | Variable | Required | Meaning |
 |---|---|---|
 | `SARVAM_API_KEY` | Yes | Used on the server for every Sarvam call. Never sent to the browser |
-| `DIRECTOR_MODEL` | No | The model that labels speakers, writes questions and judges answers. Default `deepseekv4.1-flash-1017-interactive` |
+| `DIRECTOR_MODEL` | No | The model that labels speakers, writes questions and judges answers. Default `deepseekv4.1-flash-1017-interactive`. If it is down or overloaded, `gemma4` and then `deepseekv4.1-flash-1214` take over |
 | `LIMIT_READ` | No | Photos one visitor may have read in ten minutes. Default 20 |
 | `LIMIT_SPEAK` | No | Lines one visitor may have spoken in ten minutes. Default 400, about twelve pages |
 | `LIMIT_THINK` | No | Everything else in ten minutes: directing, translating, recaps, questions, answers. Default 100 |
@@ -468,7 +468,7 @@ src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools and the two live checks
-tests/                  114 tests
+tests/                  118 tests
 ```
 
 ## Command reference
@@ -501,9 +501,10 @@ tests/                  114 tests
 | `tests/casting.test.ts` | 4 | One voice per role |
 | `tests/director.test.ts` | 3 | Joining pieces into spoken lines |
 | `tests/errors.test.ts` | 3 | Messages people can read |
+| `tests/backup.test.ts` | 4 | Moving to a backup model when one is down |
 | `tests/stage.test.ts` | 2 | First visits, and where a new photo goes |
 | `tests/waveform.test.ts` | 2 | Loudness bars |
-| **Total** | **114** | |
+| **Total** | **118** | |
 
 Tests that would call Sarvam replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live checks are `scripts/no_spoilers.mjs` and `scripts/remember.mjs`.
 
