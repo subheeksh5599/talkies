@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { hear } from "@/lib/ear";
+import { hear, heardNothing } from "@/lib/ear";
 import { answerAs, voiceFor, type At, type Turn } from "@/lib/character";
 import { speak } from "@/lib/voice";
 import { identifyLanguage } from "@/lib/reader";
@@ -50,9 +50,7 @@ export async function POST(req: Request) {
       ms.hear = heard.ms;
       question = heard.text;
       questionLang = heard.lang;
-      // Name biasing can make silence come back as a lone name. A lone name is not a question.
-      const bare = question.replace(/[\s\p{P}]+/gu, "");
-      if (!bare || names.some((n) => n.replace(/[\s\p{P}]+/gu, "") === bare)) {
+      if (heardNothing(question, names)) {
         return NextResponse.json({ error: "Didn't catch a question in that recording. Try again a little closer to the mic.", step: "hearing" }, { status: 422 });
       }
     }

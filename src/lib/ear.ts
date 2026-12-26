@@ -26,3 +26,9 @@ export async function hear(audio: Blob, opts: { names?: string[]; lang?: Lang } 
   const lang = LANGS.some((l) => l.code === res.language_code) ? (res.language_code as Lang) : null;
   return { text: (res.transcript ?? "").trim(), lang, ms: Date.now() - t };
 }
+
+/** Name biasing can make silence come back as a lone name. A lone name is neither a question nor an answer. */
+export function heardNothing(text: string, names: string[]): boolean {
+  const bare = (s: string) => s.replace(/[\s\p{P}]+/gu, "");
+  return !bare(text) || names.some((n) => bare(n) === bare(text));
+}
