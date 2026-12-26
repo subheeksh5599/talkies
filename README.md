@@ -157,8 +157,9 @@ So there were three things to get right: find the speaker of every line, keep ea
 | Label who speaks every piece, and how | Token Factory model | `src/lib/director.ts` |
 | Choose one voice out of dozens, with a probability for each | Prism | `src/lib/casting.ts` |
 | Speak a line in a mood | Bulbul v4 Flash | `src/lib/voice.ts` |
-| Hear a spoken question and catch the book's names | Saaras v4 | `src/lib/ear.ts` |
-| Answer as a character, and write the recap | Sarvam 105B | `src/lib/character.ts`, `src/lib/recap.ts` |
+| Write questions about the story, and judge the answers | Token Factory model | `src/lib/quiz.ts` |
+| Hear a spoken question or answer, and catch the book's names | Saaras v4 | `src/lib/ear.ts` |
+| Answer as a character, reply to your answer as one, and write the recap | Sarvam 105B | `src/lib/character.ts`, `src/lib/quiz.ts`, `src/lib/recap.ts` |
 | Perform a Hindi book in Tamil | Mayura | `src/lib/reader.ts` |
 
 ## Architecture
@@ -167,8 +168,9 @@ So there were three things to get right: find the speaker of every line, keep ea
 flowchart TB
   subgraph Browser
     direction LR
-    dash["dash/*<br/>five pages"] --> stage["stage.ts<br/>playback, asking, casting"]
-    stage --> store["store.ts + photos.ts<br/>books and photos on this device"]
+    dash["dash/*<br/>six pages"] --> stage["stage.ts<br/>playback, asking, remembering"]
+    stage --> recall["recall.ts<br/>when a question comes back"]
+    stage --> store["store.ts + photos.ts<br/>books, questions and photos on this device"]
   end
   subgraph Server["Next.js routes"]
     direction LR
@@ -176,6 +178,8 @@ flowchart TB
     direct["/api/direct"]
     speak["/api/speak"]
     ask["/api/ask"]
+    quiz["/api/quiz"]
+    mark["/api/mark"]
     more["/api/translate<br/>/api/recap"]
   end
   subgraph Sarvam
@@ -195,6 +199,11 @@ flowchart TB
   stage --> ask --> saaras
   ask --> llm
   ask --> bulbul
+  stage --> quiz --> tf
+  stage --> mark --> saaras
+  mark --> tf
+  mark --> llm
+  mark --> bulbul
   stage --> more --> mayura
   more --> llm
   more --> prism
@@ -223,6 +232,31 @@ sequenceDiagram
   B-->>L: the character answers
 ```
 
+One answer on the Remember page:
+
+```mermaid
+sequenceDiagram
+  participant L as Listener
+  participant B as Browser
+  participant A as /api/mark
+  participant S as Sarvam
+  B-->>L: Karuna asks, in her own voice
+  L->>B: answers out loud
+  B->>A: recording, question, book, position
+  A->>S: Saaras v4
+  S-->>A: the answer and its language
+  A->>S: Token Factory: right, partly or missed?
+  alt first miss
+    A-->>B: missed, with no answer given away
+    B-->>L: plays the line before it, and asks again
+  else any other result
+    A->>S: Sarvam 105B, as Karuna
+    A->>S: Bulbul, in Karuna's voice
+    A-->>B: mark, reply, audio
+    B-->>L: she replies, and the question gets a new date
+  end
+```
+
 All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
 
 | Route | Does |
@@ -231,6 +265,8 @@ All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
 | `/api/direct` | Paragraphs to spoken lines, plus voices for new characters |
 | `/api/speak` | One line to mp3 |
 | `/api/ask` | One question to one character, spoken or typed |
+| `/api/quiz` | Three questions about the story so far, each asked by someone in it |
+| `/api/mark` | One answer, spoken or typed, to a mark and a spoken reply |
 | `/api/translate` | Lines in another language, with every role cast again |
 | `/api/recap` | A short "previously on" |
 
