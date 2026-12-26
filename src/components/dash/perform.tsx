@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { lineText, MOOD, nameOf, NARRATOR, tag } from "@/lib/book";
 import { loadPhoto } from "@/lib/photos";
-import { closeRecap, playAt, playRecap, unlock, useStage } from "@/lib/stage";
+import { closeRecap, pause, playAt, playRecap, unlock, useStage } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/lib/types";
 import { inkOf, Loading, PageBody, useBook } from "./bits";
@@ -104,7 +104,7 @@ export default function Perform() {
                   <span lang={tag(listen)} className={cn("col-start-2 font-script text-lg leading-loose sm:col-start-auto", narr && "text-foreground/80")}>{lineText(book, page, i, listen)}</span>
                 </button>
                 {on && (
-                  <Link href="/dashboard/ask" className="mx-3 mb-3 ml-14 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 sm:ml-[12.25rem]"><MessageCircle className="size-4" />Stop here and ask someone</Link>
+                  <Link href="/dashboard/ask" onClick={pause} className="mx-3 mb-3 ml-14 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 sm:ml-[12.25rem]"><MessageCircle className="size-4" />Stop here and ask someone</Link>
                 )}
               </div>
             );
