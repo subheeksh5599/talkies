@@ -74,7 +74,7 @@ test("a question follows its page, and goes when the page is removed", () => {
 });
 
 test("waits read as people say them", () => {
-  const says = [[0, "now"], [30_000, "in 1 minute"], [10 * MIN, "in 10 minutes"], [60 * MIN, "in 1 hour"], [DAY, "in 1 day"], [21 * DAY, "in 21 days"]] as const;
+  const says = [[0, "now"], [30_000, "in 1 minute"], [10 * MIN + 5000, "in 10 minutes"], [59.8 * MIN, "in 1 hour"], [60 * MIN, "in 1 hour"], [DAY, "in 1 day"], [21 * DAY, "in 21 days"]] as const;
   for (const [left, text] of says) expect(wait(NOW + left, NOW)).toBe(text);
 });
 

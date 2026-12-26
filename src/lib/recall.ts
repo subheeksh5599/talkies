@@ -75,10 +75,10 @@ export function split(cards: Card[], now: number): { due: Card[]; later: Card[] 
   return { due: order.filter((c) => c.due <= now), later: order.filter((c) => c.due > now) };
 }
 
-/** "in 10 minutes", "in 1 day". Rounded up, so a question is never late. */
+/** "in 10 minutes", "in 1 day". */
 export function wait(due: number, now: number): string {
   const left = due - now;
   if (left <= 0) return "now";
-  const [n, unit] = left <= 59 * MIN ? [Math.ceil(left / MIN), "minute"] : left <= 23 * 60 * MIN ? [Math.ceil(left / (60 * MIN)), "hour"] : [Math.ceil(left / DAY), "day"];
+  const [n, unit] = left < 59.5 * MIN ? [Math.max(1, Math.round(left / MIN)), "minute"] : left < 23.5 * 60 * MIN ? [Math.round(left / (60 * MIN)), "hour"] : [Math.round(left / DAY), "day"];
   return `in ${n} ${unit}${n === 1 ? "" : "s"}`;
 }
