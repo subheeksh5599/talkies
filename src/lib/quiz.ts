@@ -125,7 +125,7 @@ async function judge({ book, at, card, said }: Answer): Promise<Mark> {
   const system =
     `Someone listened to a scene and is asked one question about it. Decide whether their answer shows they remember. ` +
     `Compare meaning, not wording: the answer can be in another language, in other words, in one or two words, or misspelled by a speech recogniser.\n` +
-    `- right: it gives the main thing in the true answer. One word is enough when that word is the main thing. Missing details do not matter.\n` +
+    `- right: it gives the main thing in the true answer. One word is enough when that word is the main thing. Missing details do not matter, nor does leaving out what the question already says, such as who told whom.\n` +
     `- partly: it is true in the scene, but vague ("he went away" when the truth is "he went to Kashi"), or a different fact from the main thing in the true answer.\n` +
     `- missed: it says something that did not happen, or they don't know, or it does not answer the question.\n` +
     `Return only JSON: {"they_said":"their answer in plain English","compare":"what of it is true in the scene, and what main thing is absent, in under 15 words","mark":"right|partly|missed"}`;
