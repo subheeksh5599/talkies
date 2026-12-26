@@ -5,11 +5,13 @@ import { slim } from "@/lib/book";
 import { sample } from "./sample";
 
 let transcript = "";
+let verdict = "right";
 let spoken: { speaker: string; target_language_code: string } | null = null;
 
 /** Stands in for hearing, both models and the voice. */
 beforeEach(() => {
   spoken = null;
+  verdict = "right";
   vi.stubEnv("SARVAM_API_KEY", "test");
   vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
     if (url.endsWith("/speech-to-text")) return Response.json({ transcript, language_code: "hi-IN" });
@@ -18,7 +20,7 @@ beforeEach(() => {
       return Response.json({ audios: [btoa("mp3")] });
     }
     const judging = JSON.parse(init.body).messages[0].content.includes("Return only JSON");
-    return Response.json({ choices: [{ message: { content: judging ? '{"mark":"right","questions":[]}' : "हाँ, मुझे तपेदिक है।" } }] });
+    return Response.json({ choices: [{ message: { content: judging ? `{"mark":"${verdict}","questions":[]}` : "हाँ, मुझे तपेदिक है।" } }] });
   });
 });
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs(); });
@@ -83,4 +85,13 @@ test("when no question survives the checks, the listener is told to listen furth
   const res = await askQuiz({ book: slim(sample()), at: { page: 0, seg: 8 }, listen: "hi-IN" });
   expect(res.status).toBe(422);
   expect((await res.json()).error).toContain("Listen a little further");
+});
+
+test("a miss with a try left is not answered or spoken, and the last one is", async () => {
+  verdict = "missed";
+  const first = await (await askMark({ ...base(), tryAgain: true })).json();
+  expect(first).toMatchObject({ said: "TB", mark: "missed" });
+  expect(JSON.stringify(first)).not.toContain("तपेदिक");
+  expect(spoken).toBeNull();
+  expect((await (await askMark(base())).json()).reply).toContain("तपेदिक");
 });

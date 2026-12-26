@@ -18,7 +18,9 @@ export type StepRow = { key: string; label: string; done?: boolean; ms?: number 
 export type Clip = { kind: "answer" | "question" | "voice" | "recap" | "line"; key: string; label: string; speaker: string; text: string };
 export type Failure = { text: string; step?: string };
 /** How the last answer on the Remember page went. */
-export type Verdict = { card: string; said: string; mark: Mark; a: string; lang: Lang; emotion: Emotion; voice: string };
+export type Verdict = { card: string; said: string; mark: Mark; a: string; lang: Lang; emotion: Emotion; voice: string; hinted: boolean };
+/** After a first miss: what was said, and the line before the answer, which plays as the hint. */
+export type Hint = { card: string; said: string; at: Pos };
 
 type State = {
   ready: boolean;
@@ -38,13 +40,14 @@ type State = {
   cards: Cards;
   quizzing: "writing" | "marking" | null;
   verdict: Verdict | null;
+  hint: Hint | null;
   newHere: boolean; // this book was opened with no saved place
 };
 
 export const useStage = create<State>(() => ({
   ready: false, books: [], bookId: null, listen: "hi-IN", pos: { page: 0, seg: 0 }, playing: false, loading: false,
   clip: null, url: null, steps: null, asking: false, failure: null, recap: null, chats: {},
-  cards: {}, quizzing: null, verdict: null, newHere: false,
+  cards: {}, quizzing: null, verdict: null, hint: null, newHere: false,
 }));
 
 const get = useStage.getState;
@@ -283,7 +286,7 @@ export function openBook(id: string) {
   if (audio) pause();
   const place = loadPlaces()[id];
   const listen = place && (place.listen === b.lang || b.pages.some((p) => p.translated?.[place.listen])) ? place.listen : b.lang;
-  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null, verdict: null, newHere: !place });
+  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null, verdict: null, hint: null, newHere: !place });
   saveCurrent(id);
 }
 
@@ -595,11 +598,10 @@ export function hearCard(card: Card) {
   playClip({ kind: "question", key: card.id, label: "Question", speaker: card.asker, text: card.question }, () => cached(card.question, v, card.lang, "warm"));
 }
 
-/** Hear the line that holds the answer. The reading position stays, so no question slips out of reach. */
-export function hearSource(card: Card) {
+/** Hear one line again. The reading position stays, so no question slips out of reach. */
+export function hearLine(at: Pos) {
   const b = currentBook(get());
-  const at = b && placeOf(b, card.source);
-  if (b && at) playLine(b, at, card.id);
+  if (b && segAt(b, at)) playLine(b, at, `${at.page}-${at.seg}`);
 }
 
 /** Have the people in the book write new questions about what has been heard, and ask the first one. */
@@ -609,7 +611,7 @@ export async function writeCards() {
   if (!b || s.quizzing) return;
   unlock();
   pause();
-  set({ quizzing: "writing", verdict: null, failure: null, clip: null, url: null });
+  set({ quizzing: "writing", verdict: null, hint: null, failure: null, clip: null, url: null });
   const { pos: at, listen: lang } = s;
   try {
     // only questions this position may show: the others would tell the model what comes later
@@ -630,11 +632,12 @@ export async function writeCards() {
 export function nextCard() {
   const s = get();
   const b = currentBook(s);
-  set({ verdict: null });
+  set({ verdict: null, hint: null });
   const next = b && split(cardsHere(s, b), Date.now()).due[0];
   if (next) hearCard(next);
 }
 
+/** Mark an answer. The first miss plays the line before the answer as a hint and leaves the question open. */
 export async function answerCard(card: Card, said: string | Blob): Promise<boolean> {
   const s = get();
   const b = currentBook(s);
@@ -645,15 +648,27 @@ export async function answerCard(card: Card, said: string | Blob): Promise<boole
   set({ quizzing: "marking", failure: null, clip: null, url: null });
   try {
     const { asker, question, answer } = card;
+    const line = lineNo(b, source);
+    const hinted = s.hint?.card === card.id;
+    const tryAgain = !hinted && line > 1;
     const form = new FormData();
-    form.append("payload", JSON.stringify({ book: slim(b), at: s.pos, card: { asker, question, answer, line: lineNo(b, source) }, asked: card.lang, listen: s.listen }));
+    form.append("payload", JSON.stringify({ book: slim(b), at: s.pos, card: { asker, question, answer, line }, asked: card.lang, listen: s.listen, tryAgain }));
     if (typeof said === "string") form.append("answer", said);
     else form.append("audio", said, "answer");
-    const r = await json<{ said: string; lang: Lang; mark: Mark; reply: string; emotion: Emotion; voice: string; audio: string }>("/api/mark", form);
-    putCards(b.id, (get().cards[b.id] ?? []).map((c) => (c.id === card.id ? answered(c, r.mark, Date.now()) : c)));
+    const r = await json<{ said: string; lang: Lang; mark: Mark; reply?: string; emotion: Emotion; voice: string; audio: string }>("/api/mark", form);
+    if (r.reply === undefined) {
+      if (get().bookId !== b.id) return true;
+      const before = posOf(b, line - 1);
+      set({ hint: { card: card.id, said: r.said, at: before } });
+      playLine(b, before, card.id);
+      return true;
+    }
+    // remembered only with a hint: the question repeats its wait
+    const counts = hinted && r.mark === "right" ? "partly" : r.mark;
+    putCards(b.id, (get().cards[b.id] ?? []).map((c) => (c.id === card.id ? answered(c, counts, Date.now()) : c)));
     if (get().bookId !== b.id) return true;
-    const verdict: Verdict = { card: card.id, said: r.said, mark: r.mark, a: r.reply, lang: r.lang, emotion: r.emotion, voice: r.voice };
-    set({ verdict });
+    const verdict: Verdict = { card: card.id, said: r.said, mark: r.mark, a: r.reply, lang: r.lang, emotion: r.emotion, voice: r.voice, hinted };
+    set({ verdict, hint: null });
     keepAudio(r.voice, r.reply, r.audio);
     replay(asker, verdict);
     return true;

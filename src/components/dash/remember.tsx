@@ -5,7 +5,7 @@ import { LoaderCircle, Play, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hasSpoken, lineNo, lineText, nameOf, posOf, tag, totalLines } from "@/lib/book";
 import { ENOUGH, heardEnough, inReach, nextStop, placeOf, split, wait, type Card, type Mark } from "@/lib/recall";
-import { answerCard, goTo, hearCard, hearSource, nextCard, playAt, replay, unlock, useStage, writeCards } from "@/lib/stage";
+import { answerCard, goTo, hearCard, hearLine, nextCard, playAt, replay, unlock, useStage, writeCards } from "@/lib/stage";
 import type { Book } from "@/lib/types";
 import { Loading, PageBody, Tile, useBook } from "./bits";
 import Composer from "./composer";
@@ -37,9 +37,10 @@ function Start({ title, children, action }: { title: string; children: React.Rea
 }
 
 function Ask({ book, card, more }: { book: Book; card: Card; more: number }) {
-  const { verdict, quizzing, listen, steps } = useStage();
+  const { verdict, hint, quizzing, listen, steps } = useStage();
   const [sent, setSent] = useState<string | null>(null);
   const done = verdict?.card === card.id ? verdict : null;
+  const again = hint?.card === card.id ? hint : null;
   const at = placeOf(book, card.source)!;
   const send = async (said: string | Blob) => {
     setSent(typeof said === "string" ? said : "Listening to your answer");
@@ -59,19 +60,26 @@ function Ask({ book, card, more }: { book: Book; card: Card; more: number }) {
         <Button variant="ghost" className="mt-2 -ml-2.5" disabled={!!quizzing} onClick={() => hearCard(card)}><Volume2 />Hear the question</Button>
       </div>
 
-      {(sent ?? done?.said) && <p lang={done ? tag(done.lang) : undefined} className="ml-auto max-w-[85%] rounded-xl bg-muted px-4 py-2.5 leading-relaxed">{sent ?? done?.said}</p>}
+      {(sent ?? done?.said ?? again?.said) && <p lang={done ? tag(done.lang) : undefined} className="ml-auto max-w-[85%] rounded-xl bg-muted px-4 py-2.5 leading-relaxed">{sent ?? done?.said ?? again?.said}</p>}
       <div role="status">
         {quizzing === "marking" && <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />{nameOf(book, card.asker)} is thinking about it</p>}
+        {again && !quizzing && (
+          <div className="border-l-2 border-foreground pl-4">
+            <p className="text-sm font-medium">Not quite. This comes just before it</p>
+            <p lang={tag(listen)} className="mt-1 font-script leading-relaxed">{lineText(book, book.pages[again.at.page], again.at.seg, listen)}</p>
+            <Button variant="outline" className="mt-2" onClick={() => hearLine(again.at)}><Play />Hear line {lineNo(book, again.at)}</Button>
+          </div>
+        )}
         {done && (
           <div className="flex items-start gap-3">
             <Tile book={book} who={card.asker} />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-medium">{SAID[done.mark]}</p>
+              <p className="text-sm font-medium">{done.mark === "right" && done.hinted ? "You remembered, with a hint" : SAID[done.mark]}</p>
               <p lang={tag(done.lang)} className="mt-1 font-script text-lg leading-relaxed">{done.a}</p>
               <Button variant="ghost" className="mt-1 -ml-2.5" onClick={() => replay(card.asker, done)}><Volume2 />Hear it again</Button>
               <div className="mt-4 border-l-2 border-foreground pl-4">
                 <p lang={tag(listen)} className="font-script leading-relaxed">{lineText(book, book.pages[at.page], at.seg, listen)}</p>
-                <Button variant="outline" className="mt-2" onClick={() => hearSource(card)}><Play />Hear line {lineNo(book, at)}</Button>
+                <Button variant="outline" className="mt-2" onClick={() => hearLine(at)}><Play />Hear line {lineNo(book, at)}</Button>
               </div>
             </div>
           </div>
@@ -80,7 +88,7 @@ function Ask({ book, card, more }: { book: Book; card: Card; more: number }) {
 
       {done
         ? <Button size="lg" className="self-start px-4" onClick={nextCard}>{more ? "Next question" : "Done"}</Button>
-        : <Composer key={card.id} label="Your answer" verb="Answer" placeholder="Answer in any language" disabled={!!quizzing || !!steps} onSend={send} />}
+        : <Composer key={card.id} label="Your answer" verb="Answer" placeholder={again ? "Try once more" : "Answer in any language"} disabled={!!quizzing || !!steps} onSend={send} />}
     </section>
   );
 }

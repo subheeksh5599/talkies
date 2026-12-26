@@ -76,3 +76,23 @@ test("a marked answer moves that question and no other", async () => {
   expect(JSON.parse(sent[0].body).card.line).toBe(17);
   expect(useStage.getState().verdict).toMatchObject({ card: "b", mark: "missed", a: "r" });
 });
+
+test("a first miss gives the line before as a hint and leaves the question due", async () => {
+  reply = { said: "x", lang: "hi-IN", mark: "missed" };
+  const card = useStage.getState().cards.mine[1];
+  await answerCard(card, "x");
+  expect(JSON.parse(sent[0].body).tryAgain).toBe(true);
+  expect(useStage.getState().hint).toEqual({ card: "b", said: "x", at: { page: 0, seg: 15 } });
+  expect(useStage.getState().verdict).toBeNull();
+  expect(useStage.getState().cards.mine[1]).toEqual(card);
+});
+
+test("the second try is the last, and a right answer after a hint does not move the question up", async () => {
+  const card = { ...useStage.getState().cards.mine[1], step: 2, last: "right" as const };
+  useStage.setState({ cards: { mine: [card] }, hint: { card: "b", said: "x", at: { page: 0, seg: 15 } } });
+  reply = { said: "y", lang: "hi-IN", mark: "right", reply: "r", emotion: "warm", voice: "v", audio: btoa("mp3") };
+  await answerCard(card, "y");
+  expect(JSON.parse(sent[0].body).tryAgain).toBe(false);
+  expect(useStage.getState()).toMatchObject({ hint: null, verdict: { mark: "right", hinted: true } });
+  expect(useStage.getState().cards.mine[0]).toMatchObject({ step: 2, last: "partly" });
+});

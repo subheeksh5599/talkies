@@ -173,7 +173,8 @@ async function reply({ book, card, said, lang }: Answer, mark: Mark): Promise<st
   return (text.match(/[^।.!?]+[।.!?]*/g) ?? [text]).slice(0, 2).join("").trim().slice(0, 600);
 }
 
-export async function markAnswer(a: Answer): Promise<{ mark: Mark; reply: string }> {
+/** With another try to come, a miss gets no reply: the reply would give the answer away. */
+export async function markAnswer(a: Answer, tryAgain = false): Promise<{ mark: Mark; reply: string | null }> {
   const mark = await judge(a);
-  return { mark, reply: await reply(a, mark) };
+  return { mark, reply: mark === "missed" && tryAgain ? null : await reply(a, mark) };
 }

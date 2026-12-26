@@ -14,14 +14,15 @@ export const maxDuration = 60;
 /**
  * Mark an answer to one question, by voice or text. The person who asked it replies.
  * multipart/form-data: `audio` (recording, optional) or `answer` (text), and `payload` (JSON):
- *   { book, at: {page, seg}, card: { asker, question, answer, line }, asked: Lang, listen: Lang }
+ *   { book, at: {page, seg}, card: { asker, question, answer, line }, asked: Lang, listen: Lang, tryAgain?: boolean }
+ * With tryAgain, a miss comes back with only said, lang, mark and ms, so the answer is not given away.
  * Returns JSON: said, lang, mark ("right" | "partly" | "missed"), reply, emotion, voice, audio (base64 mp3), ms.
  */
 export async function POST(req: Request) {
   try {
     count(req, "think");
     const form = await req.formData();
-    let p: { book: Book; at: Pos; card: Question; asked: Lang; listen: Lang };
+    let p: { book: Book; at: Pos; card: Question; asked: Lang; listen: Lang; tryAgain?: boolean };
     try {
       p = JSON.parse(String(form.get("payload") ?? ""));
     } catch {
@@ -58,8 +59,9 @@ export async function POST(req: Request) {
     // Reply in the language of the answer. One or two spoken words are too few to trust the ear on that.
     const lang = heardLang && said.split(/\s+/).length > 2 ? heardLang : await answerLanguage(said, p.asked);
     const t0 = Date.now();
-    const { mark, reply } = await markAnswer({ book, at, card, said, lang });
+    const { mark, reply } = await markAnswer({ book, at, card, said, lang }, p.tryAgain === true);
     ms.think = Date.now() - t0;
+    if (reply === null) return NextResponse.json({ said, lang, mark, ms });
 
     const v = voiceFor(book, card.asker, lang, p.listen);
     if (!v) return NextResponse.json({ error: `${nameOf(book, card.asker)} has no voice yet.`, step: "voice" }, { status: 409 });
