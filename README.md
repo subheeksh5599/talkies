@@ -4,7 +4,7 @@
 
 ### Photograph a page of any book. Hear it performed.
 
-[![Tests](https://img.shields.io/badge/tests-41%20passing-2ecc71)](#tests)
+[![Tests](https://img.shields.io/badge/tests-114%20passing-2ecc71)](#tests)
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
 ![Languages](https://img.shields.io/badge/languages-10%20Indian%20%2B%20English-f2b23a)
 ![Voices](https://img.shields.io/badge/voices-220%20measured-f2b23a)
@@ -31,7 +31,7 @@ what a character knows  = the lines you have heard, and nothing after
 | Dashboard | Up | [`/dashboard`](https://talkies-ten.vercel.app/dashboard), five pages over one player |
 | Spoken questions | Working | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
-| Tests | 41 passing | `npm test`, no key needed |
+| Tests | 114 passing | `npm test`, no key needed |
 
 ## The 20-second pitch
 
@@ -76,10 +76,10 @@ After `npm install`, this runs without a key:
 ```
 $ npm test
  RUN  v5.1.2 /Users/subheeksh/talkies
- Test Files  9 passed (9)
-      Tests  41 passed (41)
-   Start at  21:38:15
-   Duration  125ms (transform 58%, import 22%, tests 15%, worker 5%)
+ Test Files  16 passed (16)
+      Tests  114 passed (114)
+   Start at  12:48:43
+   Duration  206ms (tests 42%, import 37%, transform 14%, worker 7%)
 ```
 
 ## Verify the no-spoilers rule
@@ -361,7 +361,7 @@ src/app/player/         the first player
 src/components/dash/    dashboard components
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools and the no-spoilers check
-tests/                  41 tests
+tests/                  114 tests
 ```
 
 ## Command reference
@@ -379,18 +379,25 @@ tests/                  41 tests
 
 | File | Tests | Covers |
 |---|---|---|
-| `tests/book.test.ts` | 8 | Lines, positions, recasting, what is sent with a question |
+| `tests/quiz.test.ts` | 21 | Which questions are kept, and what the models are shown |
+| `tests/routes.test.ts` | 14 | What `/api/quiz` and `/api/mark` accept and refuse |
+| `tests/book.test.ts` | 12 | Lines, positions, recasting, what is sent with a question |
+| `tests/recall.test.ts` | 11 | When a question comes back, and who may see it |
+| `tests/limit.test.ts` | 7 | How much one visitor may use |
+| `tests/remember.test.ts` | 7 | Hints, second tries, and questions leaving with their book |
+| `tests/ear.test.ts` | 6 | Recordings from real browsers |
 | `tests/split.test.ts` | 6 | Cutting a page without changing it |
 | `tests/spoilers.test.ts` | 6 | Where the story is cut |
 | `tests/catalog.test.ts` | 5 | The voice catalog and the sample book |
+| `tests/script.test.ts` | 5 | Which language an answer is in |
 | `tests/casting.test.ts` | 4 | One voice per role |
-| `tests/ear.test.ts` | 4 | Recordings from real browsers |
 | `tests/director.test.ts` | 3 | Joining pieces into spoken lines |
 | `tests/errors.test.ts` | 3 | Messages people can read |
+| `tests/stage.test.ts` | 2 | First visits, and where a new photo goes |
 | `tests/waveform.test.ts` | 2 | Loudness bars |
-| **Total** | **41** | |
+| **Total** | **114** | |
 
-Casting and recording tests replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live check is `scripts/no_spoilers.mjs`.
+Tests that would call Sarvam replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live checks are `scripts/no_spoilers.mjs` and `scripts/remember.mjs`.
 
 ## License
 
