@@ -51,6 +51,7 @@ The first book is Premchand's *माँ*, read straight off a scan of a 1946 pr
 - [The 20-second pitch](#the-20-second-pitch)
 - [See it in one command](#-see-it-in-one-command)
 - [Verify the no-spoilers rule](#verify-the-no-spoilers-rule)
+- [Check what the characters ask](#check-what-the-characters-ask)
 - [What Talkies is NOT](#what-talkies-is-not)
 - [The problem I set out to solve](#the-problem-i-set-out-to-solve)
 - [What I built](#what-i-built)
@@ -99,11 +100,35 @@ Stopped at line 32: Aditya told me that the doctors have given up and there is n
 
 The answers are written fresh each time, so the wording changes between runs. What she knows does not.
 
+## Check what the characters ask
+
+This writes questions at two points of the sample page, then answers one of them three ways:
+
+```
+$ node scripts/remember.mjs http://localhost:3210
+Stopped at line 9:
+  narrator, from line 2: What did Aditya do to the plate of food despite knowing he should restrain himself?
+  karuna, from line 5: What did I think to myself about how much Aditya usually eats?
+  aditya, from line 9: What did Karuna ask me after coming over?
+Stopped at line 32:
+  narrator, from line 2: What did Aditya do when Karuna brought the plate of food?
+  aditya, from line 17: What illness did I reveal to Karuna?
+  karuna, from line 22: What did I ask Aditya after he refused the doctor?
+
+aditya: What illness did I admit to Karuna?
+  "you had TB" is right: You are absolutely right. I admitted to Karuna that I had tuberculosis.
+  "that you were very ill" is partly: You said that you were very ill, and I admitted to Karuna that I had tuberculosis.
+  "that you had broken your leg" is missed: I admitted to Karuna that I had tuberculosis.
+```
+
+At line 9 nobody has mentioned an illness, so nobody can ask about it. The questions are new each time.
+
 ## What Talkies is NOT
 
 - **Not a summary.** Every word you hear in the original language is on the page. The model puts numbers on pieces of text and never rewrites them.
 - **Not one voice reading everything.** The narrator and each character are separate voices, and nobody shares one.
 - **Not a chatbot about a book.** You talk to a person inside the story, at the moment you stopped.
+- **Not a trivia game.** Questions are about what happened and why, never about wording, and there are no points or streaks.
 - **Not a book store.** Bring your own page. Books stay in your browser.
 
 ## The problem I set out to solve
@@ -120,7 +145,8 @@ So there were three things to get right: find the speaker of every line, keep ea
 4. A casting step that picks a voice for each new character from 220 measured voices.
 5. A stage that plays the page, fetching the next lines while the current one is speaking.
 6. Characters you can stop and question, by voice or by typing.
-7. A dashboard around all of it, with a script, a cast list, a voice catalog and a library.
+7. Characters who question you back, mark your answer on meaning, and ask again before you forget.
+8. A dashboard around all of it, with a script, a cast list, a voice catalog and a library.
 
 ## Why Sarvam
 
