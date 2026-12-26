@@ -63,8 +63,8 @@ Response `200`:
   "questions": [
     {
       "asker": "aditya",
-      "question": "What illness did I reveal to Karuna?",
-      "answer": "Aditya revealed to Karuna that he had tuberculosis.",
+      "question": "What did I finally admit to Karuna about my health?",
+      "answer": "Aditya admitted that he had contracted tuberculosis.",
       "line": 17
     }
   ],
