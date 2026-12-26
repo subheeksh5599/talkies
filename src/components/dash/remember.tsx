@@ -49,7 +49,7 @@ function Ask({ book, card, more }: { book: Book; card: Card; more: number }) {
   };
   return (
     <section aria-label="Question" className="flex flex-col gap-6">
-      <div className="rounded-xl bg-page p-5 ring-1 ring-border sm:p-6">
+      <div className="rounded-xl bg-card p-5 ring-1 ring-border sm:p-6">
         <div className="flex items-center gap-3">
           <Tile book={book} who={card.asker} />
           <p className="min-w-0 flex-1 text-sm font-medium">{nameOf(book, card.asker)} asks</p>

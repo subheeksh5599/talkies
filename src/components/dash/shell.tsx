@@ -169,7 +169,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             <Notices />
             <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-scroll>{children}</div>
             <PlayerBar />
-            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-lamp-wash text-lg font-medium">Drop to add this page to the open book</div>}
+            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">Drop to add this page to the open book</div>}
           </SidebarInset>
           <AddPage open={adding} onOpenChange={setAdding} />
         </SidebarProvider>

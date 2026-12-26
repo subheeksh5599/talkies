@@ -47,7 +47,7 @@ export default function Ask() {
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-3xl flex-col px-4 pt-6 md:px-8">
-      <section aria-label="Who and when" className="rounded-xl bg-page p-5 ring-1 ring-border">
+      <section aria-label="Who and when" className="rounded-xl bg-card p-5 ring-1 ring-border">
         <div role="radiogroup" aria-label="Character" className="flex flex-wrap gap-2">
           {book.cast.map((c) => {
             const can = able.includes(c);
@@ -104,7 +104,7 @@ export default function Ask() {
               <Tile book={book} who={person.id} />
               <div className="min-w-0 flex-1">
                 <p className="text-sm text-muted-foreground"><span className="font-medium text-foreground">{person.name}</span>, {MOOD[t.emotion]}, in {langName(t.lang)}, at line {t.line}</p>
-                <p lang={tag(t.lang)} className={cn("mt-1 font-script text-lg leading-relaxed", clip?.key === t.a && "-ml-2 w-fit rounded-md bg-lamp-wash px-2")}>{t.a}</p>
+                <p lang={tag(t.lang)} className={cn("mt-1 font-script text-lg leading-relaxed", clip?.key === t.a && "-ml-2 w-fit rounded-md bg-live px-2")}>{t.a}</p>
                 <Button variant="ghost" className="-ml-2.5 mt-1" onClick={() => replay(person.id, t)}><Volume2 />Hear it again</Button>
               </div>
             </div>

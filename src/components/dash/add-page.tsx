@@ -59,7 +59,7 @@ export default function AddPage({ open, onOpenChange }: { open: boolean; onOpenC
           onDragOver={(e) => { e.preventDefault(); setOver(true); }}
           onDragLeave={() => setOver(false)}
           onDrop={(e) => { e.preventDefault(); setOver(false); send(e.dataTransfer.files?.[0]); }}
-          className={cn("flex flex-col items-center gap-4 rounded-lg border border-dashed border-input px-4 py-8", over && "bg-lamp-wash")}
+          className={cn("flex flex-col items-center gap-4 rounded-lg border border-dashed border-input px-4 py-8", over && "bg-live")}
         >
           <p className="text-sm text-muted-foreground">Drop a photo here</p>
           <div className="flex flex-wrap justify-center gap-2">

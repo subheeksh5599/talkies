@@ -66,7 +66,7 @@ export default function Perform() {
       </div>
 
       {recap && (
-        <div className="mt-6 flex items-start gap-4 rounded-xl bg-lamp-wash p-5">
+        <div className="mt-6 flex items-start gap-4 rounded-xl bg-live p-5">
           <div className="min-w-0 flex-1">
             <h3 className="text-sm font-medium">Previously on {book.title}</h3>
             <p className="mt-2 font-script text-lg leading-relaxed" lang={tag(listen)}>{recap}</p>
@@ -84,13 +84,13 @@ export default function Perform() {
       )}
 
       <div className={cn("mt-6 grid grid-cols-1 gap-6", photo && src && "xl:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]")}>
-        <div ref={script} className="rounded-xl bg-page py-3 ring-1 ring-border">
+        <div ref={script} className="rounded-xl bg-card py-3 ring-1 ring-border">
           {page.segments.map((s, i) => {
             const on = pos.seg === i;
             const first = i === 0 || page.segments[i - 1].speaker !== s.speaker;
             const narr = s.speaker === NARRATOR;
             return (
-              <div key={i} data-line={`${pos.page}-${i}`} className={cn("group/line relative scroll-my-10", on && !clip && "bg-lamp-wash")}>
+              <div key={i} data-line={`${pos.page}-${i}`} className={cn("group/line relative scroll-my-10", on && !clip && "bg-live")}>
                 <button
                   className="grid w-full grid-cols-[2rem_minmax(0,1fr)] gap-x-3 px-3 py-2.5 text-left -outline-offset-2 transition-colors hover:bg-foreground/4 sm:grid-cols-[2rem_7.5rem_minmax(0,1fr)] sm:px-5"
                   aria-current={on ? "true" : undefined}

@@ -95,7 +95,7 @@ export default function VoiceTable({ start, action, speaker = NARRATOR, compact 
             {shown.map((v) => {
               const on = clip?.kind === "voice" && clip.key === v.id;
               return (
-                <TableRow key={v.id} className={on ? "bg-lamp-wash hover:bg-lamp-wash" : ""}>
+                <TableRow key={v.id} className={on ? "bg-live hover:bg-live" : ""}>
                   <TableCell className="py-2.5 pl-0 whitespace-normal">
                     <span className="block font-medium">{persona(v.id).name}</span>
                     <span className="block text-xs text-muted-foreground">{persona(v.id).style}, {v.desc}</span>
