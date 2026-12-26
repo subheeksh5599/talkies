@@ -351,6 +351,8 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 | Spoken and typed questions | Working | `src/app/api/ask/route.ts`, `tests/ear.test.ts` |
 | Listening in 10 Indian languages and English | Working | `src/app/api/translate/route.ts` |
 | Recap | Working | `src/lib/recap.ts` |
+| Remember: questions, spoken answers, a second try, return dates | Working | `src/lib/quiz.ts`, `tests/remember.test.ts` |
+| Usage limit on every paid route | Working, best effort | `src/lib/limit.ts`, `tests/limit.test.ts` |
 | Hand-picked voices, with undo | Working | `src/components/dash/cast.tsx`, `tests/book.test.ts` |
 | Sample page 1 | A saved performance | `public/sample/ma/`, recorded 25 Dec 2026; page 2 runs live |
 | Dashboard on the hosted link | Working | [talkies-ten.vercel.app/dashboard](https://talkies-ten.vercel.app/dashboard) |
@@ -362,6 +364,10 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 | A long story pushes out its latest part | `a long story keeps its most recent part` |
 | A saved position points at a page that was removed | `a saved position on a removed page goes back to the start` |
 | Changing one voice changes another role | `recasting one role changes only that role's voice and recordings` |
+| A first miss gives the answer away | `a miss with a try left is not answered or spoken, and the last one is` |
+| A question is asked in the wrong language, or answers itself | `a question with %s is dropped` |
+| Removing a book leaves its questions behind | `removing a book removes its questions, and undo brings them back` |
+| One visitor runs up the bill | `a visitor is stopped after the limit and let in again when the ten minutes are over` |
 | A raw service error reaches the screen | `a raw service reply never reaches the listener` |
 | A small language has too few voices | `a language with too few voices borrows Hindi and English ones` |
 
@@ -371,8 +377,9 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 
 | Page | What you do there |
 |---|---|
-| Perform | Read the script with speaker and mood beside every line. Click a line to play from it, show the photo next to it, or hear a recap |
+| Perform | Read the script with speaker and mood beside every line. Click a line to play from it, show the photo next to it, or hear a recap. On a first visit, **Hear a scene** starts where the characters start talking |
 | Ask a character | Drag the slider to where the story stops, then type or speak |
+| Remember | Answer the questions the people in the book ask you, out loud or typed. See what you remembered and when each question comes back |
 | Cast | See every role, its voice, pitch and line count. Hear a role or give it another voice |
 | Voices | Search the 220 voices and try any of them on the line you stopped on |
 | Library | Open, rename and remove books. See how long each page took to read, direct and cast |
@@ -391,17 +398,23 @@ cp .env.example .env.local      # put your key in SARVAM_API_KEY
 npm run dev                     # http://localhost:3000
 ```
 
-1. Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press play. The sample page is a saved recording, so it works before you add a key.
+1. Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press **Hear a scene**. The sample page is a saved recording, so it works before you add a key.
 2. Press **Add a page**, then **Try the next sample page**, to run the whole pipeline on a real scan.
 3. Press **Add a page** again and use your own photo. One flat, well-lit page works best.
 4. Open **Ask a character**, choose where the story stops, and ask.
+5. Open **Remember** and press **Ask me**. It needs at least six lines heard.
 
 ## Configuration
 
 | Variable | Required | Meaning |
 |---|---|---|
 | `SARVAM_API_KEY` | Yes | Used on the server for every Sarvam call. Never sent to the browser |
-| `DIRECTOR_MODEL` | No | The model that labels speakers. Default `deepseekv4.1-flash-1017-interactive` |
+| `DIRECTOR_MODEL` | No | The model that labels speakers, writes questions and judges answers. Default `deepseekv4.1-flash-1017-interactive` |
+| `LIMIT_READ` | No | Photos one visitor may have read in ten minutes. Default 20 |
+| `LIMIT_SPEAK` | No | Lines one visitor may have spoken in ten minutes. Default 400, about twelve pages |
+| `LIMIT_THINK` | No | Everything else in ten minutes: directing, translating, recaps, questions, answers. Default 100 |
+
+Setting a limit to 0 turns it off.
 
 ## Limitations
 
