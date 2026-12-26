@@ -1,5 +1,6 @@
 import { expect, test } from "vitest";
-import { storySoFar, voiceFor } from "@/lib/character";
+import { voiceFor } from "@/lib/book";
+import { storySoFar } from "@/lib/character";
 import { sample, twoPages } from "./sample";
 
 test("the story ends at the line the listener stopped on", () => {
@@ -41,6 +42,7 @@ test("a character's own lines stop at the same point", () => {
 
 test("an answer in a language with no cast voice uses the voice they already have", () => {
   const b = sample();
-  const karuna = b.cast.find((c) => c.id === "karuna")!;
-  expect(voiceFor(b, karuna, "ta-IN", "hi-IN")?.voice).toBe("shalini_hi_companion");
+  expect(voiceFor(b, "karuna", "ta-IN", "hi-IN")?.voice).toBe("shalini_hi_companion");
+  expect(voiceFor(b, "narrator", "ta-IN", "hi-IN")?.voice).toBe("roopa_hi_narration");
+  expect(voiceFor(b, "nobody", "ta-IN", "hi-IN")).toBeNull();
 });

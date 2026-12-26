@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { hear, heardNothing } from "@/lib/ear";
-import { hasSpoken } from "@/lib/book";
-import { answerAs, voiceFor, type At, type Turn } from "@/lib/character";
+import { hasSpoken, voiceFor } from "@/lib/book";
+import { answerAs, type At, type Turn } from "@/lib/character";
 import { speak } from "@/lib/voice";
 import { identifyLanguage } from "@/lib/reader";
 import { fail } from "@/lib/http";
@@ -63,7 +63,7 @@ export async function POST(req: Request) {
     const reply = await answerAs({ book, character, at, question, lang, history });
     ms.think = reply.ms;
 
-    const v = voiceFor(book, character, lang, p.listen);
+    const v = voiceFor(book, character.id, lang, p.listen);
     if (!v) return NextResponse.json({ error: `${character.name} has no voice yet.`, step: "voice" }, { status: 409 });
     const t = Date.now();
     const mp3 = await speak({ text: reply.answer, voice: v.voice, lang, emotion: reply.emotion, pitch: v.pitch });

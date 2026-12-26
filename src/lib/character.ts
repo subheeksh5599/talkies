@@ -106,8 +106,3 @@ export async function answerAs(opts: {
   if (answer.length > 600) answer = answer.slice(0, 600).replace(/[^।.!?]*$/, "") || answer.slice(0, 600);
   return { answer, emotion, model, ms: Date.now() - t };
 }
-
-/** A role's voice for a language: their own cast voice there, else the voice they already have. */
-export function voiceFor(book: Book, character: Pick<CastMember, "voices">, lang: Lang, listen: Lang) {
-  return character.voices[lang] ?? character.voices[listen] ?? character.voices[book.lang] ?? Object.values(character.voices)[0] ?? null;
-}

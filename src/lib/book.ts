@@ -49,6 +49,12 @@ export function voiceOf(b: Book, speaker: string, lang: Lang): Voice | undefined
   return b.narrator[lang];
 }
 
+/** A role's voice for a language nobody may be cast in yet: their voice there, else the one they already have. */
+export function voiceFor(b: Book, speaker: string, lang: Lang, listen: Lang): Voice | null {
+  const voices = speaker === NARRATOR ? b.narrator : b.cast.find((c) => c.id === speaker)?.voices;
+  return voices?.[lang] ?? voices?.[listen] ?? voices?.[b.lang] ?? Object.values(voices ?? {})[0] ?? null;
+}
+
 export const nameOf = (b: Book, speaker: string) =>
   speaker === NARRATOR ? "Narrator" : b.cast.find((c) => c.id === speaker)?.name ?? speaker;
 

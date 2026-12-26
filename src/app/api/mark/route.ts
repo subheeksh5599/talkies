@@ -1,6 +1,5 @@
 import { NextResponse } from "next/server";
-import { hasSpoken, lineNo, nameOf, NARRATOR, type Pos } from "@/lib/book";
-import { voiceFor } from "@/lib/character";
+import { hasSpoken, lineNo, nameOf, NARRATOR, voiceFor, type Pos } from "@/lib/book";
 import { hear, heardNothing } from "@/lib/ear";
 import { fail } from "@/lib/http";
 import { bad, isBook, isLang, MAX_AUDIO, positionIn } from "@/lib/input";
@@ -60,8 +59,7 @@ export async function POST(req: Request) {
     const { mark, reply } = await markAnswer({ book, at, card, said, lang });
     ms.think = Date.now() - t0;
 
-    const role = card.asker === NARRATOR ? { voices: book.narrator ?? {} } : book.cast.find((c) => c.id === card.asker)!;
-    const v = voiceFor(book, role, lang, p.listen);
+    const v = voiceFor(book, card.asker, lang, p.listen);
     if (!v) return NextResponse.json({ error: `${nameOf(book, card.asker)} has no voice yet.`, step: "voice" }, { status: 409 });
     const emotion = MOOD_OF[mark];
     const t = Date.now();
