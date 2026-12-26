@@ -365,7 +365,7 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 | A saved position points at a page that was removed | `a saved position on a removed page goes back to the start` |
 | Changing one voice changes another role | `recasting one role changes only that role's voice and recordings` |
 | A first miss gives the answer away | `a miss with a try left is not answered or spoken, and the last one is` |
-| A question is asked in the wrong language, or answers itself | `a question with %s is dropped` |
+| A question is asked in the wrong language, or answers itself | `a question with the wrong language is dropped` |
 | Removing a book leaves its questions behind | `removing a book removes its questions, and undo brings them back` |
 | One visitor runs up the bill | `a visitor is stopped after the limit and let in again when the ten minutes are over` |
 | A raw service error reaches the screen | `a raw service reply never reaches the listener` |
@@ -421,7 +421,7 @@ Setting a limit to 0 turns it off.
 - **One page per photo.** A sentence split across two pages is spoken as two lines.
 - **Few voices in some languages.** Bengali, Gujarati and Malayalam borrow Hindi and English voices, which then speak that language.
 - **Translation can slip.** A common word that is also a name, such as दीपक (lamp), can come out as a person.
-- **Marking is a judgement.** A vague answer can be called right or missed, and a question is now and then less interesting than you would like. A second try costs you nothing but the wait.
+- **Marking is a judgement.** A vague answer can be called right or missed, and a question is now and then less interesting than you would like. The second try helps when a fair answer is called a miss.
 - **No reminders.** A question that is due waits on the Remember page. Nothing tells you to come back.
 - **The usage limit is best effort.** Each server counts in its own memory, so on serverless hosting a visitor who reaches several servers gets several allowances, and a restart forgets the count. It slows a runaway script; it is not a spending cap.
 - **Books live in one browser.** Clearing its storage removes them, and they do not sync between devices.
