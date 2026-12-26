@@ -1,14 +1,16 @@
 // Remembering the book: a Token Factory model writes questions about what has been heard, for the
-// people in the story to ask.
+// people in the story to ask, and Sarvam 105B marks the answers on meaning, then replies as them.
 
 import { hasSpoken, langName, lineNo, nameOf, NARRATOR, type Pos } from "./book";
+import type { Mark } from "./recall";
 import { DIRECTOR_MODEL } from "./director";
 import { chat, parseJsonObject, SarvamError } from "./sarvam";
-import { langsByScript } from "./script";
-import type { Book, Lang } from "./types";
+import { langsByScript, scriptsIn } from "./script";
+import type { Book, Emotion, Lang } from "./types";
 
 // Sarvam 105B spent its whole reply thinking on this one; the director's model answers in about a second.
 export const QUIZ_MODEL = DIRECTOR_MODEL;
+export const REPLY_MODEL = "sarvam-105b-conversations";
 
 export type Line = { n: number; speaker: string; text: string };
 export type Question = { asker: string; question: string; answer: string; line: number };
@@ -106,4 +108,72 @@ export async function writeQuestions(opts: { book: Book; at: Pos; lang: Lang; ha
   }
   if (last) throw readable(last, "quiz", "The questions came back garbled. Try again.");
   return [];
+}
+
+export const MOOD_OF: Record<Mark, Emotion> = { right: "warm", partly: "calm", missed: "tender" };
+
+type Answer = { book: Book; at: Pos; card: Question; said: string; lang: Lang };
+
+/** The lines around the source, never past the stopping point. */
+const near = (book: Book, at: Pos, line: number) => script(book, heardLines(book, at).filter((l) => Math.abs(l.n - line) <= 8));
+
+/**
+ * Judged by nobody in particular: asked as a character, the model wants to add things and marks "TB"
+ * down for being short.
+ */
+async function judge({ book, at, card, said }: Answer): Promise<Mark> {
+  const system =
+    `Someone listened to a scene and is asked one question about it. Decide whether their answer shows they remember. ` +
+    `Compare meaning, not wording: the answer can be in another language, in other words, in one or two words, or misspelled by a speech recogniser.\n` +
+    `- right: it gives the main thing in the true answer. One word is enough when that word is the main thing. Missing details do not matter.\n` +
+    `- partly: it is true in the scene, but vague ("he went away" when the truth is "he went to Kashi"), or a different fact from the main thing in the true answer.\n` +
+    `- missed: it says something that did not happen, or they don't know, or it does not answer the question.\n` +
+    `Return only JSON: {"they_said":"their answer in plain English","compare":"what of it is true in the scene, and what main thing is absent, in under 15 words","mark":"right|partly|missed"}`;
+  const asker = nameOf(book, card.asker);
+  const user =
+    `The scene:\n${near(book, at, card.line)}\n\n${asker} asked them: ${card.question}\nTrue answer: ${card.answer}\nThey answered: ${JSON.stringify(said)}` +
+    (card.asker === NARRATOR ? "" : `\n(They are talking to ${asker}, so "you" in their answer is ${asker}.)`);
+  for (const temperature of [0, 0.3]) {
+    const raw = await chat("marking", QUIZ_MODEL, [{ role: "system", content: system }, { role: "user", content: user }], { reasoning: "none", maxTokens: 300, temperature });
+    // it restates and compares before it decides: asked for the bare word, it took vague Tamil answers for wrong ones
+    const mark = raw.match(/"mark"\s*:\s*"(right|partly|missed)"/i)?.[1].toLowerCase();
+    if (mark) return mark as Mark;
+  }
+  throw new SarvamError(502, "marking", "That answer could not be marked. Try again.");
+}
+
+const DO: Record<Mark, string> = {
+  right: "The listener got it right. Agree warmly and say the true answer back to them.",
+  partly: 'They remembered a little. Tell them "you" said that much, using only words they really said, then add the main thing from the true answer.',
+  missed: "The listener got it wrong or forgot. Remind them kindly what really happened. Say only the true answer, and don't comment on their memory.",
+};
+
+/**
+ * Shown the true answer and not the scene: with more to draw on, the reply wanders off and embroiders.
+ * A wrong answer isn't shown either, or now and then it is repeated back as if it had happened.
+ */
+async function reply({ book, card, said, lang }: Answer, mark: Mark): Promise<string> {
+  const language = langName(lang);
+  const c = book.cast.find((x) => x.id === card.asker);
+  const system =
+    `${c ? `You are ${c.name} (${c.gender}, ${c.age}), a person in a story.` : "You are the narrator of a story."} ` +
+    `You asked a listener a question about it and they answered. You are speaking to the listener, face to face. They were not there and are none of the people in it.\n` +
+    `${DO[mark]} Add no other facts.\n` +
+    (c ? `"${c.name}" in the true answer is you: say "I" and "me", never your own name. ` : `Call the people in the story by name. `) +
+    `Speak 1 or 2 short sentences in ${language}. Write everything in its own script, names too. ` +
+    `Never mention marks, lines, texts or tests. Return only what you say, without quotation marks.`;
+  const user = `You asked: ${card.question}\nTrue answer: ${card.answer}` + (mark === "partly" ? `\nThe listener said: ${said}` : "");
+  let text = "";
+  for (const temperature of [0.2, 0.6]) {
+    text = clean(await chat("marking", REPLY_MODEL, [{ role: "system", content: system }, { role: "user", content: user }], { maxTokens: 300, temperature })).replace(/["“”]/g, "");
+    // a name left in the book's script inside a Tamil sentence is read out as noise, and nobody says their own name
+    if (text && scriptsIn(text) === 1 && langsByScript(text).includes(lang) && !(c && text.includes(c.name))) break;
+  }
+  // two sentences are enough; past that the model repeats itself
+  return (text.match(/[^।.!?]+[।.!?]*/g) ?? [text]).slice(0, 2).join("").trim().slice(0, 600);
+}
+
+export async function markAnswer(a: Answer): Promise<{ mark: Mark; reply: string }> {
+  const mark = await judge(a);
+  return { mark, reply: await reply(a, mark) };
 }
