@@ -1,12 +1,13 @@
 "use client";
 
 // The stage: one audio element and one state for every dashboard page, so the drama keeps playing
-// while the listener moves between Perform, Ask, Cast, Voices and Library.
+// while the listener moves between Perform, Ask, Remember, Cast, Voices and Library.
 
 import { create } from "zustand";
-import { clampPos, hasSpoken, langName, lineNo, lineText, NARRATOR, nameOf, recast as recastBook, segAt, slim, step, voiceOf, type Pos } from "./book";
+import { clampPos, hasSpoken, langName, lineNo, lineText, NARRATOR, nameOf, posOf, recast as recastBook, segAt, slim, step, voiceFor, voiceOf, type Pos } from "./book";
 import { prepare, savePhoto } from "./photos";
-import { loadBooks, loadChats, loadCurrent, loadPlaces, newId, saveBooks, saveChats, saveCurrent, savePlaces, type Chats, type Turn } from "./store";
+import { answered, inReach, placeOf, split, spotOf, type Card, type Mark } from "./recall";
+import { loadBooks, loadCards, loadChats, loadCurrent, loadPlaces, newId, saveBooks, saveCards, saveChats, saveCurrent, savePlaces, type Cards, type Chats, type Turn } from "./store";
 import type { Book, CastMember, Emotion, Lang, Page, Segment, Voice } from "./types";
 
 export const SAMPLE = "sample-ma";
@@ -14,8 +15,10 @@ const SILENT = "data:audio/mpeg;base64,SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYzLjEuM
 
 export type StepRow = { key: string; label: string; done?: boolean; ms?: number };
 /** Anything playing that is not the script itself. */
-export type Clip = { kind: "answer" | "voice" | "recap" | "line"; key: string; label: string; speaker: string; text: string };
+export type Clip = { kind: "answer" | "question" | "voice" | "recap" | "line"; key: string; label: string; speaker: string; text: string };
 export type Failure = { text: string; step?: string };
+/** How the last answer on the Remember page went. */
+export type Verdict = { card: string; said: string; mark: Mark; a: string; lang: Lang; emotion: Emotion; voice: string };
 
 type State = {
   ready: boolean;
@@ -32,11 +35,15 @@ type State = {
   failure: Failure | null;
   recap: string | null;
   chats: Chats;
+  cards: Cards;
+  quizzing: "writing" | "marking" | null;
+  verdict: Verdict | null;
 };
 
 export const useStage = create<State>(() => ({
   ready: false, books: [], bookId: null, listen: "hi-IN", pos: { page: 0, seg: 0 }, playing: false, loading: false,
   clip: null, url: null, steps: null, asking: false, failure: null, recap: null, chats: {},
+  cards: {}, quizzing: null, verdict: null,
 }));
 
 const get = useStage.getState;
@@ -93,6 +100,13 @@ const putBook = (b: Book) => {
   return next;
 };
 
+function putCards(book: string, list: Card[]) {
+  const cards = { ...get().cards, [book]: list };
+  if (!list.length) delete cards[book];
+  set({ cards });
+  if (!saveCards(cards)) set({ failure: { text: "This device is out of storage, so these questions won't come back after a reload. Remove a book to make room." } });
+}
+
 function remember() {
   const { bookId, pos, listen } = get();
   if (bookId) savePlaces({ ...loadPlaces(), [bookId]: { pos, listen } });
@@ -109,7 +123,7 @@ export async function boot() {
   if (sample && !books.some((b) => b.id === SAMPLE)) books.push(sample);
   const cur = loadCurrent();
   const pick = books.find((b) => b.id === cur) ?? books.find((b) => b.id === SAMPLE) ?? books[0];
-  set({ books, chats: loadChats(), ready: true });
+  set({ books, chats: loadChats(), cards: loadCards(), ready: true });
   if (pick) openBook(pick.id);
 }
 
@@ -192,6 +206,15 @@ export async function playAt(p: Pos) {
   }
 }
 
+/** Move the reading position without playing. */
+export function goTo(p: Pos) {
+  const b = currentBook(get());
+  if (!b || !segAt(b, p)) return;
+  pause();
+  set({ pos: p, clip: null, url: null });
+  remember();
+}
+
 /** Play something that is not the script. The reading position stays where it is. */
 export async function playClip(clip: Clip, url: string | (() => Promise<string>), after?: () => void) {
   if (!audio) return;
@@ -259,7 +282,7 @@ export function openBook(id: string) {
   if (audio) pause();
   const place = loadPlaces()[id];
   const listen = place && (place.listen === b.lang || b.pages.some((p) => p.translated?.[place.listen])) ? place.listen : b.lang;
-  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null });
+  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null, verdict: null });
   saveCurrent(id);
 }
 
@@ -271,17 +294,19 @@ export function renameBook(id: string, title: string) {
 
 /** Removes the book, or puts the sample back as it shipped. Returns an undo. */
 export function removeBook(id: string): () => void {
-  const { books, bookId, chats } = get();
+  const { books, bookId, chats, cards } = get();
   const next = id === SAMPLE && sample ? books.map((b) => (b.id === SAMPLE ? sample! : b)) : books.filter((b) => b.id !== id);
   const left = Object.fromEntries(Object.entries(chats).filter(([k]) => !k.startsWith(`${id}:`)));
   putBooks(next);
   set({ chats: left });
   saveChats(left);
+  putCards(id, []);
   if (bookId === id && next[0]) openBook(next.some((b) => b.id === id) ? id : next[0].id);
   return () => {
     putBooks(books);
     set({ chats });
     saveChats(chats);
+    putCards(id, cards[id] ?? []);
     if (bookId) openBook(bookId);
   };
 }
@@ -322,17 +347,20 @@ export function audition(voice: string, speaker = NARRATOR) {
   playClip({ kind: "voice", key: voice, label: "Audition", speaker, text }, () => cached(text, { voice, confidence: 0, pitch: 0 }, s.listen, seg.emotion));
 }
 
+function playLine(b: Book, at: Pos, key: string) {
+  const { listen } = get();
+  unlock();
+  playClip({ kind: "line", key, label: `Line ${lineNo(b, at)}`, speaker: segAt(b, at)!.speaker, text: lineText(b, b.pages[at.page], at.seg, listen) }, () => lineUrl(b, at, listen));
+}
+
 /** Play one of a role's own lines without moving the reading position. */
 export function hearRole(speaker: string) {
-  const s = get();
-  const b = currentBook(s);
+  const b = currentBook(get());
   if (!b) return;
   const own = b.pages.flatMap((p, page) => p.segments.flatMap((x, seg) => (x.speaker === speaker ? [{ page, seg, n: x.text.length }] : [])));
   // a line long enough to judge the voice by
   const at = own.find((x) => x.n >= 24 && x.n <= 160) ?? own[0];
-  if (!at) return;
-  unlock();
-  playClip({ kind: "line", key: speaker, label: `Line ${lineNo(b, at)}`, speaker, text: lineText(b, b.pages[at.page], at.seg, s.listen) }, () => lineUrl(b, at, s.listen));
+  if (at) playLine(b, at, speaker);
 }
 
 // ---------- listen in another language ----------
@@ -491,6 +519,11 @@ export const closeRecap = () => {
 type Answer = { question: string; questionLang: Lang; answer: string; emotion: Emotion; voice: string; model: string; audio: string; ms: Record<string, number> };
 const answers = new Map<string, string>();
 
+function keepAudio(voice: string, text: string, base64: string) {
+  const bytes = Uint8Array.from(atob(base64), (c) => c.charCodeAt(0));
+  answers.set(voice + text, URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })));
+}
+
 export async function ask(who: string, at: Pos, question: string | Blob): Promise<boolean> {
   const s = get();
   const b = currentBook(s);
@@ -516,8 +549,7 @@ export async function ask(who: string, at: Pos, question: string | Blob): Promis
     const chats = { ...get().chats, [key]: [...(get().chats[key] ?? []), turn].slice(-40) };
     set({ chats });
     saveChats(chats);
-    const bytes = Uint8Array.from(atob(r.audio), (c) => c.charCodeAt(0));
-    answers.set(turn.voice + turn.a, URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })));
+    keepAudio(turn.voice, turn.a, r.audio);
     replay(who, turn);
     return true;
   } catch (e) {
@@ -528,7 +560,7 @@ export async function ask(who: string, at: Pos, question: string | Blob): Promis
   }
 }
 
-export function replay(who: string, t: Turn) {
+export function replay(who: string, t: Pick<Turn, "a" | "lang" | "emotion" | "voice">) {
   unlock();
   const have = answers.get(t.voice + t.a);
   playClip({ kind: "answer", key: t.a, label: "Answer", speaker: who, text: t.a }, have ?? (() => cached(t.a, { voice: t.voice, confidence: 0, pitch: 0 }, t.lang, t.emotion)));
@@ -545,4 +577,88 @@ export function clearChat(who: string) {
     set({ chats });
     saveChats(chats);
   };
+}
+
+// ---------- remember ----------
+/** The open book's questions that this position may show. */
+const cardsHere = (s: State, b: Book) => inReach(b, s.cards[b.id] ?? [], s.pos);
+
+export function hearCard(card: Card) {
+  const s = get();
+  const b = currentBook(s);
+  const v = b && voiceFor(b, card.asker, card.lang, s.listen);
+  if (!v) return;
+  unlock();
+  playClip({ kind: "question", key: card.id, label: "Question", speaker: card.asker, text: card.question }, () => cached(card.question, v, card.lang, "warm"));
+}
+
+/** Hear the line that holds the answer. The reading position stays, so no question slips out of reach. */
+export function hearSource(card: Card) {
+  const b = currentBook(get());
+  const at = b && placeOf(b, card.source);
+  if (b && at) playLine(b, at, card.id);
+}
+
+/** Have the people in the book write new questions about what has been heard, and ask the first one. */
+export async function writeCards() {
+  const s = get();
+  const b = currentBook(s);
+  if (!b || s.quizzing) return;
+  unlock();
+  pause();
+  set({ quizzing: "writing", verdict: null, failure: null, clip: null, url: null });
+  const { pos: at, listen: lang } = s;
+  try {
+    // only questions this position may show: the others would tell the model what comes later
+    const had = cardsHere(s, b).map((c) => c.question);
+    const r = await json<{ questions: { asker: string; question: string; answer: string; line: number }[] }>("/api/quiz", { book: slim(b), at, listen: lang, had });
+    if (!get().books.some((x) => x.id === b.id)) return; // removed meanwhile
+    const due = Date.now();
+    const fresh = r.questions.map(({ asker, question, answer, line }): Card => ({ id: newId(), asker, question, answer, lang, source: spotOf(b, posOf(b, line)), heard: spotOf(b, at), step: 0, due }));
+    putCards(b.id, [...(get().cards[b.id] ?? []), ...fresh]);
+    if (get().bookId === b.id) nextCard();
+  } catch (e) {
+    report(e);
+  } finally {
+    set({ quizzing: null });
+  }
+}
+
+/** Leave the last verdict and ask the next question that is due. */
+export function nextCard() {
+  const s = get();
+  const b = currentBook(s);
+  set({ verdict: null });
+  const next = b && split(cardsHere(s, b), Date.now()).due[0];
+  if (next) hearCard(next);
+}
+
+export async function answerCard(card: Card, said: string | Blob): Promise<boolean> {
+  const s = get();
+  const b = currentBook(s);
+  const source = b && placeOf(b, card.source);
+  if (!b || !source || s.quizzing) return false;
+  unlock();
+  pause();
+  set({ quizzing: "marking", failure: null, clip: null, url: null });
+  try {
+    const { asker, question, answer } = card;
+    const form = new FormData();
+    form.append("payload", JSON.stringify({ book: slim(b), at: s.pos, card: { asker, question, answer, line: lineNo(b, source) }, asked: card.lang, listen: s.listen }));
+    if (typeof said === "string") form.append("answer", said);
+    else form.append("audio", said, "answer");
+    const r = await json<{ said: string; lang: Lang; mark: Mark; reply: string; emotion: Emotion; voice: string; audio: string }>("/api/mark", form);
+    putCards(b.id, (get().cards[b.id] ?? []).map((c) => (c.id === card.id ? answered(c, r.mark, Date.now()) : c)));
+    if (get().bookId !== b.id) return true;
+    const verdict: Verdict = { card: card.id, said: r.said, mark: r.mark, a: r.reply, lang: r.lang, emotion: r.emotion, voice: r.voice };
+    set({ verdict });
+    keepAudio(r.voice, r.reply, r.audio);
+    replay(asker, verdict);
+    return true;
+  } catch (e) {
+    report(e);
+    return false;
+  } finally {
+    set({ quizzing: null });
+  }
 }
