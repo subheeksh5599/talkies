@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Image as ImageIcon, MessageCircle, RotateCcw, X } from "lucide-react";
+import { Image as ImageIcon, MessageCircle, Play, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { canRecap, firstSpoken, heardText, lineNo, lineText, MOOD, nameOf, NARRATOR, segAt, tag } from "@/lib/book";
@@ -31,7 +31,7 @@ function usePhoto(page?: Page) {
 
 export default function Perform() {
   const book = useBook();
-  const { ready, pos, listen, recap, steps, clip } = useStage();
+  const { ready, pos, listen, recap, steps, clip, newHere } = useStage();
   const [photo, setPhoto] = useState(false);
   const script = useRef<HTMLDivElement>(null);
   const page = book?.pages[pos.page];
@@ -64,6 +64,7 @@ export default function Perform() {
           {book.source && <p className="mt-1 max-w-prose text-sm text-muted-foreground">{book.source}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
+          {newHere && early && <Button size="lg" className="px-4" disabled={!!steps} onClick={() => { unlock(); playAt(first); }}><Play className="fill-current" />Hear a scene</Button>}
           <Button variant="outline" size="lg" onClick={playRecap} disabled={!!steps || !recappable} aria-describedby={recappable ? undefined : "no-recap"}><RotateCcw />Previously on</Button>
           {src && <Button variant="outline" size="lg" onClick={() => setPhoto(!photo)} aria-pressed={photo}><ImageIcon />{photo ? "Hide the photo" : "Show the photo"}</Button>}
           {!recappable && <p id="no-recap" className="w-full text-sm text-muted-foreground">Listen a little further for a recap</p>}

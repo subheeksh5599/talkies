@@ -38,12 +38,13 @@ type State = {
   cards: Cards;
   quizzing: "writing" | "marking" | null;
   verdict: Verdict | null;
+  newHere: boolean; // this book was opened with no saved place
 };
 
 export const useStage = create<State>(() => ({
   ready: false, books: [], bookId: null, listen: "hi-IN", pos: { page: 0, seg: 0 }, playing: false, loading: false,
   clip: null, url: null, steps: null, asking: false, failure: null, recap: null, chats: {},
-  cards: {}, quizzing: null, verdict: null,
+  cards: {}, quizzing: null, verdict: null, newHere: false,
 }));
 
 const get = useStage.getState;
@@ -282,7 +283,7 @@ export function openBook(id: string) {
   if (audio) pause();
   const place = loadPlaces()[id];
   const listen = place && (place.listen === b.lang || b.pages.some((p) => p.translated?.[place.listen])) ? place.listen : b.lang;
-  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null, verdict: null });
+  set({ bookId: id, listen, pos: clampPos(b, place?.pos), recap: null, clip: null, url: null, failure: null, verdict: null, newHere: !place });
   saveCurrent(id);
 }
 
