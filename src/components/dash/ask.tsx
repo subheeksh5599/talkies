@@ -1,64 +1,24 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, LoaderCircle, Mic, Square, Volume2 } from "lucide-react";
+import { LoaderCircle, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "@/components/ui/toast";
 import { hasSpoken, langName, lineNo, lineText, linesOf, MOOD, nameOf, posOf, segAt, tag, totalLines } from "@/lib/book";
-import { ask, chatKey, clearChat, replay, unlock, useStage } from "@/lib/stage";
+import { ask, chatKey, clearChat, replay, useStage } from "@/lib/stage";
 import type { Turn } from "@/lib/store";
 import { cn } from "@/lib/utils";
-import { Loading, PageBody, Tile, useBook, useCanRecord } from "./bits";
+import { Loading, PageBody, Tile, useBook } from "./bits";
+import Composer from "./composer";
 
 const NONE: Turn[] = [];
-const MAX_SECONDS = 30;
-
-function useRecorder(onDone: (b: Blob) => void) {
-  const [on, setOn] = useState(false);
-  const [left, setLeft] = useState(MAX_SECONDS);
-  const [problem, setProblem] = useState<string | null>(null);
-  const rec = useRef<MediaRecorder | null>(null);
-  useEffect(() => {
-    if (!on) return;
-    const t = setInterval(() => setLeft((n) => {
-      if (n <= 1) rec.current?.stop();
-      return n - 1;
-    }), 1000);
-    return () => clearInterval(t);
-  }, [on]);
-  useEffect(() => () => rec.current?.stream.getTracks().forEach((t) => t.stop()), []);
-  const start = async () => {
-    unlock();
-    setProblem(null);
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const r = new MediaRecorder(stream);
-      const parts: Blob[] = [];
-      r.ondataavailable = (e) => parts.push(e.data);
-      r.onstop = () => {
-        stream.getTracks().forEach((t) => t.stop());
-        setOn(false);
-        onDone(new Blob(parts, { type: r.mimeType }));
-      };
-      rec.current = r;
-      setLeft(MAX_SECONDS);
-      setOn(true);
-      r.start();
-    } catch {
-      setProblem("No microphone access. Allow it in the browser, or type the question.");
-    }
-  };
-  return { on, left, problem, start, stop: () => rec.current?.stop() };
-}
 
 export default function Ask() {
   const book = useBook();
   const { ready, pos, listen, asking, chats, clip, steps } = useStage();
   const [who, setWho] = useState<string | null>(null);
   const [stop, setStop] = useState<{ book: string; line: number } | null>(null);
-  const [text, setText] = useState("");
   const [sent, setSent] = useState<string | null>(null);
-  const canRecord = useCanRecord();
   const end = useRef<HTMLDivElement>(null);
 
   const total = book ? totalLines(book) : 0;
@@ -69,14 +29,12 @@ export default function Ask() {
   const turns = (book && person && chats[chatKey(book.id, person.id)]) || NONE;
 
   const send = async (q: string | Blob) => {
-    if (!person || asking || (typeof q === "string" && !q.trim())) return;
-    setSent(typeof q === "string" ? q.trim() : "Listening to your question");
-    if (typeof q === "string") setText("");
-    const ok = await ask(person.id, at, typeof q === "string" ? q.trim() : q);
+    if (!person || asking) return false;
+    setSent(typeof q === "string" ? q : "Listening to your question");
+    const ok = await ask(person.id, at, q);
     setSent(null);
-    if (!ok && typeof q === "string") setText(q);
+    return ok;
   };
-  const mic = useRecorder(send);
 
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [turns.length, sent]);
 
@@ -161,22 +119,9 @@ export default function Ask() {
         <div ref={end} />
       </div>
 
-      <form className="sticky bottom-0 bg-background pb-4" onSubmit={(e) => { e.preventDefault(); send(text); }}>
-        {mic.problem && <p role="alert" className="mb-2 text-sm text-destructive">{mic.problem}</p>}
-        <div className="flex items-end gap-2 rounded-2xl border border-input bg-card p-2 focus-within:border-ring">
-          <textarea aria-label="Your question" rows={1} maxLength={500} value={mic.on ? "" : text} disabled={!person || asking || mic.on || !!steps}
-            placeholder={mic.on ? `Recording, ${mic.left} s left` : person ? `Ask ${person.name}` : "Nobody has spoken yet"}
-            className="field-sizing-content max-h-40 min-h-10 min-w-0 flex-1 resize-none bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground"
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(text); } }} />
-          {canRecord && (
-            <Button type="button" variant={mic.on ? "destructive" : "ghost"} size="icon" className="size-10 rounded-full" disabled={!person || asking || !!steps} onClick={mic.on ? mic.stop : mic.start} aria-label={mic.on ? "Stop and ask" : "Ask out loud"}>
-              {mic.on ? <Square className="fill-current" /> : <Mic />}
-            </Button>
-          )}
-          <Button type="submit" size="icon" className="size-10 rounded-full" disabled={!person || asking || mic.on || !text.trim() || !!steps} aria-label="Ask"><ArrowUp /></Button>
-        </div>
-      </form>
+      <div className="sticky bottom-0 bg-background pb-4">
+        <Composer label="Your question" verb="Ask" placeholder={person ? `Ask ${person.name}` : "Nobody has spoken yet"} disabled={!person || asking || !!steps} onSend={send} />
+      </div>
     </div>
   );
 }
