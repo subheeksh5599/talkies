@@ -280,6 +280,8 @@ All routes are `POST`. Fields and error codes are in [docs/API.md](docs/API.md).
 | 4. Cast | Prism ranks the catalog for every new role in one call | The best voice nobody else is using wins |
 | 5. Perform | Bulbul speaks each line; mood sets pace, pitch and loudness | The first line plays while the next ones are fetched |
 | 6. Ask | The story is cut at your line, then the character answers | A character cannot spoil what it was never sent |
+| 7. Remember | Someone in the story asks you what happened, marks your answer on meaning and replies | You find out what you missed while the story is still fresh |
+| 8. Come back | A right answer rests 10 minutes, then 1, 3, 7 and 21 days. A miss starts again | You are asked again before you forget |
 
 The cast list belongs to the book. A character found on page 1 is passed to the director on page 2, so "the boy", a nickname or "he" still maps to the same person and the same voice.
 
@@ -288,6 +290,10 @@ The cast list belongs to the book. A character found on page 1 is passed to the 
 | Guarantee | Module | The test that covers it |
 |---|---|---|
 | No later line reaches a character | `src/lib/character.ts` | `no later line reaches the model, at any stopping point` |
+| No later line reaches the people who quiz you | `src/lib/quiz.ts` | `no line past the stopping point reaches the model that writes questions` |
+| A saved question never shows a line you haven't reached | `src/lib/recall.ts` | `a question written further on is not shown either, though its own line is behind` |
+| A question points at a real line that holds its answer | `src/lib/quiz.ts` | `the quoted words correct a miscounted line, but never to one that hasn't been heard` |
+| Your wrong answer is never repeated back as fact | `src/lib/quiz.ts` | `a wrong answer never reaches the model that replies, so it can't be repeated as fact` |
 | Cutting a page never changes its words | `src/lib/split.ts` | `no letter of the real page is lost or added by cutting it` |
 | Two roles never share a voice | `src/lib/casting.ts` | `two roles that want the same voice get different ones` |
 | A voice stays with its character on later pages | `src/lib/casting.ts` | `a voice already used on an earlier page is not given to a newcomer` |
