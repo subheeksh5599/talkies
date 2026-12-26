@@ -421,15 +421,19 @@ Setting a limit to 0 turns it off.
 - **One page per photo.** A sentence split across two pages is spoken as two lines.
 - **Few voices in some languages.** Bengali, Gujarati and Malayalam borrow Hindi and English voices, which then speak that language.
 - **Translation can slip.** A common word that is also a name, such as दीपक (lamp), can come out as a person.
+- **Marking is a judgement.** A vague answer can be called right or missed, and a question is now and then less interesting than you would like. A second try costs you nothing but the wait.
+- **No reminders.** A question that is due waits on the Remember page. Nothing tells you to come back.
+- **The usage limit is best effort.** Each server counts in its own memory, so on serverless hosting a visitor who reaches several servers gets several allowances, and a restart forgets the count. It slows a runaway script; it is not a spending cap.
 - **Books live in one browser.** Clearing its storage removes them, and they do not sync between devices.
 
 ## Security and privacy
 
 - The API key stays on the server. Browser code calls only this app's own routes.
-- Books, positions and conversations are kept in the browser's local storage, and photos in its IndexedDB. There is no account and no server database.
-- Page photos, lines and questions are sent to Sarvam to be read, spoken and answered.
-- Uploads are limited in size, and typed questions to 500 characters.
-- The routes have no login or rate limit. Add one before you share a public deployment.
+- Books, positions, conversations and questions are kept in the browser's local storage, and photos in its IndexedDB. There is no account and no server database.
+- Page photos, lines, questions and answers are sent to Sarvam to be read, spoken, answered and marked.
+- Uploads are limited in size, and typed questions and answers to 500 characters.
+- Each visitor has a limit on every paid route, counted by network address. Over it, the app says when to try again, and the saved sample page still plays. The address comes from the `x-forwarded-for` header, so run it behind a host that sets that header itself.
+- The routes have no login.
 
 ## Tech stack
 
@@ -437,7 +441,7 @@ Setting a limit to 0 turns it off.
 |---|---|
 | Next.js 16, React 19, TypeScript | App and API routes |
 | Zustand | The shared stage |
-| Tailwind CSS 4, Base UI, Lucide | Dashboard interface |
+| Tailwind CSS 4, Base UI, Lucide, Pretendard | Dashboard interface |
 | Vitest | Tests |
 | Python | Building and measuring the voice catalog |
 
@@ -449,17 +453,21 @@ src/lib/split.ts        page to pieces, never changing a word
 src/lib/director.ts     speaker and mood for every piece
 src/lib/casting.ts      a voice for every new role
 src/lib/voice.ts        speech, with mood as pace, pitch and loudness
-src/lib/ear.ts          spoken questions
+src/lib/ear.ts          spoken questions and answers
 src/lib/character.ts    answers in character, story cut at your line
 src/lib/recap.ts        "previously on"
+src/lib/quiz.ts         questions from the characters, marking and replies
+src/lib/recall.ts       when a question comes back, and who may see it
+src/lib/limit.ts        how much one visitor may use
 src/lib/book.ts         rules for lines, positions and voices
-src/lib/stage.ts        playback, asking, casting and saving
-src/app/api/            the six routes
-src/app/dashboard/      the five pages
+src/lib/stage.ts        playback, asking, remembering, casting and saving
+src/app/api/            the eight routes
+src/app/dashboard/      the six pages
 src/app/player/         the first player
 src/components/dash/    dashboard components
+src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
-scripts/                voice catalog tools and the no-spoilers check
+scripts/                voice catalog tools and the two live checks
 tests/                  114 tests
 ```
 
@@ -473,6 +481,7 @@ tests/                  114 tests
 | `npm run typecheck` | TypeScript check |
 | `npm run lint` | ESLint |
 | `node scripts/no_spoilers.mjs <url>` | Ask Karuna the same question at lines 9 and 32 |
+| `node scripts/remember.mjs <url>` | Get questions at lines 9 and 32, then answer one three ways |
 
 ## Tests
 
@@ -500,4 +509,4 @@ Tests that would call Sarvam replace the network with a stand-in, so they check 
 
 ## License
 
-[MIT](LICENSE). The interface components in `src/components/ui` carry their own [MIT licence](src/components/ui/LICENSE). The sample is Premchand's *माँ*, from a public-domain scan.
+[MIT](LICENSE). The interface components in `src/components/ui` carry their own [MIT licence](src/components/ui/LICENSE), and the Pretendard typeface its [SIL Open Font License](src/fonts/pretendard/LICENSE.txt). The sample is Premchand's *माँ*, from a public-domain scan.
