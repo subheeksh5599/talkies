@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { clampPos, hasSpoken, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
+import { clampPos, firstSpoken, hasSpoken, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
 import { sample, twoPages } from "./sample";
 
 test("line numbers and positions convert both ways across pages", () => {
@@ -52,4 +52,19 @@ test("the book sent with a question carries no audio paths or translations", () 
   const sent = JSON.stringify(slim(sample()));
   expect(sent).not.toContain(".mp3");
   expect(sent).not.toContain("translated");
+});
+
+test("the first character line of the sample is Karuna's, at line 5", () => {
+  const b = sample();
+  const first = firstSpoken(b)!;
+  expect(lineNo(b, first)).toBe(5);
+  expect(b.pages[0].segments[first.seg].speaker).toBe("karuna");
+});
+
+test("a first character line can be on a later page, or missing", () => {
+  const b = twoPages();
+  b.pages[0].segments.forEach((s) => (s.speaker = "narrator"));
+  expect(firstSpoken(b)).toEqual({ page: 1, seg: 4 });
+  b.pages.pop();
+  expect(firstSpoken(b)).toBeNull();
 });

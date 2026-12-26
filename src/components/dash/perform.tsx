@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import { Image as ImageIcon, MessageCircle, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { lineText, MOOD, nameOf, NARRATOR, tag } from "@/lib/book";
+import { firstSpoken, lineNo, lineText, MOOD, nameOf, NARRATOR, segAt, tag } from "@/lib/book";
 import { loadPhoto } from "@/lib/photos";
-import { closeRecap, pause, playAt, playRecap, unlock, useStage } from "@/lib/stage";
+import { closeRecap, goTo, pause, playAt, playRecap, unlock, useStage } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/lib/types";
 import { inkOf, Loading, PageBody, useBook } from "./bits";
@@ -52,6 +52,9 @@ export default function Perform() {
     );
   }
 
+  const first = firstSpoken(book);
+  const early = !!first && lineNo(book, pos) < lineNo(book, first);
+
   return (
     <PageBody className={photo && src ? "max-w-7xl" : "max-w-4xl"}>
       <div className="flex flex-wrap items-start gap-x-6 gap-y-4">
@@ -87,7 +90,7 @@ export default function Perform() {
         <div ref={script} className="rounded-xl bg-card py-3 ring-1 ring-border">
           {page.segments.map((s, i) => {
             const on = pos.seg === i;
-            const first = i === 0 || page.segments[i - 1].speaker !== s.speaker;
+            const enters = i === 0 || page.segments[i - 1].speaker !== s.speaker;
             const narr = s.speaker === NARRATOR;
             return (
               <div key={i} data-line={`${pos.page}-${i}`} className={cn("group/line relative scroll-my-10", on && !clip && "bg-live")}>
@@ -98,13 +101,13 @@ export default function Perform() {
                 >
                   <span className="num pt-1.5 text-xs text-muted-foreground">{i + 1}</span>
                   <span className="col-start-2 flex items-baseline gap-2 sm:col-start-auto sm:block sm:pt-1">
-                    <span className={cn("block truncate text-sm font-medium", !first && "sm:sr-only")} style={{ color: inkOf(book, s.speaker) }}>{nameOf(book, s.speaker)}</span>
+                    <span className={cn("block truncate text-sm font-medium", !enters && "sm:sr-only")} style={{ color: inkOf(book, s.speaker) }}>{nameOf(book, s.speaker)}</span>
                     <span className="block text-xs text-muted-foreground">{MOOD[s.emotion]}</span>
                   </span>
                   <span lang={tag(listen)} className={cn("col-start-2 font-script text-lg leading-loose sm:col-start-auto", narr && "text-foreground/80")}>{lineText(book, page, i, listen)}</span>
                 </button>
-                {on && (
-                  <Link href="/dashboard/ask" onClick={pause} className="mx-3 mb-3 ml-14 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 sm:ml-[12.25rem]"><MessageCircle className="size-4" />Stop here and ask someone</Link>
+                {on && first && (
+                  <Link href="/dashboard/ask" onClick={() => (early ? goTo(first) : pause())} className="mx-3 mb-3 ml-14 inline-flex items-center gap-2 text-sm font-medium underline underline-offset-4 sm:ml-[12.25rem]"><MessageCircle className="size-4" />{early ? `Ask ${nameOf(book, segAt(book, first)!.speaker)}, who first speaks at line ${lineNo(book, first)}` : "Stop here and ask someone"}</Link>
                 )}
               </div>
             );

@@ -62,6 +62,15 @@ export const nameOf = (b: Book, speaker: string) =>
 export const hasSpoken = (b: Book, id: string, at: Pos) =>
   b.pages.some((p, pi) => pi <= at.page && p.segments.some((s, si) => s.speaker === id && (pi < at.page || si <= at.seg)));
 
+/** The first line spoken by someone other than the narrator. */
+export function firstSpoken(b: Book): Pos | null {
+  for (let page = 0; page < b.pages.length; page++) {
+    const seg = b.pages[page].segments.findIndex((s) => b.cast.some((c) => c.id === s.speaker));
+    if (seg >= 0) return { page, seg };
+  }
+  return null;
+}
+
 export const linesOf = (b: Book, speaker: string) =>
   b.pages.flatMap((p, page) => p.segments.flatMap((s, seg) => (s.speaker === speaker ? [{ page, seg, s }] : [])));
 
