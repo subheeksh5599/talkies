@@ -75,15 +75,15 @@ export default function Composer({ label, placeholder, verb, disabled, onSend }:
       <div className="flex items-end gap-2 rounded-2xl border border-input bg-card p-2 focus-within:border-ring">
         <textarea aria-label={label} rows={1} maxLength={500} value={mic.on ? "" : text} disabled={disabled || mic.on}
           placeholder={mic.on ? `Recording, ${mic.left} s left` : placeholder}
-          className="field-sizing-content max-h-40 min-h-10 min-w-0 flex-1 resize-none bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground"
+          className="field-sizing-content max-h-40 min-h-10 max-md:min-h-11 min-w-0 flex-1 resize-none bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground"
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); send(); } }} />
         {canRecord && (
-          <Button type="button" variant={mic.on ? "destructive" : "ghost"} size="icon" className="size-10 rounded-full" disabled={disabled} onClick={mic.on ? mic.stop : mic.start} aria-label={mic.on ? `Stop and ${verb.toLowerCase()}` : `${verb} out loud`}>
+          <Button type="button" variant={mic.on ? "destructive" : "ghost"} size="icon-lg" disabled={disabled} onClick={mic.on ? mic.stop : mic.start} aria-label={mic.on ? `Stop and ${verb.toLowerCase()}` : `${verb} out loud`}>
             {mic.on ? <Square className="fill-current" /> : <Mic />}
           </Button>
         )}
-        <Button type="submit" size="icon" className="size-10 rounded-full" disabled={disabled || mic.on || !text.trim()} aria-label={verb}><ArrowUp /></Button>
+        <Button type="submit" size="icon-lg" disabled={disabled || mic.on || !text.trim()} aria-label={verb}><ArrowUp /></Button>
       </div>
     </form>
   );
