@@ -17,13 +17,13 @@ export default function PlayerBar() {
   const about = clip ? clip.label : MOOD[seg.emotion];
 
   return (
-    <section aria-label="Player" className="shrink-0 border-t bg-card px-4 py-3 md:rounded-b-xl md:px-6">
+    <section aria-label="Player" className="shrink-0 border-t bg-card px-4 py-3 md:px-6">
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 lg:grid-cols-[minmax(0,1.2fr)_auto_minmax(0,1fr)]">
         <div className="flex min-w-0 items-center gap-3">
           <Tile book={book} who={who} className="size-10" />
           <div className="min-w-0">
             <p className="flex items-baseline gap-2 text-sm">
-              <span className="truncate font-medium">{nameOf(book, who)}</span>
+              <span className="max-w-[60%] shrink-0 truncate font-medium">{nameOf(book, who)}</span>
               <span className="truncate text-xs text-muted-foreground">{about}{voice ? `, voiced by ${persona(voice).name}` : ""}</span>
             </p>
             <p className="truncate font-script text-sm" lang={tag(listen)}>{text}</p>
