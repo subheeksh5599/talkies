@@ -1,18 +1,22 @@
-// Browser-side store: books, reading positions and conversations live in localStorage on the listener's device.
+// Browser-side store: books, reading positions, conversations and questions live in localStorage on the listener's device.
 
 import type { Pos } from "./book";
+import type { Card } from "./recall";
 import type { Book, Emotion, Lang } from "./types";
 
 const KEY = "talkies:books:v1";
 const CURRENT = "talkies:current:v1";
 const PLACES = "talkies:places:v1";
 const CHATS = "talkies:chats:v1";
+const CARDS = "talkies:cards:v1";
 
 /** Where the listener stopped in each book, and the language they were listening in. */
 export type Places = Record<string, { pos: Pos; listen: Lang }>;
 export type Turn = { q: string; a: string; lang: Lang; emotion: Emotion; voice: string; line: number; ms?: Record<string, number> };
 /** Keyed by `book:character`. */
 export type Chats = Record<string, Turn[]>;
+/** Questions to remember a book by, keyed by book. */
+export type Cards = Record<string, Card[]>;
 
 function read<T>(key: string, empty: T): T {
   if (typeof window === "undefined") return empty;
@@ -39,6 +43,8 @@ export const loadPlaces = () => read<Places>(PLACES, {});
 export const savePlaces = (p: Places) => write(PLACES, p);
 export const loadChats = () => read<Chats>(CHATS, {});
 export const saveChats = (c: Chats) => write(CHATS, c);
+export const loadCards = () => read<Cards>(CARDS, {});
+export const saveCards = (c: Cards) => write(CARDS, c);
 
 export function loadCurrent(): string | null {
   return typeof window === "undefined" ? null : localStorage.getItem(CURRENT);
