@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Image as ImageIcon, MessageCircle, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { firstSpoken, lineNo, lineText, MOOD, nameOf, NARRATOR, segAt, tag } from "@/lib/book";
+import { canRecap, firstSpoken, heardText, lineNo, lineText, MOOD, nameOf, NARRATOR, segAt, tag } from "@/lib/book";
 import { loadPhoto } from "@/lib/photos";
 import { closeRecap, goTo, pause, playAt, playRecap, unlock, useStage } from "@/lib/stage";
 import { cn } from "@/lib/utils";
@@ -53,6 +53,7 @@ export default function Perform() {
   }
 
   const first = firstSpoken(book);
+  const recappable = canRecap(heardText(book, pos));
   const early = !!first && lineNo(book, pos) < lineNo(book, first);
 
   return (
@@ -63,8 +64,9 @@ export default function Perform() {
           {book.source && <p className="mt-1 max-w-prose text-sm text-muted-foreground">{book.source}</p>}
         </div>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" size="lg" onClick={playRecap} disabled={!!steps}><RotateCcw />Previously on</Button>
+          <Button variant="outline" size="lg" onClick={playRecap} disabled={!!steps || !recappable} aria-describedby={recappable ? undefined : "no-recap"}><RotateCcw />Previously on</Button>
           {src && <Button variant="outline" size="lg" onClick={() => setPhoto(!photo)} aria-pressed={photo}><ImageIcon />{photo ? "Hide the photo" : "Show the photo"}</Button>}
+          {!recappable && <p id="no-recap" className="w-full text-sm text-muted-foreground">Listen a little further for a recap</p>}
         </div>
       </div>
 

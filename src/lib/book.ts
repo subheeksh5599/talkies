@@ -62,6 +62,14 @@ export const nameOf = (b: Book, speaker: string) =>
 export const hasSpoken = (b: Book, id: string, at: Pos) =>
   b.pages.some((p, pi) => pi <= at.page && p.segments.some((s, si) => s.speaker === id && (pi < at.page || si <= at.seg)));
 
+/** The words heard so far. Later lines are left out, for the same reason characters can't spoil the story. */
+export const heardText = (b: Book, at: Pos) =>
+  b.pages.slice(0, at.page + 1).map((p, i) => p.segments.slice(0, i === at.page ? at.seg + 1 : undefined).map((s) => s.text).join(" ")).join("\n\n");
+
+/** Characters of story a recap needs. Any less and there is nothing to sum up. */
+export const RECAP_MIN = 80;
+export const canRecap = (story: string) => story.trim().length >= RECAP_MIN;
+
 /** The first line spoken by someone other than the narrator. */
 export function firstSpoken(b: Book): Pos | null {
   for (let page = 0; page < b.pages.length; page++) {

@@ -4,7 +4,7 @@
 // while the listener moves between Perform, Ask, Remember, Cast, Voices and Library.
 
 import { create } from "zustand";
-import { clampPos, hasSpoken, langName, lineNo, lineText, NARRATOR, nameOf, posOf, recast as recastBook, segAt, slim, step, voiceFor, voiceOf, type Pos } from "./book";
+import { clampPos, hasSpoken, heardText, langName, lineNo, lineText, NARRATOR, nameOf, posOf, recast as recastBook, segAt, slim, step, voiceFor, voiceOf, type Pos } from "./book";
 import { prepare, savePhoto } from "./photos";
 import { answered, inReach, placeOf, split, spotOf, type Card, type Mark } from "./recall";
 import { loadBooks, loadCards, loadChats, loadCurrent, loadPlaces, newId, saveBooks, saveCards, saveChats, saveCurrent, savePlaces, type Cards, type Chats, type Turn } from "./store";
@@ -498,8 +498,7 @@ export async function playRecap() {
   const at = s.pos;
   set({ failure: null, clip: null, url: null, steps: [{ key: "recap", label: "Writing the story so far" }] });
   try {
-    // only what has been heard, for the same reason characters can't spoil the story
-    const story = b.pages.slice(0, at.page + 1).map((p, i) => p.segments.slice(0, i === at.page ? at.seg + 1 : undefined).map((x) => x.text).join(" ")).join("\n\n");
+    const story = heardText(b, at);
     const r = await json<{ text: string }>("/api/recap", { story, lang, title: b.title });
     const v = b.narrator[lang];
     if (!v) throw err(`No narrator is cast for ${langName(lang)} yet.`, "cast");

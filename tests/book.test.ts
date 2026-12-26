@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { clampPos, firstSpoken, hasSpoken, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
+import { canRecap, clampPos, firstSpoken, hasSpoken, heardText, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
 import { sample, twoPages } from "./sample";
 
 test("line numbers and positions convert both ways across pages", () => {
@@ -67,4 +67,17 @@ test("a first character line can be on a later page, or missing", () => {
   expect(firstSpoken(b)).toEqual({ page: 1, seg: 4 });
   b.pages.pop();
   expect(firstSpoken(b)).toBeNull();
+});
+
+test("a recap waits until there is something to sum up", () => {
+  const b = sample();
+  expect(canRecap(heardText(b, { page: 0, seg: 0 }))).toBe(false);
+  expect(canRecap(heardText(b, { page: 0, seg: 1 }))).toBe(true);
+});
+
+test("the story sent for a recap ends at the listener's line", () => {
+  const b = twoPages();
+  const story = heardText(b, { page: 1, seg: 0 });
+  expect(story).toContain(b.pages[0].segments[31].text);
+  expect(story.endsWith(b.pages[1].segments[0].text)).toBe(true);
 });
