@@ -317,6 +317,16 @@ Every speaker label on that page was correct, including the untagged lines of a 
 
 A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: hearing 0.24 s, answer 0.18 s, voice 0.84 s.
 
+**The marking.** I wrote 28 answers in English, Hindi and Tamil to nine questions about the page: right ones, vague ones and wrong ones. Each was marked two to four times by the finished prompt, 58 marks in all:
+
+| Language | Right | Partly | Missed |
+|---|---|---|---|
+| English | 6 of 6 | 6 of 6 | 6 of 6 |
+| Hindi | 5 of 6 | 6 of 6 | 6 of 6 |
+| Tamil | 10 of 10 | 6 of 6 | 6 of 6 |
+
+The one it got wrong was a right answer marked partly right. Judging takes about 0.4 s. The other eight languages use the same prompt and have not been measured.
+
 **The voices.** `src/lib/voices.json` lists 261 Bulbul v4 Flash personas. `scripts/measure_voice_pitch.py` had each one speak a line and measured its median pitch. Casting is offered only the 220 whose name and measured pitch agree. They run from 76 to 348 Hz.
 
 ## Engineering decisions and the traps that taught me something
@@ -326,6 +336,10 @@ A spoken Hindi question to Karuna came back as a spoken Hindi answer in 1.3 s: h
 - **Browsers label recordings `audio/webm;codecs=opus`.** The speech service accepts only `audio/webm`, so every question asked through a real microphone failed while typed ones worked. The type is now trimmed before sending, and a test holds it there.
 - **Memory can make a character forget.** Karuna's earlier "I don't know" was sent back as chat history, and she repeated it after being told the answer. Only turns from the same line are sent now.
 - **"Say you don't know" is too easy to obey.** With that rule first, Karuna sometimes denied knowing what Aditya had just told her. The prompt now makes her look through what she was told before she may say it. In 30 live runs across English, Hindi and Tamil, she didn't know at line 9 and did at line 32 every time.
+- **A judge should not be a character.** Asked to mark as Aditya, the model marked "TB" down because Aditya had more to say. One model now judges, in nobody's voice, and another replies as him.
+- **The reply sees only what it needs.** Shown a wrong answer, a character once repeated it as if it had happened. Now a wrong answer stops at the judge.
+- **A hint should come from the book.** After a first miss you hear the line just before the answer. It is already recorded or already on the page, so nothing has to be made up.
+- **A label is not the language.** An English answer in an Indian accent was written down correctly in English and labelled Malayalam, so the reply came back in Malayalam. The label now counts only when it matches the letters.
 - **Silence can come back as a name.** The recogniser is primed with character names, so an empty recording sometimes returned "Karuna". A lone name is treated as no question.
 
 ## What's real — the status table
