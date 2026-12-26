@@ -1,6 +1,6 @@
 // When a question comes back, and which questions may be shown. Pure rules: no browser, no network.
 
-import { lineNo, type Pos } from "./book";
+import { lineNo, totalLines, type Pos } from "./book";
 import type { Book, Lang } from "./types";
 
 const MIN = 60_000;
@@ -54,6 +54,20 @@ export function inReach(b: Book, cards: Card[], at: Pos): Card[] {
   };
   return cards.filter((c) => behind(c.source) && behind(c.heard));
 }
+
+/** The nearest line from which hidden questions can be seen, or null when none are waiting further on. */
+export function nextStop(b: Book, cards: Card[], at: Pos): number | null {
+  const here = lineNo(b, at);
+  const lines = cards.flatMap((c) => {
+    const spots = [placeOf(b, c.source), placeOf(b, c.heard)];
+    return spots.every((p) => p !== null) ? [Math.max(...spots.map((p) => lineNo(b, p!)))] : [];
+  }).filter((n) => n > here);
+  return lines.length ? Math.min(...lines) : null;
+}
+
+/** Fewer lines than this hold nothing worth asking about. */
+export const ENOUGH = 6;
+export const heardEnough = (b: Book, at: Pos) => lineNo(b, at) >= Math.min(ENOUGH, totalLines(b));
 
 /** Due now, longest waiting first, and the rest in the order they come back. */
 export function split(cards: Card[], now: number): { due: Card[]; later: Card[] } {

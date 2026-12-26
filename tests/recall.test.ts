@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { posOf } from "@/lib/book";
-import { answered, inReach, placeOf, split, spotOf, wait, WAITS, type Card } from "@/lib/recall";
+import { answered, heardEnough, inReach, nextStop, placeOf, split, spotOf, wait, WAITS, type Card } from "@/lib/recall";
 import { sample, twoPages } from "./sample";
 
 const NOW = 1_800_000_000_000;
@@ -76,4 +76,20 @@ test("a question follows its page, and goes when the page is removed", () => {
 test("waits read as people say them", () => {
   const says = [[0, "now"], [30_000, "in 1 minute"], [10 * MIN, "in 10 minutes"], [60 * MIN, "in 1 hour"], [DAY, "in 1 day"], [21 * DAY, "in 21 days"]] as const;
   for (const [left, text] of says) expect(wait(NOW + left, NOW)).toBe(text);
+});
+
+test("hidden questions say how far on they are, without saying what they ask", () => {
+  const b = twoPages();
+  const cards = [card(5, 32), card(12, 20)];
+  expect(nextStop(b, cards, posOf(b, 9))).toBe(20);
+  expect(nextStop(b, cards, posOf(b, 20))).toBe(32);
+  expect(nextStop(b, cards, posOf(b, 32))).toBeNull();
+});
+
+test("questions start once six lines are heard, or all of a shorter book", () => {
+  const b = sample();
+  expect(heardEnough(b, posOf(b, 5))).toBe(false);
+  expect(heardEnough(b, posOf(b, 6))).toBe(true);
+  b.pages[0].segments = b.pages[0].segments.slice(0, 3);
+  expect(heardEnough(b, posOf(b, 3))).toBe(true);
 });
