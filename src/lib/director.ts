@@ -1,11 +1,13 @@
 // The director: labels each piece of the page with a speaker and an emotion.
 // Runs on a Sarvam Token Factory model with thinking off, so a full page comes back in a few seconds.
 
-import { chat, parseJsonObject } from "./sarvam";
+import { chatAny, parseJsonObject } from "./sarvam";
 import { EMOTIONS, type CastMember, type Emotion, type Segment } from "./types";
 import { speakable } from "./split";
 
 export const DIRECTOR_MODEL = process.env.DIRECTOR_MODEL || "deepseekv4.1-flash-1017-interactive";
+/** In order of use. The backups also labelled every speaker on the sample page correctly. */
+export const DIRECTOR_MODELS = [...new Set([DIRECTOR_MODEL, "gemma4", "deepseekv4.1-flash-1214"])];
 
 const SYSTEM = `You are the director of an audio drama made from a printed book page. The page has already been cut into numbered pieces. For every piece, say who performs it and with what emotion. You never rewrite the text.
 
@@ -42,7 +44,7 @@ export async function direct(pieces: string[], knownCast: CastMember[], previous
   let lastErr: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const text = await chat("director", DIRECTOR_MODEL, [
+      const { text, model } = await chatAny("director", DIRECTOR_MODELS, [
         { role: "system", content: SYSTEM },
         { role: "user", content: user },
       ], { reasoning: "none", maxTokens: 6000, temperature: attempt ? 0.4 : 0.1 });
@@ -70,7 +72,7 @@ export async function direct(pieces: string[], knownCast: CastMember[], previous
       if (missing > Math.max(2, pieces.length * 0.1)) throw new Error(`director left ${missing} pieces unlabelled`);
       // A piece the model skipped is read by the narrator: words are never dropped.
       const labels = pieces.map((_, i) => byNum.get(i + 1) ?? { speaker: "narrator", emotion: "calm" as Emotion });
-      return { newCast, labels, model: DIRECTOR_MODEL };
+      return { newCast, labels, model };
     } catch (e) {
       lastErr = e;
     }

@@ -3,13 +3,13 @@
 
 import { hasSpoken, langName, lineNo, nameOf, NARRATOR, type Pos } from "./book";
 import type { Mark } from "./recall";
-import { DIRECTOR_MODEL } from "./director";
-import { chat, parseJsonObject, SarvamError } from "./sarvam";
+import { DIRECTOR_MODELS } from "./director";
+import { chat, chatAny, parseJsonObject, SarvamError } from "./sarvam";
 import { langsByScript, scriptsIn } from "./script";
 import type { Book, Emotion, Lang } from "./types";
 
 // Sarvam 105B spent its whole reply thinking on this one; the director's model answers in about a second.
-export const QUIZ_MODEL = DIRECTOR_MODEL;
+export const QUIZ_MODELS = DIRECTOR_MODELS;
 export const REPLY_MODEL = "sarvam-105b-conversations";
 
 export type Line = { n: number; speaker: string; text: string };
@@ -98,7 +98,7 @@ export async function writeQuestions(opts: { book: Book; at: Pos; lang: Lang; ha
   let last: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
-      const raw = await chat("quiz", QUIZ_MODEL, [{ role: "system", content: system }, { role: "user", content: user }], { reasoning: "none", maxTokens: 2000, temperature: 0.4 });
+      const { text: raw } = await chatAny("quiz", QUIZ_MODELS, [{ role: "system", content: system }, { role: "user", content: user }], { reasoning: "none", maxTokens: 2000, temperature: 0.4 });
       const kept = keep(book, at, lang, parseJsonObject<{ questions?: Draft[] }>(raw).questions ?? [], had);
       if (kept.length) return kept.slice(0, count);
       last = undefined;
@@ -134,7 +134,7 @@ async function judge({ book, at, card, said }: Answer): Promise<Mark> {
     `The scene:\n${near(book, at, card.line)}\n\n${asker} asked them: ${card.question}\nTrue answer: ${card.answer}\nThey answered: ${JSON.stringify(said)}` +
     (card.asker === NARRATOR ? "" : `\n(They are talking to ${asker}, so "you" in their answer is ${asker}.)`);
   for (const temperature of [0, 0.3]) {
-    const raw = await chat("marking", QUIZ_MODEL, [{ role: "system", content: system }, { role: "user", content: user }], { reasoning: "none", maxTokens: 300, temperature });
+    const { text: raw } = await chatAny("marking", QUIZ_MODELS, [{ role: "system", content: system }, { role: "user", content: user }], { reasoning: "none", maxTokens: 300, temperature });
     // it restates and compares before it decides: asked for the bare word, it took vague Tamil answers for wrong ones
     const mark = raw.match(/"mark"\s*:\s*"(right|partly|missed)"/i)?.[1].toLowerCase();
     if (mark) return mark as Mark;

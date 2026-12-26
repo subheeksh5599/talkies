@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { posOf } from "@/lib/book";
-import { heardLines, keep, markAnswer, QUIZ_MODEL, writeQuestions } from "@/lib/quiz";
+import { heardLines, keep, markAnswer, QUIZ_MODELS, writeQuestions } from "@/lib/quiz";
 import { sample, twoPages } from "./sample";
 
 let sent: string[] = [];
@@ -87,7 +87,7 @@ test("a garbled reply gives a message a person can read", async () => {
 
 const card = { asker: "aditya", question: draft().question, answer: draft().answer, line: 17 };
 /** The judge says `mark`, and the person who asked says each of `says` in turn. */
-const answers = (mark: string, ...says: string[]) => (b: { model: string }) => (b.model === QUIZ_MODEL ? `{"they_said":"","compare":"","mark":"${mark}"}` : says.length > 1 ? says.shift()! : says[0]);
+const answers = (mark: string, ...says: string[]) => (b: { model: string }) => (QUIZ_MODELS.includes(b.model) ? `{"they_said":"","compare":"","mark":"${mark}"}` : says.length > 1 ? says.shift()! : says[0]);
 
 test("no line past the stopping point reaches the models that mark and reply", async () => {
   const b = marked();
