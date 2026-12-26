@@ -35,9 +35,8 @@ export function Tile({ book, who, className }: { book: Book; who: string; classN
 export function Mark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="var(--foreground)" />
-      <rect x="7" y="7" width="18" height="18" rx="4.8" fill="none" stroke="var(--lamp)" strokeWidth="1.6" />
-      {[12, 20].flatMap((x) => [12, 20].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="2" fill="var(--lamp)" />))}
+      <rect x="4.8" y="4.8" width="22.4" height="22.4" rx="6" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      {[11, 21].flatMap((x) => [11, 21].map((y) => <circle key={`${x}${y}`} cx={x} cy={y} r="2.4" fill="currentColor" />))}
     </svg>
   );
 }
