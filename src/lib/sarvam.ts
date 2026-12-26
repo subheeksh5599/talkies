@@ -20,7 +20,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 export async function sarvam<T = unknown>(
   step: string,
   path: string,
-  init: { method?: string; json?: unknown; body?: BodyInit; headers?: Record<string, string>; timeoutMs?: number } = {},
+  init: { method?: string; json?: unknown; body?: BodyInit; headers?: Record<string, string>; timeoutMs?: number; tries?: number } = {},
 ): Promise<T> {
   const headers: Record<string, string> = { "api-subscription-key": apiKey(), ...(init.headers ?? {}) };
   let body = init.body;
@@ -29,7 +29,8 @@ export async function sarvam<T = unknown>(
     body = JSON.stringify(init.json);
   }
   let last = "";
-  for (let attempt = 0; attempt < 5; attempt++) {
+  const tries = init.tries ?? 5;
+  for (let attempt = 0; attempt < tries; attempt++) {
     const res = await fetch(BASE + path, {
       method: init.method ?? (body ? "POST" : "GET"),
       headers,
@@ -39,6 +40,7 @@ export async function sarvam<T = unknown>(
     if (res.ok) return (await res.json()) as T;
     last = (await res.text()).slice(0, 400);
     if (res.status === 429 || res.status >= 500) {
+      if (attempt === tries - 1) break;
       const wait = Number(res.headers.get("retry-after")) * 1000 || 800 * 2 ** attempt;
       await sleep(Math.min(wait, 6000));
       continue;
@@ -53,7 +55,7 @@ export async function chat(
   step: string,
   model: string,
   messages: { role: "system" | "user" | "assistant"; content: string }[],
-  opts: { reasoning?: "none" | "low" | "medium" | "high"; maxTokens?: number; temperature?: number } = {},
+  opts: { reasoning?: "none" | "low" | "medium" | "high"; maxTokens?: number; temperature?: number; tries?: number; timeoutMs?: number } = {},
 ): Promise<string> {
   const json: Record<string, unknown> = {
     model,
@@ -65,11 +67,34 @@ export async function chat(
   const out = await sarvam<{ choices: { message: { content: string | null }; finish_reason: string }[] }>(
     step,
     "/v2/chat/completions",
-    { json, timeoutMs: 90_000 },
+    { json, timeoutMs: opts.timeoutMs ?? 90_000, tries: opts.tries },
   );
   const text = out.choices?.[0]?.message?.content;
   if (!text) throw new SarvamError(502, step, `empty reply (finish: ${out.choices?.[0]?.finish_reason})`);
   return text;
+}
+
+/**
+ * Ask the first model that answers. One that is overloaded, down or slow is passed over at once, and
+ * only the last one is waited for. A bad request, a missing key or no credits would fail on every
+ * model, so those are thrown straight away.
+ */
+export async function chatAny(
+  step: string,
+  models: string[],
+  messages: Parameters<typeof chat>[2],
+  opts: Parameters<typeof chat>[3] = {},
+): Promise<{ text: string; model: string }> {
+  for (const model of models.slice(0, -1)) {
+    try {
+      return { text: await chat(step, model, messages, { ...opts, tries: 1, timeoutMs: 20_000 }), model };
+    } catch (e) {
+      if (e instanceof SarvamError && (e.step === "config" || (e.status !== 429 && e.status < 500))) throw e;
+      console.warn(`[${step}] ${model} did not answer, trying the next model`);
+    }
+  }
+  const model = models[models.length - 1];
+  return { text: await chat(step, model, messages, { ...opts, tries: 3 }), model };
 }
 
 /** Pull the first JSON object out of a model reply. */
