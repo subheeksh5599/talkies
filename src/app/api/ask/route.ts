@@ -1,16 +1,14 @@
 import { NextResponse } from "next/server";
 import { hear, heardNothing } from "@/lib/ear";
+import { hasSpoken } from "@/lib/book";
 import { answerAs, voiceFor, type At, type Turn } from "@/lib/character";
 import { speak } from "@/lib/voice";
 import { identifyLanguage } from "@/lib/reader";
 import { fail } from "@/lib/http";
-import { LANGS, type Book, type Lang } from "@/lib/types";
+import { bad, isBook, isLang, MAX_AUDIO, positionIn } from "@/lib/input";
+import type { Book, Lang } from "@/lib/types";
 
 export const maxDuration = 60;
-
-const MAX_AUDIO = 4 * 1024 * 1024; // a 30 s phone recording is far smaller
-const isLang = (l: unknown): l is Lang => LANGS.some((x) => x.code === l);
-const bad = (error: string) => NextResponse.json({ error, step: "input" }, { status: 400 });
 
 /**
  * Ask a character a question, by voice or text.
@@ -28,16 +26,13 @@ export async function POST(req: Request) {
       return bad("payload must be JSON.");
     }
     const book = p?.book;
-    if (!book || !Array.isArray(book.pages) || !Array.isArray(book.cast) || !isLang(book.lang)) return bad("Send the book.");
+    if (!isBook(book)) return bad("Send the book.");
     if (!isLang(p.listen)) return bad("Unknown listening language.");
     const character = book.cast.find((c) => c.id === p.character);
     if (!character) return bad(`No character "${p.character}" in this book.`);
-    const at: At = { page: Math.trunc(Number(p.at?.page)), seg: Math.trunc(Number(p.at?.seg)) };
-    if (!(at.page >= 0 && at.page < book.pages.length && at.seg >= 0 && at.seg < (book.pages[at.page]?.segments.length ?? 0))) {
-      return bad("The reading position is outside the book.");
-    }
-    const appeared = book.pages.some((pg, pi) => pi <= at.page && pg.segments.some((s, si) => s.speaker === character.id && (pi < at.page || si <= at.seg)));
-    if (!appeared) return bad(`${character.name} hasn't spoken yet at this point in the story.`);
+    const at = positionIn(book, p.at);
+    if (!at) return bad("The reading position is outside the book.");
+    if (!hasSpoken(book, character.id, at)) return bad(`${character.name} hasn't spoken yet at this point in the story.`);
 
     const ms: Record<string, number> = {};
     let question = String(form.get("question") ?? "").trim();
