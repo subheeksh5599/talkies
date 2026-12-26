@@ -1,7 +1,8 @@
 // Hearing the reader: Saaras v4 turns a spoken question (up to 30 s) into text and names its language.
 
 import { sarvam } from "./sarvam";
-import { LANGS, type Lang } from "./types";
+import { langsByScript } from "./script";
+import type { Lang } from "./types";
 
 export const STT_MODEL = "saaras:v4";
 
@@ -23,8 +24,10 @@ export async function hear(audio: Blob, opts: { names?: string[]; lang?: Lang } 
     body: form,
     timeoutMs: 45_000,
   });
-  const lang = LANGS.some((l) => l.code === res.language_code) ? (res.language_code as Lang) : null;
-  return { text: (res.transcript ?? "").trim(), lang, ms: Date.now() - t };
+  const text = (res.transcript ?? "").trim();
+  // accented English can come back as English words labelled Malayalam: the letters settle it
+  const lang = langsByScript(text).find((l) => l === res.language_code) ?? null;
+  return { text, lang, ms: Date.now() - t };
 }
 
 /** Name biasing can make silence come back as a lone name. A lone name is neither a question nor an answer. */
