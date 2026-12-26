@@ -107,7 +107,7 @@ export async function answerAs(opts: {
   return { answer, emotion, model, ms: Date.now() - t };
 }
 
-/** The character's voice for a language: their own cast voice there, else the voice they already have. */
-export function voiceFor(book: Book, character: CastMember, lang: Lang, listen: Lang) {
+/** A role's voice for a language: their own cast voice there, else the voice they already have. */
+export function voiceFor(book: Book, character: Pick<CastMember, "voices">, lang: Lang, listen: Lang) {
   return character.voices[lang] ?? character.voices[listen] ?? character.voices[book.lang] ?? Object.values(character.voices)[0] ?? null;
 }
