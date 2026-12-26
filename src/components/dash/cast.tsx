@@ -9,7 +9,8 @@ import { toast } from "@/components/ui/toast";
 import { langName, linesOf, MOOD, nameOf, NARRATOR, persona, voiceOf } from "@/lib/book";
 import { hearRole, recast, useStage } from "@/lib/stage";
 import type { Emotion } from "@/lib/types";
-import { Loading, PageBody, Tile, useBook } from "./bits";
+import { cn } from "@/lib/utils";
+import { LEFT, Loading, PageBody, RIGHT, Rule, Section, Tile, useBook } from "./bits";
 import VoiceTable, { Pitch, PITCH } from "./voice-table";
 
 export function announce(name: string, voice: string, undo?: () => void) {
@@ -21,23 +22,24 @@ export default function Cast() {
   const { ready, listen, steps } = useStage();
   const [editing, setEditing] = useState<string | null>(null);
   if (!ready) return <Loading />;
-  if (!book) return <PageBody><p className="text-muted-foreground">Open a book to see who is in it.</p></PageBody>;
+  if (!book) return <PageBody><Section><p className="text-muted-foreground">Open a book to see who is in it.</p></Section></PageBody>;
 
   const roles = [{ id: NARRATOR, about: "Reads everything that isn't spoken aloud" }, ...book.cast.map((c) => ({ id: c.id, about: `${c.gender === "female" ? "Female" : "Male"}, ${c.age}, ${c.traits}` }))];
   const person = book.cast.find((c) => c.id === editing);
 
   return (
     <PageBody>
-      <p className="max-w-prose text-muted-foreground">Everyone in <span className="text-foreground">{book.title}</span>, in their {langName(listen)} voices. Nobody new gets a voice that is already taken.</p>
-      <Table className="mt-6">
+      <Section><p className="max-w-prose text-muted-foreground">Everyone in <span className="text-foreground">{book.title}</span>, in their {langName(listen)} voices. Nobody new gets a voice that is already taken.</p></Section>
+      <Rule />
+      <Table>
         <TableHeader>
           <TableRow className="hover:bg-transparent">
-            <TableHead className="pl-0">Role</TableHead>
+            <TableHead className={LEFT}>Role</TableHead>
             <TableHead>Voice</TableHead>
             <TableHead className="hidden lg:table-cell">Pitch</TableHead>
-            <TableHead className="hidden text-right md:table-cell">Lines</TableHead>
+            <TableHead className="hidden text-right lg:table-cell">Lines</TableHead>
             <TableHead className="hidden xl:table-cell">Moods</TableHead>
-            <TableHead className="pr-0"><span className="sr-only">Actions</span></TableHead>
+            <TableHead className={RIGHT}><span className="sr-only">Actions</span></TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
@@ -49,7 +51,7 @@ export default function Cast() {
             const moods = [...count].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([m]) => MOOD[m]).join(", ");
             return (
               <TableRow key={r.id}>
-                <TableCell className="py-4 pl-0 whitespace-normal">
+                <TableCell className={cn("py-4 whitespace-normal", LEFT)}>
                   <span className="flex items-start gap-3">
                     <Tile book={book} who={r.id} className="size-10 max-[359px]:hidden" />
                     <span className="min-w-0"><span className="block text-base font-medium">{nameOf(book, r.id)}</span><span className="block max-w-72 text-sm text-muted-foreground">{r.about}</span></span>
@@ -59,9 +61,9 @@ export default function Cast() {
                   {v ? <><span className="block font-medium">{persona(v.voice).name}</span><span className="block text-sm text-muted-foreground">{persona(v.voice).style}{v.manual ? ", your pick" : ""}</span></> : <span className="text-muted-foreground">Not cast yet</span>}
                 </TableCell>
                 <TableCell className="hidden lg:table-cell"><Pitch hz={v && PITCH.get(v.voice)} /></TableCell>
-                <TableCell className="num hidden text-right md:table-cell">{own.length}</TableCell>
+                <TableCell className="num hidden text-right lg:table-cell">{own.length}</TableCell>
                 <TableCell className="hidden whitespace-normal text-muted-foreground xl:table-cell">{moods}</TableCell>
-                <TableCell className="pr-0">
+                <TableCell className={RIGHT}>
                   <span className="flex flex-col items-end justify-end gap-1 sm:flex-row">
                     <Button variant="ghost" onClick={() => hearRole(r.id)} disabled={!!steps || !own.length || !v} aria-label={`Hear ${nameOf(book, r.id)}`}><Volume2 /><span className="max-[359px]:hidden">Hear</span></Button>
                     <Button variant="outline" onClick={() => setEditing(r.id)} disabled={!!steps} aria-label={`Change the voice of ${nameOf(book, r.id)}`}>Change</Button>
@@ -72,6 +74,7 @@ export default function Cast() {
           })}
         </TableBody>
       </Table>
+      <Rule />
 
       <Dialog open={!!editing} onOpenChange={(o) => !o && setEditing(null)}>
         <DialogContent className="max-h-[85svh] grid-cols-1 content-start gap-5 overflow-y-auto p-6 sm:max-w-2xl">

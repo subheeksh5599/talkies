@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { langName, nameOf, NARRATOR } from "@/lib/book";
 import { recast, useStage } from "@/lib/stage";
-import { Loading, PageBody, Tile, useBook } from "./bits";
+import { Loading, PageBody, Rule, Section, Tile, useBook } from "./bits";
 import { announce } from "./cast";
 import VoiceTable, { VOICES } from "./voice-table";
 
@@ -16,12 +16,13 @@ export default function Voices() {
   if (!ready) return <Loading />;
   return (
     <PageBody>
-      <p className="mb-6 max-w-prose text-muted-foreground">
+      <Section><p className="max-w-prose text-muted-foreground">
         {OFFERED} of {VOICES.length} catalogue voices. The rest are left out because their measured pitch didn&apos;t match their name. Each audition reads the line you stopped on, in {langName(listen)}.
-      </p>
+      </p></Section>
+      <Rule />
       <VoiceTable start={{ lang: listen }} action={(v) => book && (
         <DropdownMenu>
-          <DropdownMenuTrigger render={<Button variant="outline" disabled={!!steps} />}>Cast as</DropdownMenuTrigger>
+          <DropdownMenuTrigger render={<Button variant="outline" className="max-[359px]:px-2.5" disabled={!!steps} />}>Cast as</DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-52">
             {[NARRATOR, ...book.cast.map((c) => c.id)].map((id) => (
               <DropdownMenuItem key={id} className="gap-3 py-2" onClick={() => announce(nameOf(book, id), v.id, recast(id, v.id))}>

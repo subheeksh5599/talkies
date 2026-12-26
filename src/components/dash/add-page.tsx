@@ -64,14 +64,14 @@ export default function AddPage({ open, onOpenChange }: { open: boolean; onOpenC
         >
           <p className="text-sm text-muted-foreground">Drop a photo here</p>
           <div className="flex flex-wrap justify-center gap-2">
-            <Button size="lg" className="px-4" onClick={() => choose(file)}><FileImage />Choose a file</Button>
-            <Button size="lg" variant="outline" className="px-4 md:hidden" onClick={() => choose(camera)}><Camera />Use the camera</Button>
+            <Button onClick={() => choose(file)}><FileImage />Choose a file</Button>
+            <Button variant="outline" className="md:hidden" onClick={() => choose(camera)}><Camera />Use the camera</Button>
           </div>
         </div>
         {book?.nextImage && (
           <p className="text-sm text-muted-foreground">
             No book to hand?{" "}
-            <button className="font-medium whitespace-nowrap text-foreground underline underline-offset-4" onClick={() => { onOpenChange(false); performNextSample(); }}>Try the next sample page</button>
+            <button className="font-medium whitespace-nowrap text-link underline-offset-4 hover:underline" onClick={() => { onOpenChange(false); performNextSample(); }}>Try the next sample page</button>
           </p>
         )}
       </DialogContent>

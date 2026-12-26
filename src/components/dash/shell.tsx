@@ -19,7 +19,7 @@ import { langName } from "@/lib/book";
 import { addPage, boot, clearFailure, currentBook, listenIn, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
 import AddPage from "./add-page";
-import { Mark, useBook } from "./bits";
+import { Corners, Mark, useBook } from "./bits";
 import PlayerBar from "./player-bar";
 
 const NAV = [
@@ -38,13 +38,13 @@ function Side() {
   const { books, bookId, steps } = useStage();
   const close = () => setOpenMobile(false);
   return (
-    <Sidebar variant="inset" collapsible="icon">
+    <Sidebar collapsible="icon">
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" render={<a href="/" aria-label="Talkies home page" />}>
-              <Mark className="size-8!" />
-              <span className="text-lg font-semibold group-data-[collapsible=icon]:hidden">Talkies</span>
+              <Mark className="size-7! group-data-[collapsible=icon]:size-8!" />
+              <span className="text-xl font-semibold tracking-tight text-heading group-data-[collapsible=icon]:hidden">Talkies</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
@@ -54,7 +54,7 @@ function Side() {
           <SidebarMenu className="gap-0.5">
             {NAV.map(({ href, label, icon: Icon }) => (
               <SidebarMenuItem key={href}>
-                <SidebarMenuButton className="h-9" tooltip={label} isActive={path === href} render={<Link href={href} aria-current={path === href ? "page" : undefined} onClick={close} />}>
+                <SidebarMenuButton className="h-9 rounded-lg font-medium max-md:h-11 data-active:shadow-raise" tooltip={label} isActive={path === href} render={<Link href={href} aria-current={path === href ? "page" : undefined} onClick={close} />}>
                   <Icon strokeWidth={1.75} /><span>{label}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
@@ -66,7 +66,7 @@ function Side() {
           <SidebarMenu className="gap-0.5">
             {books.map((b) => (
               <SidebarMenuItem key={b.id}>
-                <SidebarMenuButton className="h-auto flex-col items-start gap-0.5 py-2" isActive={b.id === bookId} disabled={!!steps}
+                <SidebarMenuButton className="h-auto flex-col items-start gap-0.5 rounded-lg py-2 data-active:shadow-raise" isActive={b.id === bookId} disabled={!!steps}
                   aria-pressed={b.id === bookId}
                   onClick={() => { if (b.id !== bookId) openBook(b.id); if (path === "/dashboard/library") router.push("/dashboard"); close(); }}>
                   <span className="w-full truncate">{b.title}</span>
@@ -80,7 +80,7 @@ function Side() {
       <SidebarFooter>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton className="h-9 text-muted-foreground" tooltip="Back to the site" render={<a href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
+            <SidebarMenuButton className="h-9 rounded-lg text-muted-foreground max-md:h-11" tooltip="Back to the site" render={<a href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
@@ -94,8 +94,8 @@ function Top({ onAdd }: { onAdd: () => void }) {
   const { listen, steps } = useStage();
   return (
     <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4 md:px-6">
-      <SidebarTrigger className="-ml-2 size-9" />
-      <h1 className="min-w-0 truncate text-base font-medium">{NAV.find((n) => n.href === path)?.label ?? "Talkies"}</h1>
+      <SidebarTrigger className="-ml-2 size-9 max-md:size-11" />
+      <h1 className="min-w-0 truncate text-base font-medium text-heading">{NAV.find((n) => n.href === path)?.label ?? "Talkies"}</h1>
       <div className="ml-auto flex items-center gap-2">
         {book && (
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -105,7 +105,7 @@ function Top({ onAdd }: { onAdd: () => void }) {
             </NativeSelect>
           </label>
         )}
-        <Button onClick={onAdd} disabled={!!steps} className="px-3" aria-label="Add a page"><ImagePlus /><span className="hidden sm:inline">Add a page</span></Button>
+        <Button onClick={onAdd} disabled={!!steps} aria-label="Add a page"><ImagePlus /><span className="hidden sm:inline">Add a page</span></Button>
       </div>
     </header>
   );
@@ -168,7 +168,10 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           >
             <Top onAdd={() => setAdding(true)} />
             <Notices />
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain" data-scroll>{children}</div>
+            <div className="relative min-h-0 flex-1">
+              <div className="h-full overflow-y-auto overscroll-contain [scrollbar-gutter:stable]" data-scroll>{children}</div>
+              <Corners />
+            </div>
             <PlayerBar />
             {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">{startsNewBook(book) ? "Drop to start a new book with this page" : "Drop to add this page to the open book"}</div>}
           </SidebarInset>

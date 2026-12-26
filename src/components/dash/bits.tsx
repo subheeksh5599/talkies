@@ -24,7 +24,7 @@ export function Tile({ book, who, className }: { book: Book; who: string; classN
   return (
     <span
       aria-hidden="true"
-      className={cn("grid size-8 shrink-0 place-items-center rounded-md font-script text-sm font-semibold text-primary-foreground", className)}
+      className={cn("grid size-8 shrink-0 place-items-center rounded-lg font-script text-sm font-semibold text-primary-foreground", className)}
       style={{ background: inkOf(book, who) }}
     >
       {initial(nameOf(book, who))}
@@ -43,17 +43,37 @@ export function Mark({ className }: { className?: string }) {
 
 export const useBook = () => useStage(currentBook);
 
+/** The column every page hangs on. Fill it with sections, and put a Rule between them. */
 export function PageBody({ children, className }: { children: React.ReactNode; className?: string }) {
-  return <div className={cn("mx-auto w-full max-w-6xl px-4 py-6 md:px-8", className)}>{children}</div>;
+  return <div className={cn("frame", className)}>{children}</div>;
+}
+
+export function Section({ className, ...rest }: React.ComponentProps<"section">) {
+  return <section className={cn("px-4 py-6 md:px-6 lg:px-8 lg:py-8", className)} {...rest} />;
+}
+
+/** First and last cells of a table that runs the full width of the column. */
+export const LEFT = "pl-4 md:pl-6 lg:pl-8";
+export const RIGHT = "pr-4 md:pr-6 lg:pr-8";
+
+export const Rule = () => <hr className="rule" />;
+
+/** Dots where the column meets the header and the player. The reserved gutter keeps them on the lines beside a scrollbar. */
+export function Corners() {
+  return (
+    <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 -inset-y-[4px] z-10 overflow-hidden [scrollbar-gutter:stable]">
+      <div className="frame corners relative h-full border-transparent!"><i /><i /><i /><i /></div>
+    </div>
+  );
 }
 
 /** Shown until the books have been read from this device. */
 export function Loading() {
   return (
     <PageBody>
-      <div role="status" aria-label="Loading your books" className="flex flex-col gap-4">
+      <Section role="status" aria-label="Loading your books" className="flex flex-col gap-4">
         {["w-1/3", "w-full", "w-5/6", "w-full", "w-2/3"].map((w, i) => <div key={i} className={cn("h-6 rounded-md bg-muted", w)} />)}
-      </div>
+      </Section>
     </PageBody>
   );
 }

@@ -70,8 +70,24 @@
 /* the home page's heading voice, scaled for a working screen */
 @utility title { color: var(--heading); font-weight: 470; letter-spacing: -0.035em; line-height: 1.12; }
 
+/* the home page's grid: a hairline down each side of the column, and a dot wherever a rule crosses it */
+.frame { width: 100%; max-width: 1300px; min-height: 100%; margin-inline: auto; }
+.rule { position: relative; overflow: visible; height: 1px; margin: 0; border: 0; background: var(--border); }
+@media (min-width: 768px) {
+  .frame { width: calc(100% - 32px); border-inline: 1px solid var(--border); }
+  .rule::before, .rule::after, .corners > i { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--node); }
+  .rule::before { left: -4px; top: -3px; }
+  .rule::after { right: -4px; top: -3px; }
+  .corners > i:nth-child(odd) { left: -4px; }
+  .corners > i:nth-child(even) { right: -4px; }
+  .corners > i:nth-child(-n + 2) { top: 0; }
+  .corners > i:nth-child(n + 3) { bottom: 0; }
+}
+@media (min-width: 1024px) { .frame { width: calc(100% - 64px); } }
+
 /* the story-stops-here slider */
 .stop-range { appearance: none; background: transparent; height: 24px; }
+@media (max-width: 767px) { .stop-range { height: 44px; } }
 .stop-range::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--foreground) var(--at), var(--border) var(--at)); }
 .stop-range::-moz-range-track { height: 4px; border-radius: 2px; background: linear-gradient(to right, var(--foreground) var(--at), var(--border) var(--at)); }
 .stop-range::-webkit-slider-thumb { appearance: none; margin-top: -8px; width: 20px; height: 20px; border-radius: 50%; background: var(--card); border: 2px solid var(--foreground); }
