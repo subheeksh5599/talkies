@@ -1,16 +1,17 @@
 // Remembering the book: a Token Factory model writes questions about what has been heard, for the
-// people in the story to ask, and Sarvam 105B marks the answers on meaning, then replies as them.
+// people in the story to ask, and marks the answers on meaning. Sarvam 105B then replies as them.
 
 import { hasSpoken, langName, lineNo, nameOf, NARRATOR, type Pos } from "./book";
 import type { Mark } from "./recall";
 import { DIRECTOR_MODELS } from "./director";
-import { chat, chatAny, parseJsonObject, SarvamError } from "./sarvam";
+import { chatAny, parseJsonObject, SarvamError } from "./sarvam";
 import { langsByScript, scriptsIn } from "./script";
 import type { Book, Emotion, Lang } from "./types";
 
 // Sarvam 105B spent its whole reply thinking on this one; the director's model answers in about a second.
 export const QUIZ_MODELS = DIRECTOR_MODELS;
-export const REPLY_MODEL = "sarvam-105b-conversations";
+/** In order: the second speaks for the character when the first is down. */
+export const REPLY_MODELS = ["sarvam-105b-conversations", "gemma4"];
 
 export type Line = { n: number; speaker: string; text: string };
 export type Question = { asker: string; question: string; answer: string; line: number };
@@ -165,7 +166,8 @@ async function reply({ book, card, said, lang }: Answer, mark: Mark): Promise<st
   const user = `You asked: ${card.question}\nTrue answer: ${card.answer}` + (mark === "partly" ? `\nThe listener said: ${said}` : "");
   let text = "";
   for (const temperature of [0.2, 0.6]) {
-    text = clean(await chat("marking", REPLY_MODEL, [{ role: "system", content: system }, { role: "user", content: user }], { maxTokens: 300, temperature })).replace(/["“”]/g, "");
+    const said = await chatAny("marking", REPLY_MODELS, [{ role: "system", content: system }, { role: "user", content: user }], { maxTokens: 300, temperature });
+    text = clean(said.text).replace(/["“”]/g, "");
     // a name left in the book's script inside a Tamil sentence is read out as noise, and nobody says their own name
     if (text && scriptsIn(text) === 1 && langsByScript(text).includes(lang) && !(c && text.includes(c.name))) break;
   }
