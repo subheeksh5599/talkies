@@ -1,6 +1,6 @@
 import { expect, test } from "vitest";
 import { posOf } from "@/lib/book";
-import { answered, heardEnough, inReach, nextStop, placeOf, split, spotOf, wait, WAITS, type Card } from "@/lib/recall";
+import { answered, heardEnough, inReach, nextStop, placeOf, split, spotOf, wait, waiting, WAITS, type Card } from "@/lib/recall";
 import { sample, twoPages } from "./sample";
 
 const NOW = 1_800_000_000_000;
@@ -92,4 +92,12 @@ test("questions start once six lines are heard, or all of a shorter book", () =>
   expect(heardEnough(b, posOf(b, 6))).toBe(true);
   b.pages[0].segments = b.pages[0].segments.slice(0, 3);
   expect(heardEnough(b, posOf(b, 3))).toBe(true);
+});
+
+test("the sidebar counts only questions that are due and behind the listener", () => {
+  const b = twoPages();
+  const cards = [card(5, 9), card(6, 9, { due: NOW + MIN }), card(20, 32)];
+  expect(waiting(b, cards, posOf(b, 9), NOW)).toBe(1);
+  expect(waiting(b, cards, posOf(b, 9), NOW + MIN)).toBe(2);
+  expect(waiting(b, cards, posOf(b, 32), NOW + MIN)).toBe(3);
 });
