@@ -4,7 +4,7 @@
 
 ### Photograph a page of any book. Hear it performed. Remember it.
 
-[![Tests](https://img.shields.io/badge/tests-118%20passing-2ecc71)](#tests)
+[![Tests](https://img.shields.io/badge/tests-121%20passing-2ecc71)](#tests)
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
 ![Languages](https://img.shields.io/badge/languages-10%20Indian%20%2B%20English-f2b23a)
 ![Voices](https://img.shields.io/badge/voices-220%20measured-f2b23a)
@@ -67,7 +67,7 @@ Nothing to install and no account.
 | Spoken questions | Working | `src/lib/ear.ts`, covered by `tests/ear.test.ts` |
 | Remember | Working | `/dashboard/remember`: questions, marking and return dates, covered by `tests/quiz.test.ts` and `tests/recall.test.ts` |
 | Sarvam pipeline | Working | Seven Sarvam products, each called from `src/lib/` ([table](#why-sarvam)) |
-| Tests | 118 passing | `npm test`, no key needed |
+| Tests | 121 passing | `npm test`, no key needed |
 
 ## The 20-second pitch
 
@@ -119,7 +119,7 @@ After `npm install`, this runs without a key:
 $ npm test
  RUN  v5.1.2 /Users/subheeksh/talkies
  Test Files  17 passed (17)
-      Tests  118 passed (118)
+      Tests  121 passed (121)
    Start at  12:48:43
    Duration  206ms (tests 42%, import 37%, transform 14%, worker 7%)
 ```
@@ -459,7 +459,7 @@ Setting a limit to 0 turns it off.
 - **Few voices in some languages.** Bengali, Gujarati and Malayalam borrow Hindi and English voices, which then speak that language.
 - **Translation can slip.** A common word that is also a name, such as दीपक (lamp), can come out as a person.
 - **Marking is a judgement.** A vague answer can be called right or missed, and a question is now and then less interesting than you would like. The second try helps when a fair answer is called a miss.
-- **No reminders.** A question that is due waits on the Remember page. Nothing tells you to come back.
+- **No reminders outside the app.** The sidebar shows how many questions are waiting, but nothing calls you back once the page is closed.
 - **The usage limit is best effort.** Each server counts in its own memory, so on serverless hosting a visitor who reaches several servers gets several allowances, and a restart forgets the count. It slows a runaway script; it is not a spending cap.
 - **Books live in one browser.** Clearing its storage removes them, and they do not sync between devices.
 
@@ -505,7 +505,7 @@ src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools and the two live checks
-tests/                  118 tests
+tests/                  121 tests
 ```
 
 ## Command reference
@@ -527,7 +527,7 @@ tests/                  118 tests
 | `tests/quiz.test.ts` | 21 | Which questions are kept, and what the models are shown |
 | `tests/routes.test.ts` | 14 | What `/api/quiz` and `/api/mark` accept and refuse |
 | `tests/book.test.ts` | 12 | Lines, positions, recasting, what is sent with a question |
-| `tests/recall.test.ts` | 11 | When a question comes back, and who may see it |
+| `tests/recall.test.ts` | 12 | When a question comes back, and who may see it |
 | `tests/limit.test.ts` | 7 | How much one visitor may use |
 | `tests/remember.test.ts` | 7 | Hints, second tries, and questions leaving with their book |
 | `tests/ear.test.ts` | 6 | Recordings from real browsers |
@@ -538,10 +538,10 @@ tests/                  118 tests
 | `tests/casting.test.ts` | 4 | One voice per role |
 | `tests/director.test.ts` | 3 | Joining pieces into spoken lines |
 | `tests/errors.test.ts` | 3 | Messages people can read |
-| `tests/backup.test.ts` | 4 | Moving to a backup model when one is down |
+| `tests/backup.test.ts` | 6 | Moving to a backup model when one is down |
 | `tests/stage.test.ts` | 2 | First visits, and where a new photo goes |
 | `tests/waveform.test.ts` | 2 | Loudness bars |
-| **Total** | **118** | |
+| **Total** | **121** | |
 
 Tests that would call Sarvam replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live checks are `scripts/no_spoilers.mjs` and `scripts/remember.mjs`.
 
