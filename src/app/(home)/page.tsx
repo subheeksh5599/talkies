@@ -70,7 +70,7 @@ const FOOT: { title: string; links: [string, string][] }[] = [
   { title: "Product", links: [["Read a page", "/dashboard"], ["Ask a character", "/dashboard/ask"], ["Remember", "/dashboard/remember"], ["Cast", "/dashboard/cast"], ["Privacy", "#privacy"]] },
   { title: "Languages", links: [["Eleven languages", "#languages"], ["Voices", "/dashboard/voices"]] },
   { title: "Resources", links: [["GitHub", REPO], ["How it works", `${REPO}/blob/main/docs/HOW-IT-WORKS.md`], ["API", `${REPO}/blob/main/docs/API.md`], ["Tests", `${REPO}/blob/main/docs/TESTING.md`]] },
-  { title: "Book", links: [["The sample page", "/dashboard"], ["The 1946 scan", SCAN], ["Library", "/dashboard/library"]] },
+  { title: "Book", links: [["Add your own", "/dashboard/library"], ["Free classics", "/dashboard/library"], ["The sample page", "/dashboard"], ["The 1946 scan", SCAN], ["Library", "/dashboard/library"]] },
   { title: "Self-host", links: [["Run it yourself", `${REPO}#run-it-yourself`], ["Limits", `${REPO}#limits`], ["Issues", `${REPO}/issues`]] },
 ];
 
@@ -90,7 +90,7 @@ export default function Home() {
             <a href="#ask">Ask</a>
             <a href={REPO}>GitHub</a>
           </nav>
-          <Link href="/dashboard" className="h-pill h-small">Open</Link>
+          <Link href="/dashboard/library" className="h-pill h-small">Open</Link>
         </div>
       </header>
 
@@ -98,7 +98,7 @@ export default function Home() {
         <div className="h-hero">
           <div className="h-sky" aria-hidden="true" />
           <h1>Photograph a page of any book.<br />Hear it performed.</h1>
-          <Link href="/dashboard" className="h-pill">Open Talkies</Link>
+          <Link href="/dashboard/library" className="h-pill">Open Talkies</Link>
           <div className="h-window">
             <div className="h-chrome" aria-hidden="true"><i /><i /><i /><span>talkies-ten.vercel.app</span></div>
             <Image src={app} alt="The Talkies dashboard: a page of माँ as a script, with who speaks each line and in what mood" priority sizes="(max-width: 1340px) 94vw, 1260px" className="h-wide" />
@@ -124,7 +124,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <p className="h-lead h-mid">Point your phone at a page. Talkies reads it, works out who says every line, and gives each character a voice of their own.</p>
+          <p className="h-lead h-mid">Point your phone at a page, or add a whole PDF or EPUB. Talkies works out who says every line, and gives each character a voice of their own.</p>
 
           <div className="h-cards">
             <Card title="Reading" art={
@@ -268,7 +268,7 @@ export default function Home() {
         <section className="h-section">
           <div className="h-column h-close">
             <h2>Hear your first page tonight.</h2>
-            <Link href="/dashboard" className="h-pill">Open Talkies</Link>
+            <Link href="/dashboard/library" className="h-pill">Open Talkies</Link>
           </div>
         </section>
       </main>
