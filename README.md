@@ -4,7 +4,7 @@
 
 ### Photograph a page of any book. Hear it performed. Remember it.
 
-**[Open the live app](https://talkies-ten.vercel.app/dashboard)** · **[Try it in two minutes](#try-it-in-two-minutes)** · **[How Sarvam is used](#where-sarvam-does-the-work)** · **[Run it](#run-it-yourself)** · **[How it works](docs/HOW-IT-WORKS.md)**
+**[Open the live app](https://talkies-ten.vercel.app)** · **[Watch the demo](https://talkies-ten.vercel.app/demo.mp4)** · **[Try it in two minutes](#try-it-in-two-minutes)** · **[How Sarvam is used](#where-sarvam-does-the-work)** · **[Run it](#run-it-yourself)** · **[How it works](docs/HOW-IT-WORKS.md)**
 
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
 [![Tests](https://img.shields.io/badge/tests-121%20passing-2ecc71)](docs/TESTING.md)
@@ -18,7 +18,9 @@
 
 Point your phone at a page. A narrator starts reading, and when Karuna speaks, a different person speaks. Lost the thread? Stop and ask her. She knows only what you have heard, so she can't spoil the ending. Then she asks *you* what happened, and what you miss comes back until you remember it.
 
-[![A page of Premchand performed line by line, showing who is speaking and in what mood](docs/media/perform.webp)](https://talkies-ten.vercel.app/dashboard)
+[![Watch the demo: a 1946 page performed line by line, with the scan beside it](docs/media/demo.webp)](https://talkies-ten.vercel.app/demo.mp4)
+
+**[Watch the demo](https://talkies-ten.vercel.app/demo.mp4)** (2:30, with sound). Filmed on the live site: a performed scene, the same question asked twice, a question asked back, and a new page going from scan to voice in 9 seconds. Some waiting and typing is cut, but not from the new page.
 
 ## Try it in two minutes
 
