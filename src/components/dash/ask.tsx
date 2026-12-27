@@ -120,7 +120,8 @@ export default function Ask() {
             <p className="flex items-center gap-2 text-sm text-muted-foreground"><LoaderCircle className="size-4 animate-spin" />{person && nameOf(book, person.id)} is answering</p>
           </div>
         )}
-        <div ref={end} />
+        {/* the margin keeps the last answer clear of the question box, which floats over the bottom */}
+        <div ref={end} className="scroll-mb-28" />
       </div>
 
       <div className={cn("sticky bottom-0 bg-background px-4 pb-4", COLUMN)}>
