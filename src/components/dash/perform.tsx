@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Image as ImageIcon, MessageCircle, Play, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Image as ImageIcon, ImagePlus, LoaderCircle, MessageCircle, Play, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { canRecap, firstSpoken, heardText, lineNo, lineText, MOOD, nameOf, NARRATOR, segAt, tag } from "@/lib/book";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { toast } from "@/components/ui/toast";
+import { canRecap, firstSpoken, heardText, lineNo, lineText, MOOD, nameOf, NARRATOR, pageNo, pageTotal, segAt, tag } from "@/lib/book";
 import { loadPhoto } from "@/lib/photos";
-import { closeRecap, goTo, pause, playAt, playRecap, unlock, useStage } from "@/lib/stage";
+import { closeRecap, goTo, nextPage, pause, playAt, playRecap, removePage, unlock, useStage } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/lib/types";
+import AddPage from "./add-page";
 import { inkOf, Loading, PageBody, Rule, Section, useBook } from "./bits";
 
 function usePhoto(page?: Page) {
@@ -31,7 +34,9 @@ function usePhoto(page?: Page) {
 
 export default function Perform() {
   const book = useBook();
-  const { ready, pos, listen, recap, steps, clip, newHere } = useStage();
+  const { ready, pos, listen, recap, steps, clip, newHere, turning } = useStage();
+  const [adding, setAdding] = useState(false);
+  const [waiting, setWaiting] = useState(false);
   const [photo, setPhoto] = useState(false);
   const script = useRef<HTMLDivElement>(null);
   const page = book?.pages[pos.page];
@@ -48,18 +53,28 @@ export default function Perform() {
       <PageBody>
         <Section>
           <h2 className="title text-3xl">No book open</h2>
-          <p className="mt-3 max-w-md text-muted-foreground">Add a photo of a printed page. Talkies reads it, casts everyone in it and performs it.</p>
+          <p className="mt-3 max-w-md text-muted-foreground">Add a PDF, an EPUB or a photo of a page, or pick a free book.</p>
+          <Button className="mt-5" nativeButton={false} render={<Link href="/dashboard/library" />}>Go to the library</Button>
         </Section>
       </PageBody>
     );
   }
 
+  const last = pos.page === book.pages.length - 1;
+  const turnTo = async (i: number) => {
+    unlock();
+    if (book.pages[i]) return playAt({ page: i, seg: 0 });
+    setWaiting(true);
+    await nextPage();
+    setWaiting(false);
+  };
   const first = firstSpoken(book);
   const recappable = canRecap(heardText(book, pos));
   const early = !!first && lineNo(book, pos) < lineNo(book, first);
 
   return (
     <PageBody className="flex flex-col">
+      <AddPage open={adding} onOpenChange={setAdding} />
       <Section className="flex flex-wrap items-start gap-x-6 gap-y-4">
         <div className="min-w-0 flex-1 basis-64">
           <h2 className="font-script text-3xl font-semibold text-heading" lang={tag(book.lang)}>{book.title}</h2>
@@ -70,6 +85,7 @@ export default function Perform() {
             {newHere && early && <Button disabled={!!steps} onClick={() => { unlock(); playAt(first); }}><Play className="fill-current" />Hear a scene</Button>}
             <Button variant="outline" onClick={playRecap} disabled={!!steps || !recappable} aria-describedby={recappable ? undefined : "no-recap"}><RotateCcw />Previously on</Button>
             {src && <Button variant="outline" onClick={() => setPhoto(!photo)} aria-pressed={photo}><ImageIcon />{photo ? "Hide the photo" : "Show the photo"}</Button>}
+            {!book.rest && <Button variant="outline" disabled={!!steps} onClick={() => setAdding(true)}><ImagePlus />Add a page</Button>}
           </div>
           {!recappable && <p id="no-recap" className="mt-2 text-sm text-muted-foreground sm:text-right">Listen a little further for a recap</p>}
         </div>
@@ -89,12 +105,25 @@ export default function Perform() {
         </>
       )}
 
-      {book.pages.length > 1 && (
+      {(book.pages.length > 1 || book.rest) && (
         <>
-          <nav aria-label="Pages" className="flex flex-wrap gap-1 px-4 py-2 md:px-6 lg:px-8">
-            {book.pages.map((p, i) => (
-              <Button key={p.id} variant={i === pos.page ? "secondary" : "ghost"} aria-current={i === pos.page ? "page" : undefined} onClick={() => { unlock(); playAt({ page: i, seg: 0 }); }}>Page {i + 1}</Button>
-            ))}
+          <nav aria-label="Pages" className="flex flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 text-sm md:px-6 lg:px-8">
+            <Button variant="ghost" size="icon" aria-label="Previous page" disabled={!!steps || pos.page === 0} onClick={() => turnTo(pos.page - 1)}><ChevronLeft /></Button>
+            <label className="flex items-center gap-2">Page
+              <NativeSelect aria-label="Page" value={pos.page} disabled={!!steps} onChange={(e) => turnTo(Number(e.target.value))}>
+                {book.pages.map((p, i) => <NativeSelectOption key={p.id} value={i}>{pageNo(book, i)}</NativeSelectOption>)}
+              </NativeSelect>
+              {pageTotal(book) && <span className="text-muted-foreground">of {pageTotal(book)}</span>}
+            </label>
+            <Button variant="ghost" size="icon" aria-label="Next page" disabled={!!steps || waiting || (last && !book.rest)} onClick={() => turnTo(pos.page + 1)}>{waiting ? <LoaderCircle className="animate-spin" /> : <ChevronRight />}</Button>
+            {page.chapter && <span className="min-w-0 truncate font-script font-medium" lang={tag(book.lang)}>{page.chapter}</span>}
+            <span role="status" className="text-muted-foreground">{turning === book.id ? "Getting the next page ready" : ""}</span>
+            {book.pages.length > 1 && (
+              <Button variant="ghost" className="ml-auto text-muted-foreground" disabled={!!steps || turning === book.id} onClick={() => {
+                const undo = removePage(book.id, pos.page);
+                if (undo) toast.add({ title: `Removed page ${pageNo(book, pos.page)}`, actionProps: { children: "Undo", onClick: undo } });
+              }}>Remove this page</Button>
+            )}
           </nav>
           <Rule />
         </>

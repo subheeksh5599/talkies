@@ -38,7 +38,7 @@ export default function AddPage({ open, onOpenChange }: { open: boolean; onOpenC
       <DialogContent className="gap-5 p-6 sm:max-w-lg">
         <DialogHeader>
           <DialogTitle className="text-lg">Add a page</DialogTitle>
-          <DialogDescription>One flat, well-lit page per photo. JPEG, PNG or a one-page PDF.</DialogDescription>
+          <DialogDescription>One flat, well-lit page per photo. For a whole PDF or EPUB, use the Library.</DialogDescription>
         </DialogHeader>
         <input ref={file} type="file" hidden accept={TYPES} onChange={chosen} />
         <input ref={camera} type="file" hidden accept="image/*" capture="environment" onChange={chosen} />
