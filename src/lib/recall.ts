@@ -75,6 +75,9 @@ export function split(cards: Card[], now: number): { due: Card[]; later: Card[] 
   return { due: order.filter((c) => c.due <= now), later: order.filter((c) => c.due > now) };
 }
 
+/** How many questions the listener could answer right now. */
+export const waiting = (b: Book, cards: Card[], at: Pos, now: number) => split(inReach(b, cards, at), now).due.length;
+
 /** "in 10 minutes", "in 1 day". */
 export function wait(due: number, now: number): string {
   const left = due - now;
