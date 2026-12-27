@@ -48,6 +48,20 @@ Nothing to install and no account.
 | You finish, and forget it | The characters ask you what happened. A miss gets a hint, a second try, and a return date |
 | The book is in a language you don't read | Listen to a Hindi page in Tamil, Bengali or eight more |
 
+## Check each claim yourself
+
+Every row can be checked on the live app or in one file.
+
+| The claim | See it in the app | Read it in the code |
+|---|---|---|
+| A character can't spoil the story | Ask Karuna the same question at line 9 and at line 32 | `src/lib/character.ts`, `tests/spoilers.test.ts` |
+| The words are the author's | **Show the photo** beside the script on Perform | `src/lib/split.ts`, `tests/split.test.ts` |
+| No two characters share a voice | Open **Cast** and play each role | `src/lib/casting.ts`, `tests/casting.test.ts` |
+| It works on a new page, not only the sample | **Add a page**, then **Try the next sample page**, or use your own photo | `src/app/api/read/route.ts`, `src/app/api/direct/route.ts` |
+| Answers are marked on meaning | On **Remember**, answer in your own words or in another language | `src/lib/quiz.ts`, `tests/quiz.test.ts` |
+| What you forget comes back | Miss a question twice and see when it returns | `src/lib/recall.ts`, `tests/recall.test.ts` |
+| One model going down doesn't stop it | | `chatAny` in `src/lib/sarvam.ts`, `tests/backup.test.ts` |
+
 ## Screenshots
 
 **Ask a character.** The story is stopped at line 32, and Karuna answers with what Aditya told her.
@@ -83,6 +97,7 @@ The first book is Premchand's *माँ*, read straight off a scan of a 1946 pr
 
 - [Try it in two minutes](#try-it-in-two-minutes)
 - [How it helps you read more, and remember it](#how-it-helps-you-read-more-and-remember-it)
+- [Check each claim yourself](#check-each-claim-yourself)
 - [Screenshots](#screenshots)
 - [Live status](#live-status)
 - [The 20-second pitch](#the-20-second-pitch)
