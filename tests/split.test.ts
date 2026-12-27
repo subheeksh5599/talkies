@@ -33,3 +33,12 @@ test("running heads and page numbers are dropped, broken lines are joined", () =
   ]);
   expect(out).toEqual(["पहली पंक्ति"]);
 });
+
+test("an apostrophe does not open or close a quotation", () => {
+  expect(splitPage(["She didn't say that he wasn't there."])).toEqual(["She didn't say that he wasn't there."]);
+  expect(splitPage(["‘I don’t know the way,’ said Alice."])).toEqual(["‘I don’t know the way,’", "said Alice."]);
+});
+
+test("a question inside a quotation stays with its speaker", () => {
+  expect(splitPage(["“How are you? I am well,” said Mowgli. He sat."])).toEqual(["“How are you? I am well,”", "said Mowgli.", "He sat."]);
+});

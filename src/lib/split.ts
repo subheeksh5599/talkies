@@ -10,7 +10,8 @@ const SPEECH_VERBS = [
   "जवाब", "उत्तर", "कहकर", "बोलकर", "मुस्कराया", "मुस्कराई", "हँसा", "हँसी", "रोई", "चीखी", "चीखा",
 ];
 
-const QUOTE = /("[^"]{1,600}"|“[^”]{1,600}”|‘[^’]{6,600}’|'[^']{8,600}')/;
+// An apostrophe between letters ("don't") neither opens nor closes a quotation.
+const QUOTE = /("[^"]{1,600}"|“[^”]{1,600}”|‘(?:[^’]|’(?=[\p{L}\p{M}])){6,600}’(?![\p{L}\p{M}])|(?<![\p{L}\p{M}])'(?:[^']|'(?=[\p{L}\p{M}])){8,600}'(?![\p{L}\p{M}]))/u;
 
 function splitSentences(p: string): string[] {
   // Keep the end mark with its sentence. Danda (।), its OCR look-alike (|), ?, ! and full stops.
@@ -50,10 +51,13 @@ export function splitPage(paragraphs: string[]): string[] {
   for (const raw of paragraphs) {
     const p = raw.replace(/\s+/g, " ").trim();
     if (!p) continue;
-    for (const sentence of splitSentences(p)) {
-      for (const chunk of sentence.split(QUOTE)) {
+    // Quotations come out whole, so "How? Why?" stays with its speaker and "said Alice" does not.
+    // An odd straight quote means one was misread, and pairs can't be trusted past a sentence.
+    const paired = (p.match(/"/g)?.length ?? 0) % 2 === 0;
+    for (const part of paired ? [p] : splitSentences(p)) {
+      for (const chunk of part.split(QUOTE)) {
         if (!chunk) continue;
-        const subs = QUOTE.test(chunk) && chunk.length > 2 ? [chunk] : splitDialogueDashes(chunk);
+        const subs = QUOTE.test(chunk) && chunk.length > 2 ? [chunk] : splitSentences(chunk.trim()).flatMap(splitDialogueDashes);
         for (const s of subs) {
           const t = s.trim();
           if (t.replace(/["“”‘’'—–\-\s.,!?।|]/g, "")) pieces.push(t);
