@@ -5,7 +5,8 @@
 
 import { create } from "zustand";
 import { clampPos, hasSpoken, heardText, langName, lineNo, lineText, NARRATOR, nameOf, posOf, recast as recastBook, segAt, slim, step, voiceFor, voiceOf, type Pos } from "./book";
-import { prepare, savePhoto } from "./photos";
+import { pageAt, startAt, type Draft, type Fresh } from "./content";
+import { dropOrphans, loadContent, prepare, saveContent, savePhoto } from "./photos";
 import { answered, inReach, placeOf, split, spotOf, type Card, type Mark } from "./recall";
 import { loadBooks, loadCards, loadChats, loadCurrent, loadPlaces, newId, saveBooks, saveCards, saveChats, saveCurrent, savePlaces, type Cards, type Chats, type Turn } from "./store";
 import type { Book, CastMember, Emotion, Lang, Page, Segment, Voice } from "./types";
@@ -42,12 +43,14 @@ type State = {
   verdict: Verdict | null;
   hint: Hint | null;
   newHere: boolean; // this book was opened with no saved place
+  draft: Draft | null; // a book waiting for the listener to say where to start
+  turning: string | null; // the book whose next page is being made ready
 };
 
 export const useStage = create<State>(() => ({
   ready: false, books: [], bookId: null, listen: "hi-IN", pos: { page: 0, seg: 0 }, playing: false, loading: false,
   clip: null, url: null, steps: null, asking: false, failure: null, recap: null, chats: {},
-  cards: {}, quizzing: null, verdict: null, hint: null, newHere: false,
+  cards: {}, quizzing: null, verdict: null, hint: null, newHere: false, draft: null, turning: null,
 }));
 
 const get = useStage.getState;
@@ -65,13 +68,13 @@ export const audioEl = () => audio;
 
 // ---------- failures ----------
 type ApiError = { error: string; step?: string };
-type StepError = Error & { step?: string };
-const err = (message: string, at?: string): StepError => Object.assign(new Error(message), { step: at });
+type StepError = Error & { step?: string; status?: number };
+const err = (message: string, at?: string, status?: number): StepError => Object.assign(new Error(message), { step: at, status });
 
 async function check(res: Response): Promise<Response> {
   if (res.ok) return res;
   const e: ApiError = await res.json().catch(() => ({ error: `The server answered ${res.status}.` }));
-  throw err(e.error, e.step);
+  throw err(e.error, e.step, res.status);
 }
 
 async function post(path: string, body: FormData | object): Promise<Response> {
@@ -129,6 +132,7 @@ export async function boot() {
   const pick = books.find((b) => b.id === cur) ?? books.find((b) => b.id === SAMPLE) ?? books[0];
   set({ books, chats: loadChats(), cards: loadCards(), ready: true });
   if (pick) openBook(pick.id);
+  dropOrphans(saved.map((b) => b.id));
 }
 
 // iOS Safari only lets an element play after an await if it first played inside a tap.
@@ -180,6 +184,26 @@ function stopped(mine: number, e: unknown) {
   if ((e as Error).name !== "NotAllowedError") report(e);
 }
 
+/** The line after this one. When it is on a page that isn't ready yet, wait for that page and carry on. */
+async function onward(p: Pos, mine: number) {
+  const b = currentBook(get());
+  const n = b && step(b, p, 1);
+  if (n) return playAt(n);
+  if (!b?.rest) return set({ playing: false });
+  set({ loading: true });
+  try {
+    await turnPage(b.id);
+    if (mine !== token) return;
+    const now = currentBook(get());
+    const next = now && step(now, p, 1);
+    if (next) playAt(next);
+    else set({ playing: false, loading: false });
+  } catch (e) {
+    if (mine === token) set({ loading: false });
+    stopped(mine, e);
+  }
+}
+
 export async function playAt(p: Pos) {
   const b = currentBook(get());
   if (!audio || !b || !segAt(b, p)) return;
@@ -197,12 +221,9 @@ export async function playAt(p: Pos) {
       q = step(b, q, 1);
       if (q) lineUrl(b, q, lang).catch(() => {});
     }
-    await sound(mine, url, () => {
-      const now = currentBook(get());
-      const n = now && step(now, p, 1);
-      if (n) playAt(n);
-      else set({ playing: false });
-    });
+    // the last page that is ready: make the next one while this one is heard
+    if (p.page === b.pages.length - 1 && b.rest) turnPage(b.id).catch(() => {});
+    await sound(mine, url, () => onward(p, mine));
   } catch (e) {
     stopped(mine, e);
   } finally {
@@ -258,10 +279,7 @@ export function toggle() {
     a.onended = () => {
       if (mine !== token) return;
       if (s.clip) return set({ playing: false, clip: null, url: null });
-      const b = currentBook(get());
-      const n = b && step(b, p, 1);
-      if (n) playAt(n);
-      else set({ playing: false });
+      onward(p, mine);
     };
     set({ playing: true });
     a.play().catch((e) => stopped(mine, e));
@@ -274,9 +292,12 @@ export function skip(by: 1 | -1) {
   const s = get();
   const b = currentBook(s);
   const n = b && step(b, s.pos, by);
-  if (!n) return;
+  if (!n && !(by === 1 && b?.rest)) return;
   unlock();
-  playAt(n);
+  if (n) return playAt(n);
+  pause();
+  set({ playing: true, clip: null, url: null, failure: null });
+  onward(s.pos, token);
 }
 
 // ---------- shelf ----------
@@ -416,60 +437,63 @@ export async function listenIn(lang: Lang) {
 }
 
 // ---------- add a page ----------
-/** A visitor's own photo doesn't belong in the sample, so unless they say otherwise it starts a book. */
-export const startsNewBook = (b: Book | null) => !b || b.id === SAMPLE;
+/** A visitor's own photo doesn't belong in the sample or halfway through a whole book, so unless they say otherwise it starts one. */
+export const startsNewBook = (b: Book | null) => !b || b.id === SAMPLE || !!b.rest;
 
-export async function addPage(file: Blob, asNewBook: boolean) {
-  if (get().steps) return;
+type Marker = (key: string, ms: number) => void;
+type Directed = { segments: Segment[]; newCast: CastMember[]; narrator: Voice; timings: { directMs: number; castMs: number } };
+
+/** Read a page if it is a picture. */
+async function readFresh(f: Fresh, lang?: Lang): Promise<{ paragraphs: string[]; lang?: Lang; photo?: Blob; ms: number }> {
+  if (!f.photo) return { paragraphs: f.paragraphs ?? [], ms: 0 };
+  const t0 = performance.now();
+  const photo = await prepare(f.photo);
+  const form = new FormData();
+  form.append("file", photo, photo.type === "application/pdf" ? "page.pdf" : "page.jpg");
+  if (lang) form.append("language", lang);
+  const r = await json<{ paragraphs: string[]; lang: Lang }>("/api/read", form);
+  return { ...r, photo, ms: Math.round(performance.now() - t0) };
+}
+
+/** Direct and cast a page, and put it at the end of the book. */
+async function stagePage(target: Book, read: { paragraphs: string[]; photo?: Blob; ms: number }, more: { chapter?: string; no?: number; rest?: Book["rest"] }, mark?: Marker): Promise<Book> {
+  const d = await json<Directed>("/api/direct", {
+    paragraphs: read.paragraphs, lang: target.lang, cast: target.cast, narrator: target.narrator[target.lang], previous: target.pages.at(-1)?.text ?? "",
+  });
+  if (!d.segments.length) throw err("No lines to perform on that page. Try a page with running text.", "director");
+  mark?.("direct", d.timings.directMs);
+  mark?.("cast", d.timings.castMs);
+  const page: Page = {
+    id: newId(), text: read.paragraphs.join("\n\n"), segments: d.segments, addedAt: Date.now(), chapter: more.chapter, no: more.no,
+    timings: { ...(read.photo && { readMs: read.ms }), directMs: d.timings.directMs, castMs: d.timings.castMs },
+  };
+  if (read.photo && read.photo.type !== "application/pdf") await savePhoto(page.id, read.photo);
+  // the listener may have changed the book while this page was being made
+  const now = get().books.find((b) => b.id === target.id) ?? target;
+  return putBook({
+    ...now, narrator: { ...now.narrator, [now.lang]: now.narrator[now.lang] ?? d.narrator }, cast: [...now.cast, ...d.newCast.filter((c) => !now.cast.some((k) => k.id === c.id))],
+    pages: [...now.pages, page], rest: more.rest, nextImage: undefined,
+  });
+}
+
+/** Show the steps, make a page, open it and play its first line. */
+async function premiere(keys: ("read" | "direct" | "cast" | "voice")[], lang: Lang | null, make: (mark: Marker) => Promise<Book>) {
+  if (get().steps) return false;
   unlock();
   pause();
-  set({
-    failure: null, recap: null, clip: null, url: null,
-    steps: [
-      { key: "read", label: "Reading the page" },
-      { key: "direct", label: "Directing every line" },
-      { key: "cast", label: "Casting voices" },
-      { key: "voice", label: "First line on air" },
-    ],
-  });
-  const mark = (key: string, ms: number) => set((s) => ({ steps: s.steps?.map((x) => (x.key === key ? { ...x, done: true, ms } : x)) ?? null }));
+  const label = { read: "Reading the page", direct: "Directing every line", cast: "Casting voices", voice: "First line on air" };
+  set({ failure: null, recap: null, clip: null, url: null, steps: keys.map((key) => ({ key, label: label[key] })) });
+  const mark: Marker = (key, ms) => set((s) => ({ steps: s.steps?.map((x) => (x.key === key ? { ...x, done: true, ms } : x)) ?? null }));
   try {
     const t0 = performance.now();
-    const photo = await prepare(file);
-    const form = new FormData();
-    form.append("file", photo, photo.type === "application/pdf" ? "page.pdf" : "page.jpg");
-    const current = asNewBook ? null : currentBook(get());
-    if (current) form.append("language", current.lang);
-    const read = await json<{ paragraphs: string[]; lang: Lang }>("/api/read", form);
-    const readMs = Math.round(performance.now() - t0);
-    mark("read", readMs);
-
-    const target: Book = current ?? {
-      id: newId(), title: read.paragraphs.join(" ").split(/\s+/).slice(0, 5).join(" ") + "…", lang: read.lang, narrator: {}, cast: [], pages: [],
-    };
-    const d = await json<{ segments: Segment[]; newCast: CastMember[]; narrator: Voice; timings: { directMs: number; castMs: number } }>("/api/direct", {
-      paragraphs: read.paragraphs, lang: target.lang, cast: target.cast, narrator: target.narrator[target.lang], previous: target.pages.at(-1)?.text ?? "",
-    });
-    if (!d.segments.length) throw err("No lines to perform on that page. Try a page with running text.", "director");
-    mark("direct", d.timings.directMs);
-    mark("cast", d.timings.castMs);
-
-    const page: Page = {
-      id: newId(), text: read.paragraphs.join("\n\n"), segments: d.segments, addedAt: Date.now(),
-      timings: { readMs, directMs: d.timings.directMs, castMs: d.timings.castMs },
-    };
-    if (photo.type !== "application/pdf") await savePhoto(page.id, photo);
-    let book = putBook({
-      ...target, narrator: { ...target.narrator, [target.lang]: d.narrator }, cast: [...target.cast, ...d.newCast], pages: [...target.pages, page],
-      nextImage: undefined,
-    });
-    const lang = current ? get().listen : book.lang;
-    if (lang !== book.lang) book = await translate(book, lang, [book.pages.length - 1]);
+    let book = await make(mark);
+    const listen = lang ?? book.lang;
+    if (listen !== book.lang) book = await translate(book, listen, [book.pages.length - 1]);
     const at = { page: book.pages.length - 1, seg: 0 };
-    set({ bookId: book.id, listen: lang, pos: at });
+    set({ bookId: book.id, listen, pos: at, newHere: false, verdict: null, hint: null });
     saveCurrent(book.id);
     remember();
-    await lineUrl(book, at, lang);
+    await lineUrl(book, at, listen);
     mark("voice", Math.round(performance.now() - t0));
     playAt(at);
     setTimeout(() => set({ steps: null }), 1200);
@@ -478,6 +502,102 @@ export async function addPage(file: Blob, asNewBook: boolean) {
     set({ steps: null });
     report(e);
     return false;
+  }
+}
+
+const blank = (title: string, lang: Lang, source?: string): Book => ({ id: newId(), title, lang, source, narrator: {}, cast: [], pages: [] });
+
+export async function addPage(file: Blob, asNewBook: boolean) {
+  const current = asNewBook ? null : currentBook(get());
+  return premiere(["read", "direct", "cast", "voice"], current ? get().listen : null, async (mark) => {
+    const read = await readFresh({ photo: file }, current?.lang);
+    mark("read", read.ms);
+    const target = current ?? blank(read.paragraphs.join(" ").split(/\s+/).slice(0, 5).join(" ") + "…", read.lang!);
+    return stagePage(target, read, {}, mark);
+  });
+}
+
+// ---------- whole books ----------
+export const offer = (draft: Draft | null) => set({ draft });
+
+/** Title pages and pictures have nothing to perform. Look a little further before giving up. */
+const MAX_BLANK = 12;
+
+async function nextFresh(id: string, next: number, lang?: Lang) {
+  let content = await loadContent(id);
+  if (!content) throw err("The rest of this book is no longer on this device. Add the book again to go on.");
+  for (let i = 0; i < MAX_BLANK; i++, next++) {
+    const got = await pageAt(content, next);
+    if (got.content !== content) await saveContent(id, (content = got.content));
+    if (!got.page) return null;
+    try {
+      const read = await readFresh(got.page, lang);
+      const total = content.kind === "text" ? (content.more?.titles.length ? undefined : content.pages.length) : get().books.find((b) => b.id === id)?.rest?.total;
+      if (read.paragraphs.join("").trim()) return { read, chapter: got.page.chapter, next: next + 1, total, ended: content.kind === "text" && !content.more?.titles.length && next + 1 >= content.pages.length };
+    } catch (e) {
+      if ((e as StepError).status !== 422) throw e; // 422: nothing printed on this page
+    }
+  }
+  throw err(`The next ${MAX_BLANK} pages have no text to read. Start the book a little further in.`);
+}
+
+export async function startBook(d: Draft, at: number, title: string, lang: Lang | null) {
+  set({ draft: null });
+  const { content, next } = startAt(d, at);
+  const pictures = content.kind !== "text";
+  return premiere(pictures ? ["read", "direct", "cast", "voice"] : ["direct", "cast", "voice"], null, async (mark) => {
+    const book = blank(title.trim().slice(0, 120) || d.title, lang ?? "hi-IN", d.source);
+    try {
+      await saveContent(book.id, content);
+    } catch {
+      throw err("This device doesn't have room for that book. Remove one, or free some space.");
+    }
+    const f = await nextFresh(book.id, next, lang ?? undefined);
+    if (!f) throw err("There is nothing to read from there on. Start earlier in the book.");
+    if (pictures) mark("read", f.read.ms);
+    const total = f.total ?? d.total;
+    return stagePage({ ...book, lang: lang ?? f.read.lang ?? book.lang }, f.read, { chapter: f.chapter, no: f.next, rest: f.ended || f.next === total ? undefined : { next: f.next, total } }, mark);
+  });
+}
+
+const turns = new Map<string, Promise<void>>();
+
+/** Make the next page of a whole book ready. Asked twice, it is made once. */
+export function turnPage(id: string): Promise<void> {
+  const already = turns.get(id);
+  if (already) return already;
+  const job = (async () => {
+    const b = get().books.find((x) => x.id === id);
+    if (!b?.rest) return;
+    set({ turning: id });
+    const f = await nextFresh(id, b.rest.next, b.lang);
+    const now = get().books.find((x) => x.id === id);
+    if (!now) return; // removed meanwhile
+    if (!f) return void putBook({ ...now, rest: undefined });
+    const total = f.total ?? b.rest.total;
+    const made = await stagePage(now, f.read, { chapter: f.chapter, no: f.next, rest: f.ended || f.next === total ? undefined : { next: f.next, total } });
+    const { listen, bookId } = get();
+    if (bookId === id && listen !== made.lang) await translate(made, listen, [made.pages.length - 1]);
+  })().finally(() => {
+    turns.delete(id);
+    if (get().turning === id) set({ turning: null });
+  });
+  turns.set(id, job);
+  return job;
+}
+
+/** Go to the start of the page after this one, making it first if need be. */
+export async function nextPage() {
+  const b = currentBook(get());
+  if (!b?.rest) return;
+  pause();
+  const mine = token;
+  try {
+    const n = b.pages.length;
+    await turnPage(b.id);
+    if (mine === token && get().bookId === b.id && currentBook(get())!.pages[n]) playAt({ page: n, seg: 0 });
+  } catch (e) {
+    report(e);
   }
 }
 
