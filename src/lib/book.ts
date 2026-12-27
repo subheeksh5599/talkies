@@ -15,6 +15,12 @@ export const tag = (l: Lang) => (l === "od-IN" ? "or" : l.slice(0, 2));
 
 export const totalLines = (b: Book) => b.pages.reduce((n, p) => n + p.segments.length, 0);
 
+/** The number printed beside a page: its place in the whole book, not in the part performed so far. */
+export const pageNo = (b: Book, i: number) => b.pages[i]?.no ?? i + 1;
+
+/** Pages in the whole book. Unknown while chapters are still to be fetched. */
+export const pageTotal = (b: Book) => (b.rest ? b.rest.total : pageNo(b, b.pages.length - 1));
+
 /** Position to a line number counted from 1 across the whole book. */
 export const lineNo = (b: Book, p: Pos) => b.pages.slice(0, p.page).reduce((n, x) => n + x.segments.length, 0) + p.seg + 1;
 

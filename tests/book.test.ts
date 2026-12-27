@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { canRecap, clampPos, firstSpoken, hasSpoken, heardText, lineNo, linesOf, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
+import { canRecap, clampPos, firstSpoken, hasSpoken, heardText, lineNo, linesOf, pageNo, pageTotal, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
 import { sample, twoPages } from "./sample";
 
 test("line numbers and positions convert both ways across pages", () => {
@@ -80,4 +80,13 @@ test("the story sent for a recap ends at the listener's line", () => {
   const story = heardText(b, { page: 1, seg: 0 });
   expect(story).toContain(b.pages[0].segments[31].text);
   expect(story.endsWith(b.pages[1].segments[0].text)).toBe(true);
+});
+
+test("pages keep their number in the whole book when the listener starts further in", () => {
+  const [page] = sample().pages;
+  const b = { ...sample(), pages: [{ ...page, no: 40 }, { ...page, id: "x", no: 42 }] };
+  expect([pageNo(b, 0), pageNo(b, 1), pageTotal(b)]).toEqual([40, 42, 42]);
+  expect(pageTotal({ ...b, rest: { next: 42, total: 318 } })).toBe(318);
+  expect(pageTotal({ ...b, rest: { next: 42 } })).toBeUndefined();
+  expect([pageNo(sample(), 0), pageTotal(sample())]).toEqual([1, 1]);
 });
