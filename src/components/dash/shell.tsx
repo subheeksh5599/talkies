@@ -47,7 +47,7 @@ function Side() {
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<a href="/" aria-label="Talkies home page" />}>
+            <SidebarMenuButton size="lg" render={<Link href="/" aria-label="Talkies home page" />}>
               <Mark className="size-7! group-data-[collapsible=icon]:size-8!" />
               <span className="text-xl font-semibold tracking-tight text-heading group-data-[collapsible=icon]:hidden">Talkies</span>
             </SidebarMenuButton>
@@ -84,15 +84,13 @@ function Side() {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      {process.env.NEXT_PUBLIC_HOME && (
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton className="h-9 rounded-lg text-muted-foreground max-md:h-11" tooltip="Back to the site" render={<a href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      )}
+      <SidebarFooter>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton className="h-9 rounded-lg text-muted-foreground max-md:h-11" tooltip="Back to the site" render={<Link href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
+      </SidebarFooter>
     </Sidebar>
   );
 }
