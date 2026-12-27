@@ -239,11 +239,13 @@ src/lib/limit.ts        how much one visitor may use
 src/lib/book.ts         rules for lines, positions and voices
 src/lib/stage.ts        playback, asking, remembering, casting and saving
 src/app/api/            the eight routes
+src/app/(home)/         the home page
 src/app/dashboard/      the six pages
 src/app/player/         the first player
+src/components/home/    the button that plays a recorded line
 src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
-scripts/                voice catalog tools and the two live checks
+scripts/                voice catalog tools, the painted sky and the two live checks
 tests/                  121 tests
 ```
