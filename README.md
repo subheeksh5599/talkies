@@ -61,3 +61,46 @@ AI narration exists, and so do chats with book characters. Talkies does three th
 - **Characters live at your line.** The story is cut where you stopped *before* anything is sent to the model. "No spoilers" isn't a request in a prompt. The later lines are simply not there.
 
 And the conversation runs both ways: you question the characters, then they question you.
+
+## Where Sarvam does the work
+
+Every step from photo to memory runs on Sarvam. Without it, only the saved sample page would play.
+
+| Step | Sarvam product | What it does here | The call |
+|---|---|---|---|
+| Read | **Document AI** | Turns a photo of an old print into paragraphs in reading order | [reader.ts:18](src/lib/reader.ts#L18) |
+| Direct | **Token Factory** | Labels every piece with a speaker and one of 11 moods | [director.ts:47](src/lib/director.ts#L47) |
+| Cast | **Prism** | Ranks the voices for each new character. The best one nobody else has wins | [casting.ts:40](src/lib/casting.ts#L40) |
+| Perform | **Bulbul v4 Flash** | Speaks each line, with pace, pitch and loudness set by the mood | [voice.ts:25](src/lib/voice.ts#L25) |
+| Listen | **Saaras v4** | Hears your question or answer, primed with the characters' names | [ear.ts:23](src/lib/ear.ts#L23) |
+| Answer | **Sarvam 105B** | Speaks as the character, replies to your answers and writes the recap | [character.ts:95](src/lib/character.ts#L95) |
+| Remember | **Token Factory** | Writes questions from what you have heard, and marks answers on meaning | [quiz.ts:102](src/lib/quiz.ts#L102) |
+| Translate | **Mayura** | Lets you hear a Hindi page in Tamil, Bengali and eight more languages | [reader.ts:71](src/lib/reader.ts#L71) |
+
+Two details that took real work:
+
+- **The voices were measured, not guessed.** I had 261 Bulbul voices each speak a line and measured their pitch. Casting uses the 220 whose name and pitch agree, so a man's role doesn't come out in a woman's voice.
+- **A model can go down without stopping the show.** Directing, questions, marking, replies and recaps each move to a second model by themselves. The model that labels speakers did go down during the build, and a new page still went through on the backup.
+
+**Languages:** Hindi, Bengali, Tamil, Telugu, Marathi, Kannada, Malayalam, Gujarati, Punjabi and Odia, plus English.
+
+## What I measured
+
+| Question | Result |
+|---|---|
+| How soon does a new page start? | First line about 6 s after sending the photo |
+| Are the speakers right? | Every line of the 47-piece sample page, including dialogue that names nobody |
+| Do characters stay inside the story? | 30 of 30 live runs in English, Hindi and Tamil: unknown at line 9, known at line 32 |
+| Is a free-form answer marked fairly? | 57 of 58 marks correct in English, Hindi and Tamil |
+| How fast does a character answer? | 1.3 s from spoken question to spoken reply |
+
+These are my own runs, on one page and with a local server. I wrote the test answers myself and tuned the prompts along the way. The method is in [How it works](docs/HOW-IT-WORKS.md#what-was-measured).
+
+You can repeat the no-spoilers check against the live app:
+
+```
+$ node scripts/no_spoilers.mjs https://talkies-ten.vercel.app
+Question to Karuna: What did the doctors say?
+Stopped at line 9: I do not know yet.
+Stopped at line 32: He told me that the doctors have given up and there is no hope left for him.
+```
