@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { LoaderCircle, Play, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { hasSpoken, lineNo, lineText, nameOf, posOf, tag, totalLines } from "@/lib/book";
@@ -9,21 +9,13 @@ import { answerCard, goTo, hearCard, hearLine, nextCard, playAt, replay, unlock,
 import type { Book } from "@/lib/types";
 import { cn } from "@/lib/utils";
 import { Loading, PageBody, Rule, Section, Tile, useBook } from "./bits";
+import { useNow } from "./clock";
 import Composer from "./composer";
 
 const NONE: Card[] = [];
 const COLUMN = "mx-auto w-full max-w-3xl";
 const SAID: Record<Mark, string> = { right: "You remembered", partly: "Partly right", missed: "Not what happened" };
 const LAST: Record<Mark, string> = { right: "Remembered", partly: "Partly remembered", missed: "Missed" };
-
-let clock = 0;
-const tick = (changed: () => void) => {
-  clock = Date.now();
-  const t = setInterval(() => { clock = Date.now(); changed(); }, 5000);
-  return () => clearInterval(t);
-};
-/** The time, refreshed often enough that a question turns up when it is due. */
-const useNow = () => useSyncExternalStore(tick, () => clock, () => 0);
 
 const list = (names: string[]) => (names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`);
 
