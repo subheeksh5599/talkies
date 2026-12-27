@@ -104,3 +104,66 @@ Question to Karuna: What did the doctors say?
 Stopped at line 9: I do not know yet.
 Stopped at line 32: He told me that the doctors have given up and there is no hope left for him.
 ```
+
+## Run it yourself
+
+You need Node 22.12 or newer and a [Sarvam API key](https://indus.sarvam.ai/key-management).
+
+```bash
+git clone https://github.com/subheeksh5599/talkies
+cd talkies
+npm install
+cp .env.example .env.local      # put your key in SARVAM_API_KEY
+npm run dev                     # http://localhost:3000
+```
+
+Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press **Hear a scene**. The first page is a saved recording, so it plays even before you add a key. Everything else calls Sarvam live.
+
+`npm test` runs all 121 tests and needs no key.
+
+<details>
+<summary><b>Optional settings</b></summary>
+
+| Variable | Meaning |
+|---|---|
+| `DIRECTOR_MODEL` | The model that labels speakers, writes questions and judges answers. Default `deepseekv4.1-flash-1017-interactive`. If it is down, `gemma4` and then `deepseekv4.1-flash-1214` take over |
+| `LIMIT_READ` | Photos one visitor may have read in ten minutes. Default 20 |
+| `LIMIT_SPEAK` | Lines one visitor may have spoken in ten minutes. Default 400, about twelve pages |
+| `LIMIT_THINK` | Everything else in ten minutes: directing, translating, recaps, questions, answers. Default 100 |
+
+Setting a limit to 0 turns it off.
+
+</details>
+
+## How it fits together
+
+```mermaid
+flowchart LR
+  photo["Photo of a page"] --> read["Read<br/>Document AI"] --> cut["Cut into pieces<br/>plain code"] --> direct["Direct<br/>Token Factory"] --> cast["Cast<br/>Prism"] --> perform["Perform<br/>Bulbul"]
+  perform --> stop["You stop at a line"]
+  stop --> ask["You ask them<br/>Saaras, Sarvam 105B, Bulbul"]
+  stop --> quiz["They ask you<br/>Token Factory, Saaras, Sarvam 105B, Bulbul"]
+  quiz -->|"later"| quiz
+```
+
+Next.js and TypeScript. The API key stays on the server, and your books stay in your browser. There is no account and no database.
+
+## Limits
+
+- One page per photo. A sentence that runs over two pages is spoken as two lines.
+- Bengali, Gujarati and Malayalam have few voices of their own, so they borrow Hindi and English ones.
+- Translation can slip on words that are also names, and a vague answer is sometimes marked too kindly or too strictly.
+- Questions wait in the app, with a count in the sidebar. Nothing calls you back once it is closed.
+- Books live in one browser and don't sync. The limit on use per visitor is best effort, not a spending cap.
+
+## Read further
+
+| Document | What is in it |
+|---|---|
+| [How it works](docs/HOW-IT-WORKS.md) | Architecture, each step, which file and test keep each promise, and the bugs that taught me something |
+| [Testing](docs/TESTING.md) | All 121 tests by file, what can go wrong, and the live checks |
+| [API](docs/API.md) | The eight routes, their fields and errors |
+
+## License
+
+[MIT](LICENSE). The interface components in `src/components/ui` carry their own [MIT licence](src/components/ui/LICENSE), and the Pretendard typeface its [SIL Open Font License](src/fonts/pretendard/LICENSE.txt). The sample is Premchand's *माँ*, from a [public-domain scan](https://archive.org/details/in.ernet.dli.2015.539223).
