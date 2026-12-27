@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, AudioLines, BookmarkCheck, BookOpen, Check, ImagePlus, LibraryBig, LoaderCircle, MessageCircle, UsersRound, X } from "lucide-react";
+import { ArrowLeft, AudioLines, BookmarkCheck, BookOpen, BookPlus, Check, LibraryBig, LoaderCircle, MessageCircle, UsersRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import {
@@ -15,22 +15,23 @@ import {
 } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { langName } from "@/lib/book";
+import { langName, pageTotal } from "@/lib/book";
+import { openFiles } from "@/lib/content";
 import { waiting } from "@/lib/recall";
-import { addPage, boot, clearFailure, currentBook, listenIn, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
+import { addPage, boot, clearFailure, currentBook, listenIn, offer, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
-import AddPage from "./add-page";
 import { Corners, Mark, useBook } from "./bits";
 import { useNow } from "./clock";
 import PlayerBar from "./player-bar";
+import StartBook from "./start-book";
 
 const NAV = [
+  { href: "/dashboard/library", label: "Library", icon: LibraryBig },
   { href: "/dashboard", label: "Perform", icon: BookOpen },
   { href: "/dashboard/ask", label: "Ask a character", icon: MessageCircle },
   { href: "/dashboard/remember", label: "Remember", icon: BookmarkCheck },
   { href: "/dashboard/cast", label: "Cast", icon: UsersRound },
   { href: "/dashboard/voices", label: "Voices", icon: AudioLines },
-  { href: "/dashboard/library", label: "Library", icon: LibraryBig },
 ];
 
 function Side() {
@@ -77,7 +78,7 @@ function Side() {
                   aria-pressed={b.id === bookId}
                   onClick={() => { if (b.id !== bookId) openBook(b.id); if (path === "/dashboard/library") router.push("/dashboard"); close(); }}>
                   <span className="w-full truncate">{b.title}</span>
-                  <span className="text-xs font-normal text-muted-foreground">{langName(b.lang)}, {b.pages.length} {b.pages.length === 1 ? "page" : "pages"}</span>
+                  <span className="text-xs font-normal text-muted-foreground">{langName(b.lang)}{pageTotal(b) && `, ${pageTotal(b)} ${pageTotal(b) === 1 ? "page" : "pages"}`}</span>
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -95,7 +96,7 @@ function Side() {
   );
 }
 
-function Top({ onAdd }: { onAdd: () => void }) {
+function Top() {
   const path = usePathname();
   const book = useBook();
   const { listen, steps } = useStage();
@@ -112,7 +113,7 @@ function Top({ onAdd }: { onAdd: () => void }) {
             </NativeSelect>
           </label>
         )}
-        <Button onClick={onAdd} disabled={!!steps} aria-label="Add a page"><ImagePlus /><span className="hidden sm:inline">Add a page</span></Button>
+        {path !== "/dashboard/library" && <Button nativeButton={false} render={<Link href="/dashboard/library" />} aria-label="Add a book"><BookPlus /><span className="hidden sm:inline">Add a book</span></Button>}
       </div>
     </header>
   );
@@ -146,8 +147,19 @@ function Notices() {
   );
 }
 
+/** A photo goes into the book being photographed; anything else is a book of its own. */
+async function drop(files: File[]) {
+  if (!files.length || useStage.getState().steps) return;
+  const book = currentBook(useStage.getState());
+  if (files.length === 1 && files[0].type.startsWith("image/") && !startsNewBook(book)) return void addPage(files[0], false);
+  try {
+    offer(await openFiles(files));
+  } catch (e) {
+    useStage.setState({ failure: { text: (e as Error).message } });
+  }
+}
+
 export default function Shell({ children }: { children: React.ReactNode }) {
-  const [adding, setAdding] = useState(false);
   const [over, setOver] = useState(false);
   const book = useBook();
   useEffect(() => { boot(); }, []);
@@ -171,18 +183,18 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             className="min-h-0 min-w-0 overflow-hidden"
             onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setOver(true); } }}
             onDragLeave={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setOver(false); }}
-            onDrop={(e) => { e.preventDefault(); setOver(false); const f = e.dataTransfer.files?.[0]; if (f) addPage(f, startsNewBook(currentBook(useStage.getState()))); }}
+            onDrop={(e) => { e.preventDefault(); setOver(false); drop([...e.dataTransfer.files]); }}
           >
-            <Top onAdd={() => setAdding(true)} />
+            <Top />
             <Notices />
             <div className="relative min-h-0 flex-1">
               <div className="h-full overflow-y-auto overscroll-contain [scrollbar-gutter:stable]" data-scroll>{children}</div>
               <Corners />
             </div>
             <PlayerBar />
-            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">{startsNewBook(book) ? "Drop to start a new book with this page" : "Drop to add this page to the open book"}</div>}
+            {over && <div className="pointer-events-none absolute inset-0 z-20 grid place-items-center bg-live text-lg font-medium">{startsNewBook(book) ? "Drop to add a book" : "Drop a photo to add it to the open book, or a file to add a new one"}</div>}
           </SidebarInset>
-          <AddPage open={adding} onOpenChange={setAdding} />
+          <StartBook />
         </SidebarProvider>
       </Toaster>
     </TooltipProvider>
