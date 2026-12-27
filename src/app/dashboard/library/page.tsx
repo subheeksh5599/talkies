@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Library from "@/components/dash/library";
+import Library from "@/components/dash/shelf";
 
 export const metadata: Metadata = { title: "Library" };
 
