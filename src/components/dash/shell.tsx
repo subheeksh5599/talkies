@@ -10,16 +10,18 @@ import { ArrowLeft, AudioLines, BookmarkCheck, BookOpen, Check, ImagePlus, Libra
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import {
-  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem,
+  Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarHeader, SidebarInset, SidebarMenu, SidebarMenuBadge, SidebarMenuButton, SidebarMenuItem,
   SidebarProvider, SidebarTrigger, useSidebar,
 } from "@/components/ui/sidebar";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { langName } from "@/lib/book";
+import { waiting } from "@/lib/recall";
 import { addPage, boot, clearFailure, currentBook, listenIn, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
 import AddPage from "./add-page";
 import { Corners, Mark, useBook } from "./bits";
+import { useNow } from "./clock";
 import PlayerBar from "./player-bar";
 
 const NAV = [
@@ -35,7 +37,10 @@ function Side() {
   const path = usePathname();
   const router = useRouter();
   const { setOpenMobile } = useSidebar();
-  const { books, bookId, steps } = useStage();
+  const { books, bookId, steps, cards, pos } = useStage();
+  const book = useBook();
+  const now = useNow();
+  const due = book ? waiting(book, cards[book.id] ?? [], pos, now) : 0;
   const close = () => setOpenMobile(false);
   return (
     <Sidebar collapsible="icon">
@@ -56,7 +61,9 @@ function Side() {
               <SidebarMenuItem key={href}>
                 <SidebarMenuButton className="h-9 rounded-lg font-medium max-md:h-11 data-active:shadow-raise" tooltip={label} isActive={path === href} render={<Link href={href} aria-current={path === href ? "page" : undefined} onClick={close} />}>
                   <Icon strokeWidth={1.75} /><span>{label}</span>
+                  {href === "/dashboard/remember" && due > 0 && <span className="sr-only">, {due} waiting</span>}
                 </SidebarMenuButton>
+                {href === "/dashboard/remember" && due > 0 && <SidebarMenuBadge aria-hidden="true" className="end-2 top-2! max-md:top-3!">{due}</SidebarMenuBadge>}
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
