@@ -135,6 +135,7 @@ The cast list belongs to the book. A character found on page 1 is passed to the 
 
 | Guarantee | Module | The test that covers it |
 |---|---|---|
+| Cutting a book into pages never changes its words | `src/lib/pages.ts` | `a book is cut into pages without losing or changing a letter` |
 | No later line reaches a character | `src/lib/character.ts` | `no later line reaches the model, at any stopping point` |
 | No later line reaches the people who quiz you | `src/lib/quiz.ts` | `no line past the stopping point reaches the model that writes questions` |
 | A saved question never shows a line you haven't reached | `src/lib/recall.ts` | `a question written further on is not shown either, though its own line is behind` |
@@ -199,14 +200,16 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 | Remember | Answer the questions the people in the book ask you, out loud or typed. See what you remembered and when each question comes back |
 | Cast | See every role, its voice, pitch and line count. Hear a role or give it another voice |
 | Voices | Search the 220 voices and try any of them on the line you stopped on |
-| Library | Open, rename and remove books. See how long each page took to read, direct and cast |
+| Library | Add a PDF, EPUB, text or photos, search for a free book, or start a classic. Open, rename and remove your books |
 
 The first single-page player is at `/player`.
 
 ## Security and privacy
 
 - The API key stays on the server. Browser code calls only this app's own routes.
-- Books, positions, conversations and questions are kept in the browser's local storage, and photos in its IndexedDB. There is no account and no server database.
+- Books, positions, conversations and questions are kept in the browser's local storage. Photos and the rest of an opened book are in its IndexedDB. There is no account and no server database.
+- A PDF or EPUB stays on the device. Only the page about to be performed is sent on.
+- Searches and free books go straight from the browser to Wikisource.
 - Page photos, lines, questions and answers are sent to Sarvam to be read, spoken, answered and marked.
 - Uploads are limited in size, and typed questions and answers to 500 characters.
 - Each visitor has a limit on every paid route, counted by network address. Over it, the app says when to try again, and the saved sample page still plays. The address comes from the `x-forwarded-for` header, so run it behind a host that sets that header itself.
@@ -225,6 +228,11 @@ The first single-page player is at `/player`.
 ## Project layout
 
 ```
+src/lib/content.ts      opens a PDF, EPUB, text file or photos, and gives the next page
+src/lib/find.ts         search and chapters from Wikisource
+src/lib/markup.ts       running text of a web page or EPUB chapter
+src/lib/pages.ts        a whole text into pages, never changing a word
+src/lib/starters.ts     the classics on the library page
 src/lib/reader.ts       photo to paragraphs, language ID, translation
 src/lib/split.ts        page to pieces, never changing a word
 src/lib/director.ts     speaker and mood for every piece
@@ -247,5 +255,5 @@ src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools, the painted sky and the two live checks
-tests/                  121 tests
+tests/                  134 tests
 ```

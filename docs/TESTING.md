@@ -9,8 +9,8 @@ After `npm install`, this runs without a key:
 ```
 $ npm test
  RUN  v5.1.2 /Users/subheeksh/talkies
- Test Files  17 passed (17)
-      Tests  121 passed (121)
+ Test Files  19 passed (19)
+      Tests  134 passed (134)
    Start at  12:48:43
    Duration  206ms (tests 42%, import 37%, transform 14%, worker 7%)
 ```
@@ -71,12 +71,14 @@ At line 9 nobody has mentioned an illness, so nobody can ask about it. The quest
 |---|---|---|
 | `tests/quiz.test.ts` | 21 | Which questions are kept, and what the models are shown |
 | `tests/routes.test.ts` | 14 | What `/api/quiz` and `/api/mark` accept and refuse |
-| `tests/book.test.ts` | 12 | Lines, positions, recasting, what is sent with a question |
+| `tests/book.test.ts` | 13 | Lines, positions, recasting, what is sent with a question |
 | `tests/recall.test.ts` | 12 | When a question comes back, and who may see it |
 | `tests/limit.test.ts` | 7 | How much one visitor may use |
 | `tests/remember.test.ts` | 7 | Hints, second tries, and questions leaving with their book |
 | `tests/ear.test.ts` | 6 | Recordings from real browsers |
-| `tests/split.test.ts` | 6 | Cutting a page without changing it |
+| `tests/split.test.ts` | 8 | Cutting a page without changing it, and keeping quotations whole |
+| `tests/pages.test.ts` | 4 | Cutting a whole book into pages |
+| `tests/content.test.ts` | 6 | Opening files, chapters, and what the next page is |
 | `tests/spoilers.test.ts` | 6 | Where the story is cut |
 | `tests/catalog.test.ts` | 5 | The voice catalog and the sample book |
 | `tests/script.test.ts` | 5 | Which language an answer is in |
@@ -86,7 +88,7 @@ At line 9 nobody has mentioned an illness, so nobody can ask about it. The quest
 | `tests/backup.test.ts` | 6 | Moving to a backup model when one is down |
 | `tests/stage.test.ts` | 2 | First visits, and where a new photo goes |
 | `tests/waveform.test.ts` | 2 | Loudness bars |
-| **Total** | **121** | |
+| **Total** | **134** | |
 
 Tests that would call Sarvam replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live checks are `scripts/no_spoilers.mjs` and `scripts/remember.mjs`.
 
