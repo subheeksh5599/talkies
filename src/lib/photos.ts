@@ -1,5 +1,7 @@
 // Page photos: shrunk before upload, kept in IndexedDB on the listener's device (localStorage is too small for images).
 
+import type { Content } from "./content";
+
 const DB = "talkies";
 const STORE = "photos";
 
@@ -27,6 +29,17 @@ async function run<T>(mode: IDBTransactionMode, fn: (s: IDBObjectStore) => IDBRe
 
 export const savePhoto = (pageId: string, blob: Blob) => run("readwrite", (s) => s.put(blob, pageId)).catch(() => undefined);
 export const loadPhoto = (pageId: string) => run<Blob | undefined>("readonly", (s) => s.get(pageId)).catch(() => undefined);
+
+// a whole book waiting to be performed sits beside the photos, under its own key
+const bookKey = (id: string) => `book:${id}`;
+export const saveContent = (id: string, c: Content) => run("readwrite", (s) => s.put(c, bookKey(id)));
+export const loadContent = (id: string) => run<Content | undefined>("readonly", (s) => s.get(bookKey(id))).catch(() => undefined);
+
+/** Books can be brought back after removal until the page is reloaded, so their files go at the next start. */
+export async function dropOrphans(books: string[]) {
+  const keys = await run("readonly", (s) => s.getAllKeys()).catch(() => []);
+  for (const k of keys) if (String(k).startsWith("book:") && !books.includes(String(k).slice(5))) await run("readwrite", (s) => s.delete(k)).catch(() => {});
+}
 
 const MAX_UPLOAD = 4 * 1024 * 1024; // hosted functions refuse bodies over about 4.5 MB
 const MAX_SIDE = 2400;
