@@ -77,13 +77,15 @@ function Side() {
           </SidebarMenu>
         </SidebarGroup>
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton className="h-9 rounded-lg text-muted-foreground max-md:h-11" tooltip="Back to the site" render={<a href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
+      {process.env.NEXT_PUBLIC_HOME && (
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton className="h-9 rounded-lg text-muted-foreground max-md:h-11" tooltip="Back to the site" render={<a href="/" />}><ArrowLeft strokeWidth={1.75} /><span>Back to the site</span></SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

@@ -5,6 +5,7 @@ import type { NextConfig } from "next";
 const hasLanding = existsSync("public/landing/index.html");
 
 const nextConfig: NextConfig = {
+  env: { NEXT_PUBLIC_HOME: hasLanding ? "1" : "" },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: { root: process.cwd() },
