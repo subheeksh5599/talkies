@@ -2,12 +2,12 @@
 
 # TALKIES
 
-### Photograph a page of any book. Hear it performed. Remember it.
+### Bring any book. Hear it performed. Remember it.
 
 **[Open the live app](https://talkies-ten.vercel.app)** · **[Watch the demo](https://youtu.be/T20PtM94ESo)** · **[Try it in two minutes](#try-it-in-two-minutes)** · **[How Sarvam is used](#where-sarvam-does-the-work)** · **[Run it](#run-it-yourself)** · **[How it works](docs/HOW-IT-WORKS.md)**
 
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-121%20passing-2ecc71)](docs/TESTING.md)
+[![Tests](https://img.shields.io/badge/tests-134%20passing-2ecc71)](docs/TESTING.md)
 ![Sarvam products](https://img.shields.io/badge/Sarvam%20products-7-1f6feb)
 ![Languages](https://img.shields.io/badge/languages-10%20Indian%20%2B%20English-1f6feb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
@@ -16,7 +16,7 @@
 
 **Talkies is for people who follow a story better by ear than in print, and who forget it a week later.**
 
-Point your phone at a page. A narrator starts reading, and when Karuna speaks, a different person speaks. Lost the thread? Stop and ask her. She knows only what you have heard, so she can't spoil the ending. Then she asks *you* what happened, and what you miss comes back until you remember it.
+Add a whole PDF or EPUB, photograph a page, or pick a free classic. A narrator starts reading, and when Karuna speaks, a different person speaks. Lost the thread? Stop and ask her. She knows only what you have heard, so she can't spoil the ending. Then she asks *you* what happened, and what you miss comes back until you remember it.
 
 [![Watch the demo: a 1946 page performed line by line, with the scan beside it](docs/media/demo.webp)](https://youtu.be/T20PtM94ESo)
 
@@ -29,7 +29,7 @@ No account and nothing to install. The first page is Premchand's *माँ*, re
 1. **Hear it.** Open **[the live app](https://talkies-ten.vercel.app/dashboard)** and press **Hear a scene**. Karuna whispers a thought, the narrator takes over, and Aditya calls out to her.
 2. **Ask.** Press **Stop here and ask someone**. Set the slider to line 9 and ask Karuna *"What did the doctors say?"* Then set it to line 32 and ask again.
 3. **Remember.** Back on **Perform**, click line 32. Open **Remember**, press **Ask me**, and answer in your own words, out loud or typed.
-4. **Use a new page.** Press **Add a page**, then **Try the next sample page**, or photograph a page of your own book. It is read, cast and performed while you watch.
+4. **Bring your own book.** Open **Library**. Choose a PDF, EPUB, text file or photos, search for a free book by title, or press a cover. Say where to start, and it plays from there.
 
 Step 2 looks like this. It is the same question to the same person, at two points in the story:
 
@@ -37,11 +37,21 @@ Step 2 looks like this. It is the same question to the same person, at two point
 
 At line 9 nobody has told her. By line 32 Aditya has.
 
+## Any book, start to finish
+
+![The library: add your own book, search for a free one, or start with a classic in any of 11 languages](docs/media/library.webp)
+
+- **Your own:** a PDF of any length, scanned or not, an EPUB, a text file, pasted text, or a stack of photos.
+- **Free ones:** search Wikisource, a library of public-domain and freely licensed books, in all 11 languages. Twelve classics are one press away, from *ईदगाह* and *কাবুলিওয়ালা* to *பொன்னியின் செல்வன்*.
+- **It keeps going.** While you hear one page, the next is read, directed and cast, so the story runs on across pages and chapters. Everyone keeps their voice.
+
+I tested it with a 318-page scan of Premchand's *Mansarovar*. Started at page 40, it was speaking in about 8 seconds, and page 41 was ready before page 40 ended.
+
 ## Why it helps you read more, and remember it
 
 | What stops people | What Talkies does |
 |---|---|
-| Print is slow or tiring, and the book on the shelf has no audiobook | Performs the page in front of you, and follows along line by line |
+| Print is slow or tiring, and the book on the shelf has no audiobook | Performs the book you already have, and follows along line by line |
 | You lose track of who is speaking | Gives each character one voice, and keeps it on every page |
 | You put the book down and lose the thread | **Previously on** sums up only what you have heard |
 | You are confused, but looking it up spoils it | Lets you ask a character, who doesn't know the ending either |
@@ -58,7 +68,7 @@ So Talkies doesn't show you a summary to reread. It asks. A right answer rests f
 
 AI narration exists, and so do chats with book characters. Talkies does three things differently:
 
-- **It starts from paper.** A photo of a printed page is enough, so it reaches old books that were never recorded.
+- **It takes the book you have.** A scan or a photo of a printed page is enough, so it reaches old books that were never recorded.
 - **It speaks the author's words.** The model only labels numbered pieces of the page with a speaker and a mood. It never writes the script, so in the book's own language it can't drop, soften or invent a sentence. A test checks that not one letter of the page changes.
 - **Characters live at your line.** The story is cut where you stopped *before* anything is sent to the model. "No spoilers" isn't a request in a prompt. The later lines are simply not there.
 
@@ -70,7 +80,7 @@ Every step from photo to memory runs on Sarvam. Without it, only the saved sampl
 
 | Step | Sarvam product | What it does here | The call |
 |---|---|---|---|
-| Read | **Document AI** | Turns a photo of an old print into paragraphs in reading order | [reader.ts:18](src/lib/reader.ts#L18) |
+| Read | **Document AI** | Turns a scan or photo of an old print into paragraphs in reading order | [reader.ts:18](src/lib/reader.ts#L18) |
 | Direct | **Token Factory** | Labels every piece with a speaker and one of 11 moods | [director.ts:47](src/lib/director.ts#L47) |
 | Cast | **Prism** | Ranks the voices for each new character. The best one nobody else has wins | [casting.ts:40](src/lib/casting.ts#L40) |
 | Perform | **Bulbul v4 Flash** | Speaks each line, with pace, pitch and loudness set by the mood | [voice.ts:25](src/lib/voice.ts#L25) |
@@ -121,7 +131,7 @@ npm run dev                     # http://localhost:3000
 
 Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press **Hear a scene**. The first page is a saved recording, so it plays even before you add a key. Everything else calls Sarvam live.
 
-`npm test` runs all 121 tests and needs no key.
+`npm test` runs all 134 tests and needs no key.
 
 <details>
 <summary><b>Optional settings</b></summary>
@@ -129,7 +139,7 @@ Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press **Hea
 | Variable | Meaning |
 |---|---|
 | `DIRECTOR_MODEL` | The model that labels speakers, writes questions and judges answers. Default `deepseekv4.1-flash-1017-interactive`. If it is down, `gemma4` and then `deepseekv4.1-flash-1214` take over |
-| `LIMIT_READ` | Photos one visitor may have read in ten minutes. Default 20 |
+| `LIMIT_READ` | Scanned pages and photos one visitor may have read in ten minutes. Default 20 |
 | `LIMIT_SPEAK` | Lines one visitor may have spoken in ten minutes. Default 400, about twelve pages |
 | `LIMIT_THINK` | Everything else in ten minutes: directing, translating, recaps, questions, answers. Default 100 |
 
@@ -141,7 +151,9 @@ Setting a limit to 0 turns it off.
 
 ```mermaid
 flowchart LR
-  photo["Photo of a page"] --> read["Read<br/>Document AI"] --> cut["Cut into pieces<br/>plain code"] --> direct["Direct<br/>Token Factory"] --> cast["Cast<br/>Prism"] --> perform["Perform<br/>Bulbul"]
+  photo["Scan or photo"] --> read["Read<br/>Document AI"] --> cut["Cut into pieces<br/>plain code"] --> direct["Direct<br/>Token Factory"] --> cast["Cast<br/>Prism"] --> perform["Perform<br/>Bulbul"]
+  text["EPUB, text or a free book"] --> cut
+  perform -->|"next page"| cut
   perform --> stop["You stop at a line"]
   stop --> ask["You ask them<br/>Saaras, Sarvam 105B, Bulbul"]
   stop --> quiz["They ask you<br/>Token Factory, Saaras, Sarvam 105B, Bulbul"]
@@ -152,7 +164,9 @@ Next.js and TypeScript. The API key stays on the server, and your books stay in 
 
 ## Limits
 
-- One page per photo. A sentence that runs over two pages is spoken as two lines.
+- A sentence that runs over two printed pages is spoken as two lines.
+- Every PDF is read by sight, page by page, because the letters stored inside Indian-language PDFs are often wrong. Copy-protected books can't be opened.
+- You choose where a book starts, but can't jump ahead later: the cast is built page by page.
 - Bengali, Gujarati and Malayalam have few voices of their own, so they borrow Hindi and English ones.
 - Translation can slip on words that are also names, and a vague answer is sometimes marked too kindly or too strictly.
 - Questions wait in the app, with a count in the sidebar. Nothing calls you back once it is closed.
@@ -163,7 +177,7 @@ Next.js and TypeScript. The API key stays on the server, and your books stay in 
 | Document | What is in it |
 |---|---|
 | [How it works](docs/HOW-IT-WORKS.md) | Architecture, each step, which file and test keep each promise, and the bugs that taught me something |
-| [Testing](docs/TESTING.md) | All 121 tests by file, what can go wrong, and the live checks |
+| [Testing](docs/TESTING.md) | All 134 tests by file, what can go wrong, and the live checks |
 | [API](docs/API.md) | The eight routes, their fields and errors |
 
 ## License
