@@ -46,3 +46,6 @@ scripts/.voice-samples/
 
 # local home page build
 /public/landing/
+
+# copied from pdfjs-dist before dev and build
+/public/pdfjs/
