@@ -1,13 +1,14 @@
 // "Previously on…": Sarvam 105B writes a short recap of the story so far, in the listener's language.
 
-import { chat } from "./sarvam";
+import { chatAny } from "./sarvam";
 import { LANGS, type Lang } from "./types";
 
-export const RECAP_MODEL = "sarvam-105b";
+/** In order: the second writes the recap when the first is down. */
+export const RECAP_MODELS = ["sarvam-105b", "gemma4"];
 
 export async function recap(storySoFar: string, lang: Lang, title: string): Promise<string> {
   const language = LANGS.find((l) => l.code === lang)?.name ?? "Hindi";
-  const text = await chat("recap", RECAP_MODEL, [
+  const { text } = await chatAny("recap", RECAP_MODELS, [
     {
       role: "system",
       content:
