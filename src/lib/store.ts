@@ -9,6 +9,9 @@ const CURRENT = "talkies:current:v1";
 const PLACES = "talkies:places:v1";
 const CHATS = "talkies:chats:v1";
 const CARDS = "talkies:cards:v1";
+const SPEED = "talkies:speed:v1";
+
+export const SPEEDS = [0.75, 1, 1.25, 1.5] as const;
 
 /** Where the listener stopped in each book, and the language they were listening in. */
 export type Places = Record<string, { pos: Pos; listen: Lang }>;
@@ -45,6 +48,9 @@ export const loadChats = () => read<Chats>(CHATS, {});
 export const saveChats = (c: Chats) => write(CHATS, c);
 export const loadCards = () => read<Cards>(CARDS, {});
 export const saveCards = (c: Cards) => write(CARDS, c);
+
+export const loadSpeed = () => SPEEDS.find((s) => s === read<number>(SPEED, 1)) ?? 1;
+export const saveSpeed = (s: number) => write(SPEED, s);
 
 export function loadCurrent(): string | null {
   return typeof window === "undefined" ? null : localStorage.getItem(CURRENT);
