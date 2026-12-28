@@ -8,7 +8,8 @@ import { clampPos, hasSpoken, heardText, langName, lineNo, lineText, NARRATOR, n
 import { pageAt, startAt, type Draft, type Fresh } from "./content";
 import { dropOrphans, loadContent, prepare, saveContent, savePhoto } from "./photos";
 import { answered, inReach, placeOf, split, spotOf, type Card, type Mark } from "./recall";
-import { loadBooks, loadCards, loadChats, loadCurrent, loadPlaces, loadSpeed, newId, saveBooks, saveCards, saveChats, saveCurrent, savePlaces, saveSpeed, type Cards, type Chats, type Turn } from "./store";
+import type { Note } from "./notes";
+import { loadBooks, loadCards, loadChats, loadCurrent, loadNotes, loadPlaces, loadSpeed, newId, saveBooks, saveCards, saveChats, saveCurrent, saveNotes, savePlaces, saveSpeed, type Cards, type Chats, type Notes, type Turn } from "./store";
 import type { Book, CastMember, Emotion, Lang, Page, Segment, Voice } from "./types";
 
 export const SAMPLE = "sample-ma";
@@ -39,6 +40,8 @@ type State = {
   recap: string | null;
   chats: Chats;
   cards: Cards;
+  notes: Notes;
+  noting: boolean; // a spoken note is being written down
   quizzing: "writing" | "marking" | null;
   verdict: Verdict | null;
   hint: Hint | null;
@@ -51,7 +54,7 @@ type State = {
 export const useStage = create<State>(() => ({
   ready: false, books: [], bookId: null, listen: "hi-IN", pos: { page: 0, seg: 0 }, playing: false, loading: false,
   clip: null, url: null, steps: null, asking: false, failure: null, recap: null, chats: {},
-  cards: {}, quizzing: null, verdict: null, hint: null, newHere: false, draft: null, turning: null, speed: 1,
+  cards: {}, notes: {}, noting: false, quizzing: null, verdict: null, hint: null, newHere: false, draft: null, turning: null, speed: 1,
 }));
 
 const get = useStage.getState;
@@ -115,6 +118,13 @@ function putCards(book: string, list: Card[]) {
   if (!saveCards(cards)) set({ failure: { text: "This device is out of storage, so these questions won't come back after a reload. Remove a book to make room." } });
 }
 
+function putNotes(book: string, list: Note[]) {
+  const notes = { ...get().notes, [book]: list };
+  if (!list.length) delete notes[book];
+  set({ notes });
+  if (!saveNotes(notes)) set({ failure: { text: "This device is out of storage, so this note won't come back after a reload. Remove a book to make room." } });
+}
+
 function remember() {
   const { bookId, pos, listen } = get();
   if (bookId) savePlaces({ ...loadPlaces(), [bookId]: { pos, listen } });
@@ -132,7 +142,7 @@ export async function boot() {
   if (sample && !books.some((b) => b.id === SAMPLE)) books.push(sample);
   const cur = loadCurrent();
   const pick = books.find((b) => b.id === cur) ?? books.find((b) => b.id === SAMPLE) ?? books[0];
-  set({ books, chats: loadChats(), cards: loadCards(), ready: true });
+  set({ books, chats: loadChats(), cards: loadCards(), notes: loadNotes(), ready: true });
   if (pick) openBook(pick.id);
   dropOrphans(saved.map((b) => b.id));
 }
@@ -328,19 +338,21 @@ export function renameBook(id: string, title: string) {
 
 /** Removes the book, or puts the sample back as it shipped. Returns an undo. */
 export function removeBook(id: string): () => void {
-  const { books, bookId, chats, cards } = get();
+  const { books, bookId, chats, cards, notes } = get();
   const next = id === SAMPLE && sample ? books.map((b) => (b.id === SAMPLE ? sample! : b)) : books.filter((b) => b.id !== id);
   const left = Object.fromEntries(Object.entries(chats).filter(([k]) => !k.startsWith(`${id}:`)));
   putBooks(next);
   set({ chats: left });
   saveChats(left);
   putCards(id, []);
+  putNotes(id, []);
   if (bookId === id && next[0]) openBook(next.some((b) => b.id === id) ? id : next[0].id);
   return () => {
     putBooks(books);
     set({ chats });
     saveChats(chats);
     putCards(id, cards[id] ?? []);
+    putNotes(id, notes[id] ?? []);
     if (bookId) openBook(bookId);
   };
 }
@@ -717,6 +729,39 @@ export async function ask(who: string, at: Pos, question: string | Blob): Promis
   } finally {
     set({ asking: false });
   }
+}
+
+/** Keep a thought beside the line the listener is at. Typed words are kept as they are. */
+export async function takeNote(said: string | Blob): Promise<boolean> {
+  const s = get();
+  const b = currentBook(s);
+  if (!b || s.noting) return false;
+  pause();
+  const at = spotOf(b, s.pos);
+  set({ noting: true, failure: null });
+  try {
+    let got: { text: string; heard?: string } = { text: String(said) };
+    if (typeof said !== "string") {
+      const form = new FormData();
+      form.append("audio", said, "note");
+      form.append("names", JSON.stringify(b.cast.filter((c) => hasSpoken(b, c.id, s.pos)).map((c) => c.name)));
+      got = await json<{ text: string; heard: string }>("/api/note", form);
+    }
+    putNotes(b.id, [...(get().notes[b.id] ?? []), { id: newId(), text: got.text, heard: got.heard, at, made: Date.now() }]);
+    return true;
+  } catch (e) {
+    report(e);
+    return false;
+  } finally {
+    set({ noting: false });
+  }
+}
+
+/** Returns an undo. */
+export function removeNote(book: string, id: string): () => void {
+  const gone = get().notes[book]?.find((n) => n.id === id);
+  putNotes(book, (get().notes[book] ?? []).filter((n) => n.id !== id));
+  return () => { if (gone) putNotes(book, [...(get().notes[book] ?? []), gone]); };
 }
 
 export function replay(who: string, t: Pick<Turn, "a" | "lang" | "emotion" | "voice">) {
