@@ -1,5 +1,6 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { openBook, startsNewBook, useStage } from "@/lib/stage";
+import { loadSpeed } from "@/lib/store";
 import { sample } from "./sample";
 
 test("a visitor's photo starts a new book when only the sample is open, changed or not", () => {
@@ -23,4 +24,13 @@ test("only a listener with no saved place is treated as new, and a saved place i
   openBook("sample-ma");
   expect(useStage.getState()).toMatchObject({ newHere: false, pos: { page: 0, seg: 2 } });
   expect(disk["talkies:places:v1"]).toBe(places);
+});
+
+test("a saved speed is kept, and one that is not offered falls back to normal", () => {
+  let saved = "1.25";
+  vi.stubGlobal("window", {});
+  vi.stubGlobal("localStorage", { getItem: () => saved });
+  expect(loadSpeed()).toBe(1.25);
+  saved = "40";
+  expect(loadSpeed()).toBe(1);
 });
