@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { direct, toSegments } from "@/lib/director";
+import { apart } from "@/lib/book";
 import { castVoices } from "@/lib/casting";
 import { splitPage } from "@/lib/split";
 import { fail } from "@/lib/http";
@@ -14,6 +15,7 @@ type Body = {
   cast: CastMember[];
   narrator?: { voice: string; confidence: number; pitch: number };
   previous?: string;
+  present?: string[]; // ids of the cast who may be on this page. Everyone, when left out
 };
 
 export async function POST(req: Request) {
@@ -29,18 +31,20 @@ export async function POST(req: Request) {
     const cast = Array.isArray(b.cast) ? b.cast : [];
     const pieces = splitPage(b.paragraphs.map((p) => String(p).slice(0, 4000))).slice(0, 160);
     const t0 = Date.now();
-    const d = await direct(pieces, cast, b.previous ?? "");
+    const { present } = b;
+    const offered = Array.isArray(present) ? cast.filter((c) => present.includes(c.id)) : cast;
+    const d = await direct(pieces, offered, b.previous ?? "");
     const tDirect = Date.now() - t0;
-    const segments = toSegments(pieces, d.labels);
+    const { newCast: newcomers, segments } = apart(d.newCast, toSegments(pieces, d.labels), cast.map((c) => c.id));
 
     const { narrator, picks } = await castVoices({
       lang: b.lang,
       storyOpening: b.paragraphs.join(" "),
       narrator: b.narrator,
       existing: cast,
-      newcomers: d.newCast,
+      newcomers,
     });
-    const newCast: CastMember[] = d.newCast.map((c) => ({ ...c, voices: { [b.lang]: picks[c.id] } }));
+    const newCast: CastMember[] = newcomers.map((c) => ({ ...c, voices: { [b.lang]: picks[c.id] } }));
     return NextResponse.json({
       segments,
       pieces: pieces.length,

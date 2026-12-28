@@ -7,7 +7,7 @@ A `429` with step `limit` means this visitor has used their share for now; `Retr
 | Route | Body | Returns | Sarvam |
 |---|---|---|---|
 | `/api/read` | multipart: `file` (JPEG/PNG photo or one-page PDF, up to 8 MB), optional `language` | `{ paragraphs, lang }` | Document AI, text-lid |
-| `/api/direct` | JSON: page text, cast so far, language | spoken lines with speaker and emotion, new cast with voices | Token Factory model, Prism |
+| `/api/direct` | JSON: page text, cast so far, language, optional `present` (ids of the cast who may be on this page) | spoken lines with speaker and emotion, new cast with voices | Token Factory model, Prism |
 | `/api/speak` | JSON: `{ text, voice, lang, emotion, pitch? }` | `audio/mpeg` | Bulbul v4 Flash |
 | `/api/translate` | JSON: `{ texts, from, to, cast, opening }` | `{ texts, narrator, picks }` | Mayura, Prism |
 | `/api/recap` | JSON: `{ story, lang, title }` | `{ text }` | Sarvam 105B |
