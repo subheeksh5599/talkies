@@ -2,15 +2,15 @@
 
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-import { BookUp, Camera, LoaderCircle, Search } from "lucide-react";
+import { BookUp, Camera, LoaderCircle, Play, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { toast } from "@/components/ui/toast";
-import { clampPos, langName, pageNo, pageTotal, tag } from "@/lib/book";
+import { clampPos, langName, pageNo, pageTotal, progress, tag } from "@/lib/book";
 import { fromLibrary, openFiles, pasted, type Draft } from "@/lib/content";
 import { leaf, parent, searchBooks, type Found } from "@/lib/find";
-import { offer, openBook, removeBook, renameBook, SAMPLE, unlock, useStage } from "@/lib/stage";
+import { offer, openBook, playAt, removeBook, renameBook, SAMPLE, unlock, useStage } from "@/lib/stage";
 import { STARTERS } from "@/lib/starters";
 import { loadPlaces } from "@/lib/store";
 import { LANGS, type Book, type Lang } from "@/lib/types";
@@ -41,6 +41,7 @@ function Owned({ book, onOpen }: { book: Book; onOpen: () => void }) {
   const at = book.id === bookId ? pos : clampPos(book, loadPlaces()[book.id]?.pos);
   const sample = book.id === SAMPLE;
   const total = pageTotal(book);
+  const done = progress(book, at);
   return (
     <li className="min-w-0">
       <button className="block w-full rounded-md transition-transform hover:-translate-y-0.5 disabled:opacity-60" disabled={!!steps} onClick={onOpen} aria-label={`Open ${book.title}`}>
@@ -48,7 +49,8 @@ function Owned({ book, onOpen }: { book: Book; onOpen: () => void }) {
       </button>
       {draft === null ? (
         <>
-          <p className="mt-3 text-sm text-muted-foreground">Page {pageNo(book, at.page)}{total ? ` of ${total}` : ""}</p>
+          {done !== null && <span className="mt-3 block h-1 overflow-hidden rounded-full bg-border" aria-hidden="true"><span className="block h-full bg-signal" style={{ width: `${done * 100}%` }} /></span>}
+          <p className="mt-2 text-sm text-muted-foreground">Page {pageNo(book, at.page)}{total ? ` of ${total}` : ""}</p>
           <div className="-ml-2.5 flex flex-wrap">
             <Button variant="ghost" size="sm" className="max-md:h-11" onClick={() => setDraft(book.title)} aria-label={`Rename ${book.title}`}>Rename</Button>
             {(!sample || book.touched) && (
@@ -70,7 +72,7 @@ function Owned({ book, onOpen }: { book: Book; onOpen: () => void }) {
 }
 
 export default function Shelf() {
-  const { ready, books, bookId, steps } = useStage();
+  const { ready, books, bookId, steps, pos, newHere } = useStage();
   const router = useRouter();
   const [lang, setLang] = useState<Lang>("hi-IN");
   const [query, setQuery] = useState("");
@@ -103,10 +105,24 @@ export default function Shelf() {
     if (list.length) open("files", () => openFiles(list));
   };
   const off = !!busy || !!steps;
+  const current = newHere ? undefined : books.find((b) => b.id === bookId);
   const mine = books.some((b) => b.id !== SAMPLE);
 
   return (
     <PageBody>
+      {current && (
+        <>
+          <Section aria-labelledby="continue" className="flex flex-wrap items-center justify-between gap-4 bg-live">
+            <div className="min-w-0">
+              <h2 id="continue" className="text-sm font-medium">Carry on where you stopped</h2>
+              <p className="mt-1 font-script text-xl font-semibold text-heading" lang={tag(current.lang)}>{current.title}</p>
+              <p className="text-sm text-muted-foreground">Page {pageNo(current, pos.page)}{pageTotal(current) ? ` of ${pageTotal(current)}` : ""}, line {pos.seg + 1}</p>
+            </div>
+            <Button disabled={off} onClick={() => { unlock(); playAt(pos); router.push("/dashboard"); }}><Play className="fill-current" />Continue</Button>
+          </Section>
+          <Rule />
+        </>
+      )}
       <div className="grid lg:grid-cols-2 lg:divide-x">
         <Section aria-labelledby="own">
           <h2 id="own" className="title text-3xl">Add your own book</h2>
