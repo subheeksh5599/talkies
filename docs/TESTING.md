@@ -9,8 +9,8 @@ After `npm install`, this runs without a key:
 ```
 $ npm test
  RUN  v5.1.2 /Users/subheeksh/talkies
- Test Files  19 passed (19)
-      Tests  139 passed (139)
+ Test Files  20 passed (20)
+      Tests  146 passed (146)
    Start at  12:48:43
    Duration  206ms (tests 42%, import 37%, transform 14%, worker 7%)
 ```
@@ -74,6 +74,7 @@ At line 9 nobody has mentioned an illness, so nobody can ask about it. The quest
 | `tests/book.test.ts` | 17 | Lines, positions, skipping ahead, recasting, what is sent with a question |
 | `tests/recall.test.ts` | 12 | When a question comes back, and who may see it |
 | `tests/limit.test.ts` | 7 | How much one visitor may use |
+| `tests/notes.test.ts` | 7 | Spoken and typed notes, silence, undo, and their order |
 | `tests/remember.test.ts` | 7 | Hints, second tries, and questions leaving with their book |
 | `tests/ear.test.ts` | 6 | Recordings from real browsers |
 | `tests/split.test.ts` | 8 | Cutting a page without changing it, and keeping quotations whole |
@@ -88,7 +89,7 @@ At line 9 nobody has mentioned an illness, so nobody can ask about it. The quest
 | `tests/backup.test.ts` | 6 | Moving to a backup model when one is down |
 | `tests/stage.test.ts` | 3 | First visits, reading speed, and where a new photo goes |
 | `tests/waveform.test.ts` | 2 | Loudness bars |
-| **Total** | **139** | |
+| **Total** | **146** | |
 
 Tests that would call Sarvam replace the network with a stand-in, so they check Talkies' rules and not Sarvam's answers. The live checks are `scripts/no_spoilers.mjs` and `scripts/remember.mjs`.
 
@@ -102,6 +103,7 @@ Tests that would call Sarvam replace the network with a stand-in, so they check 
 | Listening in 10 Indian languages and English | Working | `src/app/api/translate/route.ts` |
 | Recap | Working | `src/lib/recap.ts` |
 | Remember: questions, spoken answers, a second try, return dates | Working | `src/lib/quiz.ts`, `tests/remember.test.ts` |
+| Spoken notes, written up and kept by line | Working | `src/lib/dictate.ts`, `tests/notes.test.ts` |
 | Usage limit on every paid route | Working, best effort | `src/lib/limit.ts`, `tests/limit.test.ts` |
 | Hand-picked voices, with undo | Working | `src/components/dash/cast.tsx`, `tests/book.test.ts` |
 | Sample page 1 | A saved performance | `public/sample/ma/`, recorded 25 Dec 2026; page 2 runs live |

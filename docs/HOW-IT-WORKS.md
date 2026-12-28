@@ -198,6 +198,7 @@ The one it got wrong was a right answer marked partly right. Judging takes about
 | Perform | Read the script with speaker and mood beside every line. Click a line to play from it, show the photo next to it, or hear a recap. On a first visit, **Hear a scene** starts where the characters start talking |
 | Ask a character | Drag the slider to where the story stops, then type or speak |
 | Remember | Answer the questions the people in the book ask you, out loud or typed. See what you remembered and when each question comes back |
+| Notes | Say or type a thought at the line you stopped at. Play from that line again, see your exact words, or copy every note |
 | Cast | See every role, its voice, pitch and line count. Hear a role or give it another voice |
 | Voices | Search the 220 voices and try any of them on the line you stopped on |
 | Library | Add a PDF, EPUB, text or photos, search for a free book, or start a classic. Open, rename and remove your books |
@@ -232,6 +233,8 @@ src/lib/content.ts      opens a PDF, EPUB, text file or photos, and gives the ne
 src/lib/find.ts         search and chapters from Wikisource
 src/lib/markup.ts       running text of a web page or EPUB chapter
 src/lib/pages.ts        a whole text into pages, never changing a word
+src/lib/dictate.ts      a spoken thought to a finished sentence
+src/lib/notes.ts        notes in the order of the story
 src/lib/session.ts      lock-screen and headphone buttons
 src/lib/starters.ts     the classics on the library page
 src/lib/reader.ts       photo to paragraphs, language ID, translation
@@ -247,7 +250,7 @@ src/lib/recall.ts       when a question comes back, and who may see it
 src/lib/limit.ts        how much one visitor may use
 src/lib/book.ts         rules for lines, positions and voices
 src/lib/stage.ts        playback, asking, remembering, casting and saving
-src/app/api/            the eight routes
+src/app/api/            the nine routes
 src/app/(home)/         the home page
 src/app/dashboard/      the six pages
 src/app/player/         the first player
@@ -256,5 +259,5 @@ src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools, the painted sky and the two live checks
-tests/                  139 tests
+tests/                  146 tests
 ```

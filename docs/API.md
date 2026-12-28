@@ -1,6 +1,6 @@
 # API
 
-All routes are `POST` on the same origin. Errors are JSON `{ "error": "...", "step": "..." }`, where `step` names the stage that failed (`input`, `read`, `language`, `director`, `casting`, `voice`, `translate`, `hearing`, `character`, `recap`, `quiz`, `marking`, `limit`, `config`, `server`). A `402` means the Sarvam account is out of credits.
+All routes are `POST` on the same origin. Errors are JSON `{ "error": "...", "step": "..." }`, where `step` names the stage that failed (`input`, `read`, `language`, `director`, `casting`, `voice`, `translate`, `hearing`, `dictating`, `character`, `recap`, `quiz`, `marking`, `limit`, `config`, `server`). A `402` means the Sarvam account is out of credits.
 
 A `429` with step `limit` means this visitor has used their share for now; `Retry-After` says how many seconds to wait. The limits are `LIMIT_READ` for `/api/read`, `LIMIT_SPEAK` for `/api/speak` and `LIMIT_THINK` for the rest, each per ten minutes and per server. A `429` with any other step means Sarvam itself is busy.
 
@@ -13,6 +13,7 @@ A `429` with step `limit` means this visitor has used their share for now; `Retr
 | `/api/recap` | JSON: `{ story, lang, title }` | `{ text }` | Sarvam 105B |
 | `/api/ask` | multipart, below | answer JSON, below | Saaras v4, Sarvam 105B, Bulbul v4 Flash |
 | `/api/quiz` | JSON, below | questions, below | Token Factory model |
+| `/api/note` | multipart: `audio` (up to 30 s), optional `names` (JSON list of the characters met so far) | `{ text, heard, ms }`: the finished note, and the exact words. `422` if there is no sentence in it | Dictate |
 | `/api/mark` | multipart, below | mark and reply, below | Saaras v4, Token Factory model, Sarvam 105B, Bulbul v4 Flash |
 
 ## `/api/ask`
