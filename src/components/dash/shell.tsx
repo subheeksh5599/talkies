@@ -17,6 +17,7 @@ import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { langName, pageTotal } from "@/lib/book";
 import { openFiles } from "@/lib/content";
+import { followMediaKeys } from "@/lib/session";
 import { waiting } from "@/lib/recall";
 import { addPage, boot, clearFailure, currentBook, listenIn, offer, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
@@ -162,7 +163,7 @@ async function drop(files: File[]) {
 export default function Shell({ children }: { children: React.ReactNode }) {
   const [over, setOver] = useState(false);
   const book = useBook();
-  useEffect(() => { boot(); }, []);
+  useEffect(() => { boot(); return followMediaKeys(); }, []);
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
