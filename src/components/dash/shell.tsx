@@ -6,7 +6,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowLeft, AudioLines, BookmarkCheck, BookOpen, BookPlus, Check, LibraryBig, LoaderCircle, MessageCircle, UsersRound, X } from "lucide-react";
+import { ArrowLeft, AudioLines, BookmarkCheck, BookOpen, BookPlus, Check, LibraryBig, LoaderCircle, MessageCircle, NotebookPen, UsersRound, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import {
@@ -31,6 +31,7 @@ const NAV = [
   { href: "/dashboard", label: "Perform", icon: BookOpen },
   { href: "/dashboard/ask", label: "Ask a character", icon: MessageCircle },
   { href: "/dashboard/remember", label: "Remember", icon: BookmarkCheck },
+  { href: "/dashboard/notes", label: "Notes", icon: NotebookPen },
   { href: "/dashboard/cast", label: "Cast", icon: UsersRound },
   { href: "/dashboard/voices", label: "Voices", icon: AudioLines },
 ];
