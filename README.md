@@ -123,7 +123,7 @@ Two details that took real work:
 | Do characters stay inside the story? | 30 of 30 live runs in English, Hindi and Tamil: unknown at line 9, known at line 32 |
 | Is a free-form answer marked fairly? | 57 of 58 marks correct in English, Hindi and Tamil |
 | How fast does a character answer? | 1.3 s from spoken question to spoken reply |
-| How fast is a spoken note written? | Under 1 s, in English and Hindi |
+| How fast is a spoken note written? | Under 1 s on my machine, 2 to 3 s on the live site |
 
 These are my own runs, on one page and with a local server. I wrote the test answers myself and tuned the prompts along the way. The method is in [How it works](docs/HOW-IT-WORKS.md#what-was-measured).
 
