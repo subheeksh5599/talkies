@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight, Image as ImageIcon, ImagePlus, LoaderCircle, MessageCircle, Play, RotateCcw, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Image as ImageIcon, ImagePlus, LoaderCircle, MessageCircle, NotebookPen, Play, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -164,8 +164,11 @@ export default function Perform() {
                   </span>
                   <span lang={tag(listen)} className={cn("col-start-2 max-w-3xl font-script text-lg leading-loose sm:col-start-auto sm:px-6 sm:py-2.5", narr && "text-foreground/80")}>{lineText(book, page, i, listen)}</span>
                 </button>
-                {on && first && (
-                  <Link href="/dashboard/ask" onClick={() => (early ? goTo(first) : pause())} className="mr-4 mb-3 ml-14 inline-flex items-center gap-2 text-sm font-medium text-link underline-offset-4 hover:underline max-md:min-h-11 sm:ml-[14.5rem]"><MessageCircle className="size-4 shrink-0" />{early ? `Ask ${nameOf(book, segAt(book, first)!.speaker)}, who first speaks at line ${lineNo(book, first)}` : "Stop here and ask someone"}</Link>
+                {on && (
+                  <div className="mr-4 mb-3 ml-14 flex flex-wrap gap-x-6 gap-y-1 sm:ml-[14.5rem]">
+                    {first && <Link href="/dashboard/ask" onClick={() => (early ? goTo(first) : pause())} className="inline-flex items-center gap-2 text-sm font-medium text-link underline-offset-4 hover:underline max-md:min-h-11"><MessageCircle className="size-4 shrink-0" />{early ? `Ask ${nameOf(book, segAt(book, first)!.speaker)}, who first speaks at line ${lineNo(book, first)}` : "Stop here and ask someone"}</Link>}
+                    <Link href="/dashboard/notes" onClick={pause} className="inline-flex items-center gap-2 text-sm font-medium text-link underline-offset-4 hover:underline max-md:min-h-11"><NotebookPen className="size-4 shrink-0" />Note a thought here</Link>
+                  </div>
                 )}
               </div>
             );
