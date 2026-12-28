@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { canRecap, clampPos, firstSpoken, hasSpoken, heardText, lineNo, linesOf, pageNo, pageTotal, posOf, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
+import { apart, canJump, canRecap, clampPos, firstSpoken, hasSpoken, heardText, lineNo, linesOf, pageNo, pageTotal, posOf, present, progress, recast, slim, step, totalLines, voiceOf } from "@/lib/book";
 import { sample, twoPages } from "./sample";
 
 test("line numbers and positions convert both ways across pages", () => {
@@ -89,4 +89,36 @@ test("pages keep their number in the whole book when the listener starts further
   expect(pageTotal({ ...b, rest: { next: 42, total: 318 } })).toBe(318);
   expect(pageTotal({ ...b, rest: { next: 42 } })).toBeUndefined();
   expect([pageNo(sample(), 0), pageTotal(sample())]).toEqual([1, 1]);
+});
+
+test("a whole book can go forwards to any page it has, never back or past the end", () => {
+  const b = { ...sample(), rest: { next: 40, total: 318 } };
+  expect([41, 200, 318].every((n) => canJump(b, n))).toBe(true);
+  expect([0, 40, 319, 41.5, NaN].some((n) => canJump(b, n))).toBe(false);
+  expect(canJump({ ...b, rest: { next: 40 } }, 41)).toBe(false);
+  expect(canJump(sample(), 2)).toBe(false);
+});
+
+test("progress counts from the first page of the book, and is unknown while its length is", () => {
+  const b = { ...sample(), pages: [{ ...sample().pages[0], no: 50 }], rest: { next: 50, total: 100 } };
+  expect(progress(b, { page: 0, seg: 31 })).toBe(0.5);
+  expect(progress(sample(), { page: 0, seg: 31 })).toBe(1);
+  expect(progress({ ...b, rest: { next: 50 } }, { page: 0, seg: 0 })).toBeNull();
+});
+
+test("after a skip, only people named on the new page or heard since are offered as its speakers", () => {
+  const b = sample();
+  expect(present(b, "", false)).toBeUndefined();
+  expect(present(b, "कोई नहीं", true)).toEqual([]);
+  expect(present(b, `${b.cast[0].name} ने कहा`, true)).toEqual([b.cast[0].id]);
+  const one = b.cast[1].id;
+  const later = { ...b, pages: [b.pages[0], { ...b.pages[0], id: "x", skipped: true, segments: [{ speaker: one, emotion: "calm" as const, text: "।" }] }] };
+  expect(present(later, "", false)).toEqual([one]);
+});
+
+test("a newcomer with the id of someone already cast becomes a person of their own", () => {
+  const said = (speaker: string) => ({ speaker, emotion: "calm" as const, text: "x" });
+  const r = apart([{ id: "boy" }, { id: "girl" }], [said("boy"), said("girl"), said("narrator")], ["boy", "boy_2"]);
+  expect(r.newCast.map((c) => c.id)).toEqual(["boy_3", "girl"]);
+  expect(r.segments.map((s) => s.speaker)).toEqual(["boy_3", "girl", "narrator"]);
 });

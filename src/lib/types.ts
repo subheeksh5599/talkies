@@ -44,6 +44,7 @@ export type Page = {
   text: string; // OCR text, paragraphs joined with blank lines
   chapter?: string;
   no?: number; // its place in the whole book, when the listener did not begin at the first page
+  skipped?: boolean; // the listener passed over the pages before this one
   segments: Segment[];
   translated?: Partial<Record<Lang, string[]>>; // segment texts per listening language
   addedAt: number;
@@ -63,6 +64,6 @@ export type Book = {
   source?: string;
   recorded?: { at: string; director: string };
   touched?: boolean; // the sample book, once the listener has changed it
-  rest?: { next: number; total?: number }; // pages of a whole book still to be performed; the pages themselves are kept in IndexedDB
+  rest?: { next: number; total?: number; skipped?: boolean }; // pages of a whole book still to be performed; the pages themselves are kept in IndexedDB
   nextImage?: string; // sample book: the following page, performed live on request
 };

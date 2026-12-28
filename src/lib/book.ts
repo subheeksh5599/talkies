@@ -21,6 +21,41 @@ export const pageNo = (b: Book, i: number) => b.pages[i]?.no ?? i + 1;
 /** Pages in the whole book. Unknown while chapters are still to be fetched. */
 export const pageTotal = (b: Book) => (b.rest ? b.rest.total : pageNo(b, b.pages.length - 1));
 
+/** Can a whole book go straight to this page? Only forwards: the pages it passes over stay unheard. */
+export const canJump = (b: Book, no: number) => !!b.rest?.total && Number.isInteger(no) && no > b.rest.next && no <= b.rest.total;
+
+/**
+ * After a skip the story may have moved on to other people, or be another story altogether. Only those heard
+ * since then, or named on the new page, are offered as its speakers. Undefined when nothing was skipped.
+ */
+export function present(b: Book, text: string, skipped: boolean): string[] | undefined {
+  const from = skipped ? b.pages.length : b.pages.findLastIndex((p) => p.skipped);
+  if (from < 0) return undefined;
+  const heard = new Set(b.pages.slice(from).flatMap((p) => p.segments.map((s) => s.speaker)));
+  return b.cast.filter((c) => heard.has(c.id) || text.includes(c.name)).map((c) => c.id);
+}
+
+/** A newcomer who shares an id with someone already cast is a different person, so gets an id of their own. */
+export function apart<T extends { id: string }>(newCast: T[], segments: Segment[], known: string[]): { newCast: T[]; segments: Segment[] } {
+  const used = new Set([...known, ...newCast.map((c) => c.id)]);
+  const ids = new Map<string, string>();
+  for (const { id } of newCast) {
+    if (!known.includes(id)) continue;
+    let n = 2;
+    while (used.has(`${id}_${n}`)) n++;
+    used.add(`${id}_${n}`);
+    ids.set(id, `${id}_${n}`);
+  }
+  return { newCast: newCast.map((c) => ({ ...c, id: ids.get(c.id) ?? c.id })), segments: segments.map((s) => ({ ...s, speaker: ids.get(s.speaker) ?? s.speaker })) };
+}
+
+/** How much of the book is behind the listener, from 0 to 1. Unknown while its length is. */
+export function progress(b: Book, at: Pos): number | null {
+  const total = pageTotal(b);
+  const lines = b.pages[at.page]?.segments.length;
+  return total && lines ? Math.min(1, (pageNo(b, at.page) - 1 + (at.seg + 1) / lines) / total) : null;
+}
+
 /** Position to a line number counted from 1 across the whole book. */
 export const lineNo = (b: Book, p: Pos) => b.pages.slice(0, p.page).reduce((n, x) => n + x.segments.length, 0) + p.seg + 1;
 
