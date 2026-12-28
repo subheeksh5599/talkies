@@ -104,7 +104,8 @@ export async function pdfPage(file: Blob, index: number, side = 2000): Promise<B
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(viewport.width);
   canvas.height = Math.round(viewport.height);
-  await page.render({ canvas, viewport }).promise;
+  // drawn as for print: the usual way waits for the screen to refresh, which never happens in a hidden tab
+  await page.render({ canvas, viewport, intent: "print" }).promise;
   const out = await new Promise<Blob | null>((ok) => canvas.toBlob(ok, "image/jpeg", 0.88));
   page.cleanup();
   if (!out) throw new Error("Couldn't open that page of the PDF.");
