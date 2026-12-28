@@ -7,7 +7,7 @@
 **[Open the live app](https://talkies-ten.vercel.app)** · **[Watch the demo](https://youtu.be/T20PtM94ESo)** · **[Try it in two minutes](#try-it-in-two-minutes)** · **[How Sarvam is used](#where-sarvam-does-the-work)** · **[Run it](#run-it-yourself)** · **[How it works](docs/HOW-IT-WORKS.md)**
 
 [![CI](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/subheeksh5599/talkies/actions/workflows/ci.yml)
-[![Tests](https://img.shields.io/badge/tests-134%20passing-2ecc71)](docs/TESTING.md)
+[![Tests](https://img.shields.io/badge/tests-139%20passing-2ecc71)](docs/TESTING.md)
 ![Sarvam products](https://img.shields.io/badge/Sarvam%20products-7-1f6feb)
 ![Languages](https://img.shields.io/badge/languages-10%20Indian%20%2B%20English-1f6feb)
 [![License: MIT](https://img.shields.io/badge/license-MIT-yellow)](LICENSE)
@@ -44,6 +44,7 @@ At line 9 nobody has told her. By line 32 Aditya has.
 - **Your own:** a PDF of any length, scanned or not, an EPUB, a text file, pasted text, or a stack of photos.
 - **Free ones:** search Wikisource, a library of public-domain and freely licensed books, in all 11 languages. Twelve classics are one press away, from *ईदगाह* and *কাবুলিওয়ালা* to *பொன்னியின் செல்வன்*.
 - **It keeps going.** While you hear one page, the next is read, directed and cast, so the story runs on across pages and chapters. Everyone keeps their voice.
+- **It fits how you listen.** Carry on where you stopped, skip ahead to a page, or change the speed. On browsers that support it, headphone and lock-screen buttons work too.
 
 I tested it with a 318-page scan of Premchand's *Mansarovar*. Started at page 40, it was speaking in 14 seconds on the live site and 8 on my own machine, and page 41 was ready before page 40 ended.
 
@@ -131,7 +132,7 @@ npm run dev                     # http://localhost:3000
 
 Open [localhost:3000/dashboard](http://localhost:3000/dashboard) and press **Hear a scene**. The first page is a saved recording, so it plays even before you add a key. Everything else calls Sarvam live.
 
-`npm test` runs all 134 tests and needs no key.
+`npm test` runs all 139 tests and needs no key.
 
 <details>
 <summary><b>Optional settings</b></summary>
@@ -166,7 +167,7 @@ Next.js and TypeScript. The API key stays on the server, and your books stay in 
 
 - A sentence that runs over two printed pages is spoken as two lines.
 - Every PDF is read by sight, page by page, because the letters stored inside Indian-language PDFs are often wrong. Copy-protected books can't be opened.
-- You choose where a book starts, but can't jump ahead later: the cast is built page by page.
+- You can skip ahead when the length of a book is known, but the pages passed over are left out. Land in the middle of a conversation, and the narrator reads lines whose speaker isn't clear yet.
 - Bengali, Gujarati and Malayalam have few voices of their own, so they borrow Hindi and English ones.
 - Translation can slip on words that are also names, and a vague answer is sometimes marked too kindly or too strictly.
 - Questions wait in the app, with a count in the sidebar. Nothing calls you back once it is closed.
@@ -177,7 +178,7 @@ Next.js and TypeScript. The API key stays on the server, and your books stay in 
 | Document | What is in it |
 |---|---|
 | [How it works](docs/HOW-IT-WORKS.md) | Architecture, each step, which file and test keep each promise, and the bugs that taught me something |
-| [Testing](docs/TESTING.md) | All 134 tests by file, what can go wrong, and the live checks |
+| [Testing](docs/TESTING.md) | All 139 tests by file, what can go wrong, and the live checks |
 | [API](docs/API.md) | The eight routes, their fields and errors |
 
 ## License

@@ -232,6 +232,7 @@ src/lib/content.ts      opens a PDF, EPUB, text file or photos, and gives the ne
 src/lib/find.ts         search and chapters from Wikisource
 src/lib/markup.ts       running text of a web page or EPUB chapter
 src/lib/pages.ts        a whole text into pages, never changing a word
+src/lib/session.ts      lock-screen and headphone buttons
 src/lib/starters.ts     the classics on the library page
 src/lib/reader.ts       photo to paragraphs, language ID, translation
 src/lib/split.ts        page to pieces, never changing a word
@@ -255,5 +256,5 @@ src/components/dash/    dashboard components
 src/fonts/pretendard/   the dashboard's typeface and its licence
 public/sample/ma/       the sample book and its recordings
 scripts/                voice catalog tools, the painted sky and the two live checks
-tests/                  134 tests
+tests/                  139 tests
 ```
