@@ -4,11 +4,12 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Image as ImageIcon, ImagePlus, LoaderCircle, MessageCircle, Play, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { toast } from "@/components/ui/toast";
 import { canRecap, firstSpoken, heardText, lineNo, lineText, MOOD, nameOf, NARRATOR, pageNo, pageTotal, segAt, tag } from "@/lib/book";
 import { loadPhoto } from "@/lib/photos";
-import { closeRecap, goTo, nextPage, pause, playAt, playRecap, removePage, unlock, useStage } from "@/lib/stage";
+import { closeRecap, goTo, jumpTo, nextPage, pause, playAt, playRecap, removePage, unlock, useStage } from "@/lib/stage";
 import { cn } from "@/lib/utils";
 import type { Page } from "@/lib/types";
 import AddPage from "./add-page";
@@ -30,6 +31,17 @@ function usePhoto(page?: Page) {
     return () => { live = false; if (url) URL.revokeObjectURL(url); };
   }, [id, fixed]);
   return fixed ?? (got?.id === id ? got?.url : undefined);
+}
+
+/** Skip to a later page of a whole book. */
+function GoTo({ from, total, disabled }: { from: number; total: number; disabled: boolean }) {
+  const [no, setNo] = useState("");
+  return (
+    <form className="flex items-center gap-2" onSubmit={(e) => { e.preventDefault(); jumpTo(Number(no)); setNo(""); }}>
+      <Input type="number" inputMode="numeric" className="w-28" aria-label={`Skip ahead to page, ${from} to ${total}`} placeholder="Skip to" min={from} max={total} required value={no} disabled={disabled} onChange={(e) => setNo(e.target.value)} />
+      <Button type="submit" variant="outline" disabled={disabled || !no}>Go</Button>
+    </form>
+  );
 }
 
 export default function Perform() {
@@ -116,6 +128,7 @@ export default function Perform() {
               {pageTotal(book) && <span className="text-muted-foreground">of {pageTotal(book)}</span>}
             </label>
             <Button variant="ghost" size="icon" aria-label="Next page" disabled={!!steps || waiting || (last && !book.rest)} onClick={() => turnTo(pos.page + 1)}>{waiting ? <LoaderCircle className="animate-spin" /> : <ChevronRight />}</Button>
+            {book.rest?.total && book.rest.next + 1 < book.rest.total && <GoTo key={book.id} from={book.rest.next + 1} total={book.rest.total} disabled={!!steps || waiting || turning === book.id} />}
             {page.chapter && <span className="min-w-0 truncate font-script font-medium" lang={tag(book.lang)}>{page.chapter}</span>}
             <span role="status" className="text-muted-foreground">{turning === book.id ? "Getting the next page ready" : ""}</span>
             {book.pages.length > 1 && (
