@@ -3,12 +3,14 @@
 import { LoaderCircle, Pause, Play, SkipBack, SkipForward } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { lineNo, lineText, MOOD, nameOf, persona, segAt, step, tag, totalLines, voiceOf } from "@/lib/book";
-import { skip, toggle, useStage } from "@/lib/stage";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
+import { setSpeed, skip, toggle, useStage } from "@/lib/stage";
+import { SPEEDS } from "@/lib/store";
 import { Tile, useBook, Wave } from "./bits";
 
 export default function PlayerBar() {
   const book = useBook();
-  const { pos, listen, clip, playing, loading, steps } = useStage();
+  const { pos, listen, clip, playing, loading, steps, speed } = useStage();
   const seg = book && segAt(book, pos);
   if (!book || !seg) return null;
   const who = clip?.speaker ?? seg.speaker;
@@ -34,11 +36,14 @@ export default function PlayerBar() {
           <Button size="icon-lg" className="size-11 rounded-full" onClick={toggle} disabled={!!steps} aria-label={playing ? "Pause" : "Play"}>
             {loading ? <LoaderCircle className="animate-spin" /> : playing ? <Pause className="fill-current" /> : <Play className="translate-x-px fill-current" />}
           </Button>
-          <Button variant="ghost" size="icon-lg" onClick={() => skip(1)} disabled={!!steps || !step(book, pos, 1)} aria-label="Next line"><SkipForward /></Button>
+          <Button variant="ghost" size="icon-lg" onClick={() => skip(1)} disabled={!!steps || (!step(book, pos, 1) && !book.rest)} aria-label="Next line"><SkipForward /></Button>
         </div>
         <div className="col-span-2 flex min-w-0 items-center gap-4 lg:col-span-1">
           <Wave className="flex-1" />
           <span className="num shrink-0 text-xs text-muted-foreground">Line {lineNo(book, pos)} of {totalLines(book)}</span>
+          <NativeSelect aria-label="Speed" value={speed} onChange={(e) => setSpeed(Number(e.target.value))}>
+            {SPEEDS.map((s) => <NativeSelectOption key={s} value={s}>{s}×</NativeSelectOption>)}
+          </NativeSelect>
         </div>
       </div>
     </section>
