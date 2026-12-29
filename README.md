@@ -55,7 +55,7 @@ At line 9 nobody has told her. By line 32 Aditya has.
 - **Your own:** a PDF of any length, scanned or not, an EPUB, a text file, pasted text, or a stack of photos.
 - **Free ones:** search Wikisource, a library of public-domain and freely licensed books, in all 11 languages. Twelve classics are one press away, from *ईदगाह* and *কাবুলিওয়ালা* to *பொன்னியின் செல்வன்*.
 - **It keeps going.** While you hear one page, the next is read, directed and cast, so the story runs on across pages and chapters. Everyone keeps their voice.
-- **It fits how you listen.** Carry on where you stopped, skip ahead to a page, or change the speed. On browsers that support it, headphone and lock-screen buttons work too.
+- **It fits how you listen.** Carry on where you stopped, skip ahead to a page, or change the speed. On a keyboard, space plays and the arrow keys move a line. On browsers that support it, headphone and lock-screen buttons work too.
 
 I tested it with a 318-page scan of Premchand's *Mansarovar*. Started at page 40, it was speaking in 14 seconds on the live site and 8 on my own machine, and page 41 was ready before page 40 ended.
 
