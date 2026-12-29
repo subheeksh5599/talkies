@@ -19,7 +19,7 @@ import { langName, pageTotal } from "@/lib/book";
 import { openFiles } from "@/lib/content";
 import { followMediaKeys } from "@/lib/session";
 import { waiting } from "@/lib/recall";
-import { addPage, boot, clearFailure, currentBook, listenIn, offer, openBook, startsNewBook, toggle, useStage } from "@/lib/stage";
+import { addPage, boot, clearFailure, currentBook, listenIn, offer, openBook, skip, startsNewBook, toggle, useStage } from "@/lib/stage";
 import { LANGS, type Lang } from "@/lib/types";
 import { Corners, Mark, useBook } from "./bits";
 import { useNow } from "./clock";
@@ -168,9 +168,14 @@ export default function Shell({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (e.code !== "Space" || e.metaKey || e.ctrlKey || e.altKey || t.closest("input, textarea, select, button, a, [role=dialog], [role=menu]")) return;
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey || t.closest("input, textarea, select, [role=dialog], [role=menu], [role=radiogroup]")) return;
+      const by = e.code === "ArrowRight" ? 1 : e.code === "ArrowLeft" ? -1 : 0;
+      // space on a focused button or link belongs to that button or link
+      if (!by && (e.code !== "Space" || t.closest("button, a"))) return;
       e.preventDefault();
-      if (!useStage.getState().steps) toggle();
+      if (useStage.getState().steps) return;
+      if (by) skip(by);
+      else toggle();
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
